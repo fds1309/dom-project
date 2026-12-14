@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смета ремонта 65 м² — рабочий лист</title>
+<style>
+:root{
+  --bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;
+  --line:#D1D9E0;--soft:#F4F7FA;--smart:#EAF1F7;--warn:#8A4B08;
+  --sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+  --mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+.page{max-width:1120px;margin:0 auto;padding:44px 24px 64px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:78ch;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px}
+.fact{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px}
+.fact .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.fact .v{font-weight:650;font-size:16px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 18px;overflow:hidden}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
+.sec-head h2{font-size:18px;margin:0;font-weight:650}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:2px 6px}
+.sec-sub{padding:10px 18px 0;color:var(--muted);font-size:13.5px;margin:0}
+.tbl-wrap{overflow:auto;padding:12px 18px 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.mono,.mono{font-family:var(--mono);font-size:12px}
+tr.section-row td{background:var(--soft);font-weight:650;font-size:14px;border-top:1px solid #B9C8D6}
+tr.sub-row td{background:#F8FAFC;font-weight:600;color:var(--accent);font-size:13px}
+tr.total td{border-top:2px solid var(--accent);font-weight:650;background:#F8FAFC}
+tr.smart td{background:var(--smart)}
+.smart-block{border-left:4px solid var(--accent)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;border:1px solid #B9C8D6;border-radius:3px;padding:1px 5px;color:var(--muted);margin-left:6px;vertical-align:1px}
+.badge.ok{border-color:#8FB49A;color:#2F6B45}
+.note{margin:0 18px 16px;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
+.note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:var(--warn)}
+.note a{color:var(--accent)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.btn{display:inline-block;border:1px solid #B9C8D6;background:#fff;color:var(--accent);border-radius:4px;padding:7px 11px;text-decoration:none;font-size:13px}
+.btn:hover{background:#F8FAFC}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.page{padding:28px 14px 48px}h1{font-size:26px}.tbl-wrap{padding:10px 12px 14px}.sec-head,.sec-sub{padding-left:12px;padding-right:12px}}
+@media print{
+  body{background:#fff;font-size:10.5px}
+  .page{max-width:none;padding:0}
+  .toolbar{display:none}
+  .sec{border:1px solid #bbb;break-inside:auto}
+  .sec-head{background:#eee}
+  th{background:#eee}
+  tr{break-inside:avoid}
+  .note{break-inside:avoid}
+  .foot{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Рабочий лист · черновик 14.12.2026</div>
+  <h1>Смета ремонта 65 м²</h1>
+  <p class="lede">Состав и количество позиций; цены заполняются по счетам поставщиков, а не по памяти. Умный дом вынесен отдельным блоком, внутри него — раздел «Отопление» с термоголовками для внутрипольных Ntherm.</p>
+
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Все документы</a>
+    <a class="btn" href="plan-remonta-kvartiry.html">План работ</a>
+    <a class="btn" href="gantt-remonta.html">График и закупки</a>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><span class="k">Статус</span><span class="v">Черновик</span></div>
+    <div class="fact"><span class="k">Площадь</span><span class="v">65 м²</span></div>
+    <div class="fact"><span class="k">Отопление</span><span class="v">6 × Ntherm</span></div>
+    <div class="fact"><span class="k">Итого</span><span class="v">—</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">A</span><h2>Подготовка и инженерия</h2></div>
+    <p class="sec-sub">Первый этап: вода → электрика → штукатурка. Позиции с длинным сроком заказываются заранее.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th class="num">Кол-во</th><th class="num">Цена, ₽</th><th class="num">Сумма, ₽</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Локальный демонтаж и вывоз</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>По факту, после вывоза</td></tr>
+          <tr><td class="mono">2</td><td>Водоснабжение: коллектор Hiterm 4 ГВС + 4 ХВС + УВП</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Первый этап; сохранить отвод УВП</td></tr>
+          <tr><td class="mono">3</td><td>Трубы PEX в полу, фитинги, шкафчик с люком</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Без соединений в стяжке; опрессовка до закрытия</td></tr>
+          <tr><td class="mono">4</td><td>Электрика: до 10 точек, кабели штор</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>5×1,5 от щита; 3×0,75 от выключателя</td></tr>
+          <tr><td class="mono">5</td><td>Гидроизоляция и локальная штукатурка</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Мокрые зоны и места штроб</td></tr>
+          <tr><td class="mono">6</td><td>Локальная стяжка / выравнивание пола</td><td>м²</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>Объём — после обмеров</td></tr>
+          <tr class="total"><td colspan="5">Итого по разделу A</td><td class="num">—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">B</span><h2>Отделка</h2></div>
+    <p class="sec-sub">Плитка — одной партией с запасом 10 %; полы в комнатах — после чистовых работ.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th class="num">Кол-во</th><th class="num">Цена, ₽</th><th class="num">Сумма, ₽</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">7</td><td>Плитка и укладка</td><td>м²</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>Санузел, кухня, коридор</td></tr>
+          <tr><td class="mono">8</td><td>Ламинат или паркет + укладка</td><td>м²</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>Материал не выбран</td></tr>
+          <tr><td class="mono">9</td><td>Натяжные потолки</td><td>м²</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>Ниша под карниз — до потолка</td></tr>
+          <tr><td class="mono">10</td><td>Межкомнатные двери</td><td>компл.</td><td class="num">4</td><td class="num">—</td><td class="num">—</td><td>Проём 2,40 м; 70 и 80 см</td></tr>
+          <tr><td class="mono">11</td><td>Покраска / обои</td><td>м²</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>По выбранному покрытию</td></tr>
+          <tr class="total"><td colspan="5">Итого по разделу B</td><td class="num">—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">C</span><h2>Кухня, мебель, свет</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th class="num">Кол-во</th><th class="num">Цена, ₽</th><th class="num">Сумма, ₽</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">12</td><td>Кухня</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Аванс 14.12.2026; монтаж 14–20.04.2027</td></tr>
+          <tr><td class="mono">13</td><td>Мебель и свет</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>После финиша, по наличию</td></tr>
+          <tr class="total"><td colspan="5">Итого по разделу C</td><td class="num">—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec smart-block">
+    <div class="sec-head"><span class="sec-num">D</span><h2>Умный дом</h2></div>
+    <p class="sec-sub">Отдельный блок, чтобы не смешивать с общестроительными работами. Внутри — отопление, шторы и безопасность.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th class="num">Кол-во</th><th class="num">Цена, ₽</th><th class="num">Сумма, ₽</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="7">D1. Отопление</td></tr>
+          <tr class="smart"><td class="mono">14</td><td>Термоголовка Aqara SRTS-A01 (E1)<span class="badge ok">Ujin</span></td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>M30×1,5; официально в списке Ujin; вариант 1</td></tr>
+          <tr class="smart"><td class="mono">15</td><td>Термоголовка Siterwell GS361A-H04 (Tuya)<span class="badge ok">Ujin</span></td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>M30×1,5; официально в списке Ujin; вариант 2</td></tr>
+          <tr class="smart"><td class="mono">16</td><td>Термоголовка Ujin RHT-Z-H367<span class="badge">родная</span></td><td>шт.</td><td class="num">6</td><td class="num">4 090</td><td class="num">24 540</td><td>M30×1,5; цена сайта Ujin на 14.12.2026; вариант 3</td></tr>
+          <tr class="smart"><td class="mono">17</td><td>Адаптеры и прокладки под клапан</td><td>компл.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Проверить комплект каждой головки</td></tr>
+          <tr class="total"><td colspan="5">Итого по отоплению (один вариант, 6 шт.)</td><td class="num">—</td><td>Варианты 14–16 не суммировать</td></tr>
+
+          <tr class="sub-row"><td colspan="7">D2. Шторы</td></tr>
+          <tr><td class="mono">18</td><td>Ujin Connect-DIN UCD-W-2C16+16A-2D</td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>Один модуль на окно</td></tr>
+          <tr><td class="mono">19</td><td>Мотор шторы с сухим контактом</td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>Момент — по весу и длине трека</td></tr>
+          <tr><td class="mono">20</td><td>Скрытый карниз в потолочную нишу</td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>Закладная до натяжного потолка</td></tr>
+          <tr><td class="mono">21</td><td>Выключатель 3 положения</td><td>шт.</td><td class="num">6</td><td class="num">—</td><td class="num">—</td><td>Открыть / стоп / закрыть</td></tr>
+          <tr class="total"><td colspan="5">Итого по разделу D2</td><td class="num">—</td><td></td></tr>
+
+          <tr class="sub-row"><td colspan="7">D3. Свет и безопасность</td></tr>
+          <tr><td class="mono">22</td><td>Датчики Ujin Pulse / Lume для других комнат</td><td>шт.</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>По необходимости; гостиная уже закрыта</td></tr>
+          <tr><td class="mono">23</td><td>Датчики открытия дверей и окон</td><td>шт.</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>По числу проёмов</td></tr>
+          <tr><td class="mono">24</td><td>Камера / домофон</td><td>шт.</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>Модель не выбрана</td></tr>
+          <tr class="total"><td colspan="5">Итого по разделу D3</td><td class="num">—</td><td></td></tr>
+          <tr class="total"><td colspan="5">Итого по умному дому</td><td class="num">—</td><td>Без взаимоисключающих вариантов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Совместимость головок.</b> Aqara SRTS-A01 и Siterwell GS361A-H04 указаны в официальном списке поддерживаемых устройств Ujin. Для управления нужен ZigBee-хаб Ujin: Ujin Heat с ZigBee, Ujin Pulse или Lume-pro. Термоголовка Ujin RHT-Z-H367 — родная, M30×1,5.
+      <br><a href="https://ujin-technologies.com/supported1#tab6">Официальный список Ujin</a> · <a href="https://ujin.tech/products/umnaya-termogolovka-rht-z-h367">Карточка RHT-Z-H367</a>
+    </div>
+    <div class="note warn">
+      <b>Резьба.</b> Пока считаем M30×1,5, но Ntherm 300.110 — это типоразмер корпуса, а не клапан. Перед покупкой снять одну головку и проверить маркировку на латунной гайке; при другом стандарте нужен адаптер.
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">E</span><h2>Резерв и итог</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th class="num">Кол-во</th><th class="num">Цена, ₽</th><th class="num">Сумма, ₽</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">25</td><td>Непредвиденные расходы</td><td>%</td><td class="num">10–15</td><td class="num">—</td><td class="num">—</td><td>От суммы разделов A–D</td></tr>
+          <tr class="total"><td colspan="5">Всего по смете</td><td class="num">—</td><td>После заполнения цен</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Цены не заполнены, кроме Ujin RHT-Z-H367: без счетов поставщиков любая сумма была бы выдуманной. Итог по отоплению считается по одному выбранному варианту, а не по трём сразу.</div>
+  </section>
+
+  <div class="foot">
+    <span>Смета · ремонт 65 м² · черновик 14.12.2026</span>
+    <span>Печать: A4, альбомная ориентация</span>
+  </div>
+</div>
+</body>
+</html>
