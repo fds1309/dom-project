@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный дом — Ujin</title>
+<style>
+:root{--bg:#E8EEF4;--ink:#2C3E50;--muted:#666;--accent:#1E3A5F;--line:#D1D9E0;
+--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+.page{max-width:860px;margin:0 auto;padding:48px 24px 64px}
+.back{font-size:13px;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:18px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+h1{font-size:34px;line-height:1.15;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 28px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:18px 20px;margin-bottom:14px;text-decoration:none;color:var(--ink)}
+.card:hover{border-left-color:#0F2B46}
+.card.soon{opacity:.65;border-left-color:#B9C6D2}
+.card h2{font-size:18px;margin:0 0 6px;font-weight:650}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .meta{display:block;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);max-width:80ch}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../index.html">← На главную</a>
+  <div class="eyebrow">Умный дом · Ujin</div>
+  <h1>Умный дом: обзор, анкета, план</h1>
+  <p class="lede">Контроллер Ujin Connect-DIN UCD-W-2C16+16A-2D: два реле по 16 А, сухие контакты, Wi-Fi, DIN-рейка. Здесь хранится всё по умному дому: схема, анкета потребностей и план после ответов.</p>
+
+  <a class="card" href="obzor.html">
+    <h2>Обзор и схема штор</h2>
+    <p>Что уже есть, как подключить моторы, какие кабели вывести, варианты карниза и сценарии.</p>
+    <span class="meta">obzor.html</span>
+  </a>
+
+  <a class="card" href="anketa.html">
+    <h2>Анкета: что включаем</h2>
+    <p>Отметьте нужные функции. Внизу — кнопка «Скопировать ответы»; по ним соберём подробный план и список устройств.</p>
+    <span class="meta">anketa.html</span>
+  </a>
+
+  <div class="card soon">
+    <h2>План умного дома</h2>
+    <p>Появится после заполнения анкеты: устройства, кабели, точки, этапы и бюджет.</p>
+    <span class="meta">plan.html — после анкеты</span>
+  </div>
+
+  <footer>Анкета ничего не отправляет: ответы сохраняются в браузере и копируются в буфер. Личные данные в файлы не попадают.</footer>
+</div>
+</body>
+</html>

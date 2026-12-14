@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета умного дома — Ujin</title>
+<style>
+:root{--bg:#E8EEF4;--ink:#2C3E50;--muted:#666;--accent:#1E3A5F;--line:#D1D9E0;--alarm:#B3261E;
+--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;padding-bottom:86px}
+.page{max-width:900px;margin:0 auto;padding:40px 24px 40px}
+.back{font-size:13px;color:var(--accent);text-decoration:none;display:inline-block;margin-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+h1{font-size:32px;line-height:1.15;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:74ch;margin:0 0 12px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;font-size:13px;margin:0 0 26px}
+fieldset{border:1px solid var(--line);background:#fff;border-radius:4px;margin:0 0 16px;padding:14px 16px 8px}
+legend{font-size:15px;font-weight:650;padding:0 6px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #EDF1F5;cursor:pointer}
+.item:first-of-type{border-top:none}
+.item input{width:16px;height:16px;margin:4px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.item .body{display:block}
+.item b{font-weight:600;font-size:14.5px}
+.item .hint{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;max-width:80ch}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid #9FB0C0;outline-offset:1px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+.bar-in{max-width:900px;margin:0 auto;padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.count{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-right:auto}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:hover{border-color:var(--accent)}
+button.primary:hover{background:#16314f}
+.status{font-size:12.5px;color:var(--accent);min-width:110px}
+footer{margin-top:20px;font-size:12px;color:var(--muted);max-width:84ch}
+@media(max-width:640px){.page{padding:26px 14px 30px}h1{font-size:26px}.bar-in{padding:10px 14px}button{width:100%}.count{width:100%}.status{width:100%}}
+@media print{.bar{display:none}body{padding-bottom:0}fieldset{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">← Умный дом</a>
+  <div class="eyebrow">Анкета · Ujin Connect-DIN</div>
+  <h1>Что включаем в умный дом</h1>
+  <p class="lede">Отметьте, что нужно. Контроллер Connect-DIN — это два реле по 16 А: через него идут свет, розетки, шторы и другие нагрузки. Датчики и климат требуют других устройств Ujin — в подсказках указано, каких.</p>
+  <div class="note">Ничего не отправляется на сервер: отметки хранятся в этом браузере. Внизу — «Скопировать ответы»; вставьте их в чат, и я соберу план по умному дому.</div>
+
+  <form id="form">
+    <fieldset>
+      <legend>Свет и розетки</legend>
+      <label class="item"><input type="checkbox" data-group="Свет и розетки" data-label="Группы освещения"><span class="body"><b>Группы освещения</b><span class="hint">Люстры, точечные, подсветка — через реле Connect-DIN.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Свет и розетки" data-label="Управляемые розетки"><span class="body"><b>Управляемые розетки</b><span class="hint">Отдельные линии через Connect-DIN: техника, обогреватели, зарядки.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Свет и розетки" data-label="Диммирование света"><span class="body"><b>Диммирование света</b><span class="hint">Нужен диммер Ujin Luxe или совместимый модуль; Connect-DIN только включает и выключает.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Свет и розетки" data-label="Ночная подсветка"><span class="body"><b>Ночная подсветка</b><span class="hint">Сценарий по движению или расписанию; реле + датчик.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Шторы</legend>
+      <label class="item"><input type="checkbox" data-group="Шторы" data-label="Моторы на все окна"><span class="body"><b>Моторы на все окна</b><span class="hint">Проводной мотор с входом сухой контакт, один модуль Connect-DIN на окно.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Шторы" data-label="Скрытая ниша в потолке"><span class="body"><b>Скрытая ниша в потолке</b><span class="hint">Карниз не видно; закладная и ниша до натяжного потолка.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Шторы" data-label="Настенный карниз"><span class="body"><b>Настенный карниз</b><span class="hint">Проще в монтаже и обслуживании, мотор виден.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Шторы" data-label="Два ряда: тюль и шторы"><span class="body"><b>Два ряда: тюль и шторы</b><span class="hint">Двухрядный карниз или два мотора; больше модулей и кабелей.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Шторы" data-label="Выключатель у окна"><span class="body"><b>Выключатель у окна</b><span class="hint">Три положения: открыть / стоп / закрыть; работает и без приложения.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Климат</legend>
+      <label class="item"><input type="checkbox" data-group="Климат" data-label="Кондиционер"><span class="body"><b>Кондиционер</b><span class="hint">Зависит от модели: ИК-пульт через Ujin Pulse, Wi-Fi или Modbus.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Климат" data-label="Термостат и радиаторы"><span class="body"><b>Термостат и радиаторы</b><span class="hint">Ujin Heat или термоголовки; нужен хаб/контроллер Ujin.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Климат" data-label="Тёплый пол"><span class="body"><b>Тёплый пол</b><span class="hint">Электрический — через реле; водяной — через термостат и привод.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Климат" data-label="Вентиляция"><span class="body"><b>Вентиляция</b><span class="hint">Вытяжной вентилятор или приточка через реле Connect-DIN.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Климат" data-label="Увлажнение воздуха"><span class="body"><b>Увлажнение воздуха</b><span class="hint">Увлажнитель с Wi-Fi или управляемая розетка + датчик влажности.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Безопасность</legend>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Защита от протечек"><span class="body"><b>Защита от протечек</b><span class="hint">Ujin Aqua: датчики, контроллер и шаровые краны с приводом.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Датчик дыма"><span class="body"><b>Датчик дыма</b><span class="hint">Устройство Ujin или совместимый датчик; сценарии и уведомления.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Датчик газа"><span class="body"><b>Датчик газа</b><span class="hint">Нужен совместимый датчик и контроллер; при газа — отсечной клапан.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Датчики открытия дверей и окон"><span class="body"><b>Датчики открытия дверей и окон</b><span class="hint">Сценарии «ушли — проверь окна», уведомления.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Умный замок"><span class="body"><b>Умный замок</b><span class="hint">Ujin или совместимый; доступ по коду, телефону, гостевые ключи.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Безопасность" data-label="Камера или домофон"><span class="body"><b>Камера или домофон</b><span class="hint">Отдельная интеграция; уточнить модель и питание.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Датчики и сценарии</legend>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Движение и присутствие"><span class="body"><b>Движение и присутствие</b><span class="hint">Ujin Pulse; свет по движению, охрана, сценарии.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Температура и влажность"><span class="body"><b>Температура и влажность</b><span class="hint">Ujin Pulse; климат и уведомления.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Освещённость"><span class="body"><b>Освещённость</b><span class="hint">Pulse; свет только когда темно.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Кнопки и пульты"><span class="body"><b>Кнопки и пульты</b><span class="hint">Настенные кнопки Ujin для сценариев без телефона.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Сценарии утро и вечер"><span class="body"><b>Сценарии «утро» и «вечер»</b><span class="hint">Шторы, свет, климат по времени или восходу/закату.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Сценарий «уезжаем»"><span class="body"><b>Сценарий «уезжаем»</b><span class="hint">Выключить свет, закрыть шторы, проверить датчики.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Свет по движению"><span class="body"><b>Свет по движению</b><span class="hint">Коридор, санузел, подсветка; реле + датчик.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Датчики и сценарии" data-label="Голосовые помощники"><span class="body"><b>Голосовые помощники</b><span class="hint">Алиса, Маруся, Салют — через приложение Ujin.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Приоритеты</legend>
+      <label class="item"><input type="checkbox" data-group="Приоритеты" data-label="Работа без интернета"><span class="body"><b>Работа без интернета</b><span class="hint">Свет и шторы должны управляться локально, даже без облака.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Приоритеты" data-label="Минимум приложений"><span class="body"><b>Минимум приложений</b><span class="hint">Одно приложение Ujin, без зоопарка брендов.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Приоритеты" data-label="Проводные решения"><span class="body"><b>Проводные решения</b><span class="hint">Надёжнее беспроводных, но нужен кабель на этапе ремонта.</span></span></label>
+      <label class="item"><input type="checkbox" data-group="Приоритеты" data-label="Поэтапный запуск"><span class="body"><b>Поэтапный запуск</b><span class="hint">Сначала свет и шторы, остальное — после заезда.</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Комментарий</legend>
+      <textarea id="comment" placeholder="Что важно учесть: привычки, сценарии, что точно не нужно, бюджет и сроки…"></textarea>
+    </fieldset>
+  </form>
+
+  <footer>Анкета не заменяет проект: по ответам соберём список устройств, кабелей и точек, проверим совместимость конкретных моделей Ujin и только потом закупим.</footer>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="count" id="count">Выбрано: 0</span>
+    <button type="button" class="primary" id="copy">Скопировать ответы</button>
+    <button type="button" id="download">Скачать .txt</button>
+    <button type="button" id="reset">Сбросить</button>
+    <span class="status" id="status"></span>
+  </div>
+</div>
+
+<script>
+const KEY = 'ujin-anketa-v1';
+const boxes = Array.from(document.querySelectorAll('input[type=checkbox]'));
+const comment = document.getElementById('comment');
+const countEl = document.getElementById('count');
+const statusEl = document.getElementById('status');
+
+function keyOf(b){ return b.dataset.group + '|' + b.dataset.label; }
+
+function save(){
+  try{
+    const data = { checked: boxes.filter(b=>b.checked).map(keyOf), comment: comment.value };
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function restore(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    const set = new Set(data.checked || []);
+    boxes.forEach(b => { b.checked = set.has(keyOf(b)); });
+    if(typeof data.comment === 'string') comment.value = data.comment;
+  }catch(e){}
+}
+function updateCount(){
+  const n = boxes.filter(b=>b.checked).length;
+  countEl.textContent = 'Выбрано: ' + n;
+}
+function summary(){
+  const groups = {};
+  boxes.filter(b=>b.checked).forEach(b => {
+    (groups[b.dataset.group] ||= []).push(b.dataset.label);
+  });
+  const lines = ['Анкета умного дома — Ujin Connect-DIN', 'Дата: ' + new Date().toLocaleDateString('ru-RU'), ''];
+  Object.keys(groups).forEach(g => {
+    lines.push(g + ':');
+    groups[g].forEach(x => lines.push('  - ' + x));
+    lines.push('');
+  });
+  const c = comment.value.trim();
+  if(c) lines.push('Комментарий: ' + c);
+  if(!Object.keys(groups).length && !c) lines.push('Ничего не отмечено.');
+  return lines.join('\n');
+}
+function flash(msg){
+  statusEl.textContent = msg;
+  setTimeout(() => { statusEl.textContent = ''; }, 2500);
+}
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    flash('Скопировано');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); flash('Скопировано'); }
+    catch(err){ flash('Не удалось'); }
+    document.body.removeChild(ta);
+  }
+}
+boxes.forEach(b => b.addEventListener('change', () => { save(); updateCount(); }));
+comment.addEventListener('input', save);
+document.getElementById('copy').addEventListener('click', () => copyText(summary()));
+document.getElementById('download').addEventListener('click', () => {
+  const blob = new Blob([summary()], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'anketa-umnyj-dom.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  flash('Файл скачан');
+});
+document.getElementById('reset').addEventListener('click', () => {
+  boxes.forEach(b => b.checked = false);
+  comment.value = '';
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  updateCount(); flash('Сброшено');
+});
+restore(); updateCount();
+</script>
+</body>
+</html>
