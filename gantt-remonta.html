@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт 65 м²: график, закупки, приёмка</title>
+<style>
+:root{
+  --bg:#E8EEF4; --ink:#2C3E50; --muted:#666666; --accent:#1E3A5F;
+  --line:#D1D9E0; --alarm:#B3261E;
+  --sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+  --mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5}
+.page{max-width:1080px; margin:0 auto; padding:44px 26px 56px}
+.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:12px}
+h1{font-size:34px; line-height:1.14; font-weight:650; letter-spacing:-.015em; margin:0 0 10px; max-width:26ch}
+.lede{color:var(--muted); font-size:16px; max-width:72ch; margin:0 0 22px}
+.facts{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:#fff; border-radius:4px; overflow:hidden; margin-bottom:34px}
+.fact{padding:12px 14px; border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact .k{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:5px}
+.fact .v{font-family:var(--mono); font-size:14px; font-weight:600}
+h2{font-size:20px; font-weight:650; margin:0 0 6px}
+.sec{margin-top:36px}
+.sub{color:var(--muted); font-size:13.5px; margin:0 0 14px; max-width:84ch}
+
+/* график */
+.chart{background:#fff; border:1px solid var(--line); border-radius:4px; padding:0; overflow-x:auto}
+.chart-inner{min-width:720px}
+.band{display:grid; grid-template-columns:210px 1fr; border-bottom:1px solid var(--line)}
+.band .lbl{padding:9px 12px; font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); border-right:1px solid var(--line)}
+.months{display:flex}
+.months span{font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); text-align:center; padding:9px 0; border-right:1px solid var(--line)}
+.months span:last-child{border-right:none}
+.row{display:grid; grid-template-columns:210px 1fr; border-bottom:1px solid #EDF1F5}
+.row:last-child{border-bottom:none}
+.row .name{padding:9px 12px; border-right:1px solid var(--line); font-size:13.5px; line-height:1.35}
+.row .name b{display:block; font-weight:600}
+.row .name span{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:3px}
+.track{position:relative; height:38px; background:
+  repeating-linear-gradient(to right, transparent 0, transparent calc(100%/24 - 1px), #EDF1F5 calc(100%/24 - 1px), #EDF1F5 calc(100%/24));
+}
+.bar{position:absolute; top:10px; height:18px; border-radius:2px; background:var(--accent)}
+.bar.soft{background:#8FA3B5}
+.bar.buffer{background:#B9C6D2}
+.bar.holiday{background:repeating-linear-gradient(135deg,#DCE3EA 0 4px,#EDF1F5 4px 8px)}
+.marks{position:relative; height:46px}
+.mile{position:absolute; top:6px; display:flex; flex-direction:column; align-items:center; transform:translateX(-50%)}
+.mile .dot{width:9px; height:9px; background:var(--accent); transform:rotate(45deg)}
+.mile .cap{font-family:var(--mono); font-size:9px; letter-spacing:.03em; color:var(--accent); margin-top:6px; white-space:nowrap}
+.legend{display:flex; flex-wrap:wrap; gap:16px; margin:12px 0 0; font-size:12.5px; color:var(--muted)}
+.legend i{display:inline-block; width:14px; height:10px; border-radius:2px; background:var(--accent); margin-right:6px; vertical-align:0}
+.legend i.soft{background:#8FA3B5}
+.legend i.buf{background:#B9C6D2}
+.legend i.hol{background:repeating-linear-gradient(135deg,#DCE3EA 0 4px,#EDF1F5 4px 8px)}
+
+/* закупки */
+.tablewrap{overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:4px}
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+th{text-align:left; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:10px 10px 7px; border-bottom:1px solid var(--ink); font-weight:600; background:#fff; white-space:nowrap}
+td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.mono{font-family:var(--mono); white-space:nowrap; font-size:12.5px}
+td .small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.35}
+tr.grp td{background:#F2F6FA; font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); padding:7px 10px; font-weight:600}
+.st{font-family:var(--mono); font-size:10.5px; white-space:nowrap}
+.st.wait{color:var(--muted)}
+.st.done{color:#0E6B4F}
+.st.ordered{color:var(--accent); font-weight:600}
+
+/* приёмка */
+.acc{background:#fff; border:1px solid var(--line); border-radius:4px; padding:16px 18px; margin-top:14px; break-inside:avoid}
+.acc h3{font-size:15px; margin:0 0 3px; font-weight:650}
+.acc .intro{color:var(--muted); font-size:12.5px; margin:0 0 10px; max-width:94ch}
+ul.check{list-style:none; margin:0; padding:0}
+ul.check li{font-size:13.5px; break-inside:avoid}
+label.chk{display:flex; gap:9px; padding:5px 0; align-items:flex-start; cursor:pointer}
+input[type=checkbox]{width:14px; height:14px; margin:3px 0 0; accent-color:var(--accent); flex:0 0 auto}
+.chk .txt{display:block}
+.chk .why{display:block; color:var(--muted); font-size:12px; margin-top:2px; max-width:96ch}
+.rules{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); background:#fff; border-radius:4px; overflow:hidden; margin-top:14px}
+.rules > div{padding:14px 16px}
+.rules > div:first-child{border-right:1px solid var(--line)}
+.rules h3{font-size:13px; margin:0 0 7px; font-weight:650}
+.rules ul{margin:0; padding:0 0 0 17px; font-size:13px}
+.rules li{margin-bottom:5px}
+.rules li::marker{color:var(--accent)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); background:#fff; border-radius:4px; overflow:hidden}
+.grid2 > div{padding:14px 16px}
+.grid2 > div:first-child{border-right:1px solid var(--line)}
+h3{font-size:14px; margin:0 0 8px; font-weight:650}
+ul.tight{margin:0; padding:0 0 0 18px; font-size:13.5px}
+ul.tight li{margin-bottom:7px}
+ul.tight li::marker{color:var(--accent)}
+.note{font-size:12.5px; color:var(--muted); margin:12px 0 0; max-width:86ch}
+footer{margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); max-width:92ch}
+footer p{margin:0 0 5px}
+@media (max-width:720px){
+  .page{padding:28px 14px 40px}
+  h1{font-size:27px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact{border-bottom:1px solid var(--line)}
+  .fact:nth-child(2n){border-right:none}
+  .grid2,.rules{grid-template-columns:1fr}
+  .grid2 > div:first-child,.rules > div:first-child{border-right:none;border-bottom:1px solid var(--line)}
+}
+@media print{
+  @page{size:A4 landscape; margin:10mm}
+  body{background:#fff; font-size:9.5pt}
+  .page{max-width:none; padding:0}
+  .chart{overflow:visible}
+  .chart-inner{min-width:0}
+  .row .track{height:30px}
+  .bar{top:7px}
+  .marks{height:38px}
+  .sec{break-inside:auto}
+  .acc,table,.rules,.grid2{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="eyebrow">Рабочий документ · ремонт 65 м²</div>
+<h1>Ремонт 65 м²: график, закупки, приёмка</h1>
+<p class="lede">Один файл на весь проект: 24 недели по этапам, что и когда заказывать, по каким пунктам принимать работу. Предварительный план — даты двигаются вместе с поставками и приёмкой.</p>
+
+<div class="facts">
+  <div class="fact"><span class="k">Старт</span><span class="v">14.12.2026</span></div>
+  <div class="fact"><span class="k">Заезд</span><span class="v">30.05.2027</span></div>
+  <div class="fact"><span class="k">Кухня готова</span><span class="v">14.04.2027</span></div>
+  <div class="fact"><span class="k">Работы</span><span class="v">24 недели</span></div>
+</div>
+
+<section class="sec">
+  <h2>График по неделям</h2>
+  <p class="sub">Полоса — работа или ожидание. Праздничные недели не сокращают срок: они вычтены из плана заранее, а не задним числом.</p>
+
+  <div class="chart">
+    <div class="chart-inner">
+
+      <div class="band">
+        <div class="lbl">Этап</div>
+        <div class="months">
+          <span style="width:12.5%">дек 2026</span>
+          <span style="width:16.67%">янв 2027</span>
+          <span style="width:20.83%">фев</span>
+          <span style="width:16.67%">мар</span>
+          <span style="width:20.83%">апр</span>
+          <span style="width:12.5%">май</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Договор, график платежей, закупки</b><span>14.12–27.12 · 2 нед</span></div>
+        <div class="track"><div class="bar" style="left:0%; width:8.333%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Праздники, работы не идут</b><span>28.12–10.01 · 2 нед</span></div>
+        <div class="track"><div class="bar holiday" style="left:8.333%; width:8.333%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Водоснабжение: коллектор в туалете</b><span>11.01–24.01 · 2 нед</span></div>
+        <div class="track"><div class="bar" style="left:16.667%; width:8.333%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Электрика: до 10 точек из потолочных коробов</b><span>25.01–31.01 · 1 нед</span></div>
+        <div class="track"><div class="bar" style="left:25%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Гидроизоляция и локальная штукатурка</b><span>01.02–07.02 · 1 нед</span></div>
+        <div class="track"><div class="bar" style="left:29.167%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Плитка: санузел, кухня, коридор</b><span>08.02–28.02 · 3 нед</span></div>
+        <div class="track"><div class="bar" style="left:33.333%; width:12.5%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Шпаклёвка и покраска</b><span>01.03–21.03 · 3 нед</span></div>
+        <div class="track"><div class="bar" style="left:45.833%; width:12.5%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Натяжные потолки</b><span>22.03–28.03 · 3 дня</span></div>
+        <div class="track"><div class="bar" style="left:58.333%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Полы: ламинат или паркет</b><span>29.03–04.04 · 1 нед</span></div>
+        <div class="track"><div class="bar" style="left:62.5%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Двери и плинтус</b><span>05.04–11.04 · 1 нед</span></div>
+        <div class="track"><div class="bar" style="left:66.667%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Кухня: доставка и монтаж</b><span>14.04–20.04 · 1 нед</span></div>
+        <div class="track"><div class="bar" style="left:70.833%; width:4.167%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Мебель, свет, техника</b><span>21.04–04.05 · 2 нед</span></div>
+        <div class="track"><div class="bar" style="left:75%; width:8.333%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Приёмка и недоделки</b><span>05.05–16.05 · 1,5 нед</span></div>
+        <div class="track"><div class="bar" style="left:83.333%; width:6.25%"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="name"><b>Буфер на сдвиги</b><span>17.05–30.05 · 2 нед</span></div>
+        <div class="track"><div class="bar buffer" style="left:89.583%; width:10.417%"></div></div>
+      </div>
+
+      <div class="band" style="border-bottom:none;border-top:1px solid var(--line)">
+        <div class="lbl">Контрольные даты</div>
+        <div class="track marks">
+          <div class="mile" style="left:16.667%"><span class="dot"></span><span class="cap">11.01 старт</span></div>
+          <div class="mile" style="left:72%"><span class="dot"></span><span class="cap">14.04 кухня</span></div>
+          <div class="mile" style="left:100%"><span class="dot" style="background:var(--alarm)"></span><span class="cap">30.05 заезд</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i></i>работы</span>
+    <span><i class="soft"></i>закупки и поставки</span>
+    <span><i class="hol"></i>праздники</span>
+    <span><i class="buf"></i>буфер</span>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Что от чего зависит</h2>
+  <div class="grid2">
+    <div>
+      <h3>Жёсткие связи</h3>
+      <ul class="tight">
+        <li>Водоснабжение — первым: коллектор переносится в туалет над инсталляцией, в шкафчик с люком. Опрессовка — до закрытия и плитки.</li>
+        <li>Электрика — после водоснабжения и до локальной штукатурки: новые точки идут из существующих потолочных коробов, щит и часть розеток уже есть.</li>
+        <li>Плитка — после гидроизоляции; заказ до 18.01, одной партией с запасом 10 %.</li>
+        <li>Полы — после покраски; двери и плинтус — после полов, иначе зазоры не сойдутся.</li>
+        <li>Натяжной потолок — после покраски и плитки, но до полов: профиль сверлят, стружка и пыль остаются на полу.</li>
+        <li>Светильники — после потолка: кольца и выводы ставятся в полотно, а не до него.</li>
+        <li>Кухня — монтаж после полов и дверей: готовность 14.04, монтаж с 14.04.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Что можно вести параллельно</h3>
+      <ul class="tight">
+        <li>Закупки: плитка, двери, свет, техника — не ждут бригаду, только ваш выбор.</li>
+        <li>Кухня уже в производстве — её срок не зависит от работ, но монтаж ждёт полов.</li>
+        <li>Приёмка этапа и фото скрытых работ идут одновременно с оплатой.</li>
+        <li>Выбор ламината или паркета — до 22.03, иначе встанут полы и двери.</li>
+        <li>Натяжные потолки можно заказать заранее: замер после штукатурки, монтаж — три дня после покраски.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>План закупок</h2>
+  <p class="sub">Сроки — крайняя дата заказа, а не желательная. Позиции без цены: бюджет ещё не определён, выдумывать цифры смысла нет. Статусы отмечайте сами — файл для печати или ручных пометок.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Заказать до</th><th>Позиция</th><th>Нужно на объекте</th><th>Кто</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Декабрь 2026</td></tr>
+        <tr><td class="mono">14.12.2026</td><td>Кухня<span class="small">Заказана; 80 рабочих дней, аванс оплачен. Монтаж с 14.04, после полов и дверей.</span></td><td class="mono">14.04.2027</td><td>я</td><td class="st ordered">заказано</td></tr>
+        <tr><td class="mono">20.12.2026</td><td>Трубы, фитинги, коллектор, запорная арматура<span class="small">Под перенос коллектора в туалет. Список — по схеме бригады, до штроб под водоснабжение.</span></td><td class="mono">11.01.2027</td><td>бригада</td><td class="st wait">не начато</td></tr>
+
+        <tr class="grp"><td colspan="5">Январь 2027</td></tr>
+        <tr><td class="mono">10.01.2027</td><td>Шкафчик с люком над инсталляцией<span class="small">Размеры — по коллектору и инсталляции. Люк должен открываться полностью, без снятия кнопок.</span></td><td class="mono">20.01.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">15.01.2027</td><td>Кабель, гофра, подрозетники<span class="small">На 10 точек из существующих потолочных коробов. Щит и часть розеток уже есть — новые автоматы только под новые линии.</span></td><td class="mono">25.01.2027</td><td>бригада</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">11.01.2027</td><td>Расходники и крепёж<span class="small">Покупает бригада мелкими партиями по ходу. Чеки сохранять — это зачёт по смете.</span></td><td class="mono">по ходу</td><td>бригада</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">18.01.2027</td><td>Плитка, санузел<span class="small">Раскладку утвердить до заказа. Один артикул и одна партия на весь объём.</span></td><td class="mono">08.02.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">18.01.2027</td><td>Плитка, кухня и коридор<span class="small">Коридор — самый ходовой участок: класс износа не ниже PEI 4.</span></td><td class="mono">08.02.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">18.01.2027</td><td>Запас плитки 10 %<span class="small">Тот же артикул и та же партия: добор через месяц даст другой оттенок.</span></td><td class="mono">08.02.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">25.01.2027</td><td>Гидроизоляция<span class="small">Два слоя, заход на стены 200 мм. Сфотографировать до плитки.</span></td><td class="mono">01.02.2027</td><td>бригада</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">25.01.2027</td><td>ГКЛ и штукатурка локально<span class="small">Откосы, ниши, штробы после водоснабжения и электрики.</span></td><td class="mono">01.02.2027</td><td>бригада</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">25.01.2027</td><td>Ванна<span class="small">Габарит сверить с нишей до укладки плитки: по факту может не войти.</span></td><td class="mono">15.02.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+
+        <tr class="grp"><td colspan="5">Февраль 2027</td></tr>
+        <tr><td class="mono">01.02.2027</td><td>Смесители<span class="small">Под выводы, которые делает бригада. Одна коллекция на ванную, душ и кухню.</span></td><td class="mono">15.02.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">15.02.2027</td><td>Грунт, шпаклёвка, краска<span class="small">Краску колеровать одной партией на всю квартиру; объём считает бригада.</span></td><td class="mono">01.03.2027</td><td>бригада</td><td class="st wait">не начато</td></tr>
+
+        <tr class="grp"><td colspan="5">Март 2027</td></tr>
+        <tr><td class="mono">01.03.2027</td><td>Розетки и выключатели<span class="small">Одну серию зафиксировать сразу: докупать по одной — разный оттенок пластика. Ставятся после шпаклёвки.</span></td><td class="mono">22.03.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">01.03.2027</td><td>Натяжные потолки: полотно, профиль, монтаж<span class="small">Замер после штукатурки и плитки; монтаж после покраски, до полов. Светильники и люки — после полотна.</span></td><td class="mono">22.03.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">01.03.2027</td><td>4 межкомнатные двери с фурнитурой<span class="small">Высота проёма 2,40 м; створ 70 см — санузлы, 80 см — комнаты. Замер после штукатурки, до чистовых полов.</span></td><td class="mono">05.04.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">08.03.2027</td><td>Ламинат или паркет<span class="small">Решение ещё не принято. Толщина меняет пороги и подрезку дверей — определиться до заказа дверей.</span></td><td class="mono">29.03.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">08.03.2027</td><td>Подложка и плинтус<span class="small">Подложку — строго под выбранное покрытие; плинтус — по факту периметра.</span></td><td class="mono">29.03.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+
+        <tr class="grp"><td colspan="5">Апрель 2027</td></tr>
+        <tr><td class="mono">22.03.2027</td><td>Светильники<span class="small">Сверить с закладными и выводами до потолка; точечные считать по числу выводов.</span></td><td class="mono">21.04.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">22.03.2027</td><td>Техника<span class="small">Встраиваемая — по размерам ниш кухни. Везти не раньше готовности кухни.</span></td><td class="mono">21.04.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+        <tr><td class="mono">22.03.2027</td><td>Мебель<span class="small">Срок поставки уточнить у продавца: 4 недели — оценка, не факт.</span></td><td class="mono">21.04.2027</td><td>я</td><td class="st wait">не начато</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Правило по длинным позициям: плитка, двери и свет заказываются до чистовых, а не когда «дойдут руки». Кухня уже в производстве — её дата 14.04.2027 контрольная для всего графика.</p>
+</section>
+
+<section class="sec">
+  <h2>Чек-лист приёмки</h2>
+  <p class="sub">Принимать по пунктам и до оплаты этапа. Фото скрытых работ — до того, как их закрыли: задним числом доказать нечего.</p>
+
+  <div class="rules">
+    <div>
+      <h3>Правила приёмки</h3>
+      <ul>
+        <li>Акт и оплата — после осмотра, а не «по звонку».</li>
+        <li>Скрытые работы фотографировать до закрытия, с привязкой к стене.</li>
+        <li>Каждое замечание — в список с фото; устное «поправим» не считается.</li>
+        <li>Недоделки фиксируются письменно до финального расчёта.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Скрытые работы: принять до закрытия</h3>
+      <ul>
+        <li>Штробы, трассы кабелей, все точки и подписанный щит.</li>
+        <li>Разводка воды и канализации, коллектор, запорная арматура.</li>
+        <li>Опрессовка: давление и время выдержки — цифрами.</li>
+        <li>Стяжка и штукатурка: пустоты, углы, стыки старого и нового.</li>
+        <li>Гидроизоляция: все слои, углы, примыкания, вокруг труб и трапа.</li>
+        <li>Закладные под мебель, сантехнику, ТВ и каркас потолка.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <h3>1. Электрика (точечно)</h3>
+    <p class="intro">Работ немного: до 10 точек, по 2–3 в комнате, из существующих потолочных коробов. Щит и часть розеток уже есть — проверяем не «всю электрику», а новые подключения.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Новые точки совпадают с планом: 2–3 в комнате, всего до 10; высоты как у существующих.<span class="why">Точка «на глаз» — это рамка на другой высоте и перенос после шпаклёвки.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Подключение идёт из существующих потолочных коробов, без новых магистралей через квартиру.<span class="why">Новая трасса через весь потолок — лишняя вскрытая отделка и лишние деньги.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Соединения в коробах — на клеммах или гильзах, не скрутки; коробки доступны и подписаны.<span class="why">Скрутка в закрытом коробе — плохой контакт и нагрев через год.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Кабель в гофре по потолку, не натянут, не касается труб; штробы только под подрозетники.<span class="why">Кабель вплотную к трубе — лишний нагрев и риск повреждения при опрессовке.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Новые линии промаркированы в существующем щите, автомат соответствует сечению.<span class="why">Без подписи через месяц не понять, что отключилось и за что отвечает.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Розетки и выключатели на одной высоте с существующими, рамки без зазоров.<span class="why">Разная высота видна на одной стене сразу.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Заземление в новых розетках есть, каждая точка проверена под нагрузкой.<span class="why">Проверка «в холостую» не показывает плохой контакт.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Трассы и короба сфотографированы до закрытия.<span class="why">После шпаклёвки искать их можно только по памяти.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>2. Водоснабжение: коллектор в туалете</h3>
+    <p class="intro">Первый этап. Коллекторный ряд застройщика разбирается, трубы переносятся в туалет над инсталляцией, в шкафчик с люком. Принимать до закрытия и плитки.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Старый коллекторный ряд демонтирован, стояки не повреждены, отключение согласовано.<span class="why">Повреждённый стояк — авария у соседей и согласование с УК.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Коллектор собран на гребёнке, каждый контур подписан: кухня, санузел, машины.<span class="why">Неподписанный контур — это поиск «какой кран за что» при каждой протечке.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Трубы от стояка до коллектора проложены скрыто, без соединений в стене; где соединение — есть доступ.<span class="why">Фитинг в глухой стене вскрывают вместе с плиткой.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Коллектор над инсталляцией в шкафчике с люком; люк открывается, кнопки инсталляции доступны.<span class="why">Шкафчик, который не открыть, — это зашитый узел, только красивее.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Запорная арматура, фильтры и водомеры доступны через люк, не замурованы.<span class="why">Доступ к арматуре — единственное, что спасает при аварии.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Опрессовка ХВС и ГВС: давление и время выдержки записаны цифрами.<span class="why">Акт без цифр — «опрессовали» на словах.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Давление не упало, стыки сухие; канализация с уклоном, без контруклонов.<span class="why">Капель под опрессовкой проявится пятном у соседей.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Шкафчик не мешает инсталляции, есть зазор для вентиляции.<span class="why">Коллектор в глухом коробе — конденсат и запах.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>3. Штукатурка и стяжка (локально)</h3>
+    <p class="intro">Локальные работы принимаются по плоскостям, а не по площади: отдельно смотрим зоны стыка старого и нового основания.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Плоскость стен проверена правилом 2 м; просветы записаны фактически.<span class="why">Под покраску нужна более строгая плоскость, чем под плитку.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Углы 90° проверены угольником там, где встанут шкафы, двери и сантехника.<span class="why">Кривой угол в зоне кухни виден щелью между шкафом и стеной.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Пустоты под штукатуркой простучаны: глухой звук — отслоение, требовать вскрытия.<span class="why">Пустота под краской вспучивается и отваливается куском.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Стыки новой и старой штукатурки без трещин, наплывов и раковин.<span class="why">Шов «старое-новое» трещит первым — его смотрят отдельно.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Стяжка проверена по горизонтали уровнем или лазером; бугры и ямы замерены.<span class="why">Бугор в 5 мм под ламинатом даёт скрип и люфт замков.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Стяжка простучана на пустоты и осмотрена на трещины, включая углы и пороги.<span class="why">Пустотная стяжка продавливается под мебелью.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Уклоны в мокрых зонах выполнены к трапу, вода не застаивается.<span class="why">Застой воды — постоянная лужа и разводы.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Примыкания стяжки к стенам, гильзы и проходы труб без щелей; демпферная лента на месте.<span class="why">Жёсткое примыкание без ленты даёт трещину по периметру.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>4. Гидроизоляция санузла</h3>
+    <p class="intro">Единственный этап, который проверяется только до плитки. После укладки доказать качество слоя невозможно — принимаем по фото и осмотру.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Все слои сфотографированы по каждому санузлу отдельно, с привязкой и датой.<span class="why">Через год претензию подтверждать нечем.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Гидроизоляция заведена на стены: замерить высоту подъёма и сравнить с согласованной.<span class="why">Высота в душевой зоне и по остальному периметру — разная.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Углы и примыкания пол-стена усилены лентой или дополнительным слоем.<span class="why">Углы — место большинства протечек к соседям снизу.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Вокруг выводов труб, трапа и слива герметизация без разрывов и отслоений.<span class="why">Зазор вокруг трубы обходится водой по капилляру.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Покрытие сплошное, без пузырей и вздутий; нахлёсты по инструкции материала.<span class="why">Пузырь под плиткой — карман, куда уходит вода.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Проба водой проводилась: уровень и время выдержки записать, следов протечки нет.<span class="why">Проба — единственная проверка результата до плитки.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Борт у ванны и в душевой проклеен, стык пол-стена закрыт герметиком.<span class="why">Открытый стык тянет воду под ванну.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>5. Плитка</h3>
+    <p class="intro">Смотреть при том свете, при котором будете жить. Плоскость и пустоты — причины переделки, швы и подрезка — причины «не нравится».</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Плоскость облицовки проверена правилом и уровнем: нет «завалов» на стыках и у стен.<span class="why">Завал виден бликом от света вдоль стены.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Каждая плитка простучана на пустоты; звонкий звук — переклеить до затирки.<span class="why">Пустотная плитка отходит от стены без внешней причины.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Ширина швов одинаковая, линии совпадают на противоположных стенах и по высоте.<span class="why">Разъехавшиеся швы видны на любой стене.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Углы ровные: запил под 45° или уголок по договору; сколов эмали нет.<span class="why">Скол на углу не лечится затиркой.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Подрезка у стен без узких обрезков меньше половины плитки; симметрия сохранена.<span class="why">Обрезок в 2 см у двери — первое, что бросается в глаза.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Отверстия под розетки, смесители и крюки без трещин; выводы сидят ровно и заподлицо.<span class="why">Трещина от сверла идёт по всей плитке.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Затирка: швы заполнены равномерно, без раковин и пустот; тип — по договору.<span class="why">Недозаполненный шов набирает грязь и темнеет пятнами.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Пол в мокрой зоне: уклон к трапу, вода уходит без застоя, порог и поддон без луж.<span class="why">Лужа — постоянная сырость и плесень в швах.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>6. Стены и потолок (шпаклёвка, покраска)</h3>
+    <p class="intro">Проверять боковым светом от лампы или фонаря под острым углом: при прямом свете видно только ровный цвет.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Плоскость стен и потолка проверена правилом и лампой сбоку: теней, волн и «ступеней» нет.<span class="why">Волны видны только на скользящем свете.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Линии углов, откосов и примыканий потолок-стена ровные, без гуляющей геометрии.<span class="why">Кривая линия угла читается на фоне белого потолка.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Швы листов армированы и прошпаклёваны, под краской не проступают.<span class="why">Неармированный шов даёт трещину через 2–3 месяца.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Покраска без полос, пятен и проплешин; на одной плоскости нет разных оттенков.<span class="why">Разнотон между банками проявляется на солнце.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Нет наплывов, потёков, шагрени, пыли и мусора под слоем краски.<span class="why">Пылинки под краской не убрать без перекраски.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Границы покраски ровные, подтёков на соседнюю поверхность нет.<span class="why">Подтёк на потолке виден при любом свете.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Поверхность под обои или второй слой однородная по шероховатости, загрунтована.<span class="why">Разная впитываемость даёт пятна при финишной окраске.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Откосы окон и дверей, отливы и подоконники без зазоров, окрашены в один тон.<span class="why">Щель под подоконником тянет холод и конденсат.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>7. Полы (ламинат или паркет)</h3>
+    <p class="intro">Принимать после монтажа плинтусов, но до расстановки мебели: по пустой комнате слышно скрип и видно каждую волну.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Основание готово: стяжка сухая, обеспылена, перепад проверен по всей комнате.<span class="why">Влажная стяжка под ламинатом — вздутие замков через месяц.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Подложка уложена сплошным слоем, без нахлёстов «в гармошку»; пароизоляция по материалу.<span class="why">Сбитая подложка даёт неравномерный пол.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Замки и стыки без зазоров и люфта; при проходе по площади скрипа нет.<span class="why">Скрип слышно только ногами — пройти комнату по диагонали.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Рисунок и направление укладки совпадают между комнатами; переходы закрыты порогом.<span class="why">Разное направление досок видно из проёма.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Компенсационный зазор у стен и под наличниками есть и закрыт плинтусом.<span class="why">Пол без зазора вспучивается при сезонной влажности.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Плинтус прилегает без щелей, стыки запилены, крепления не торчат, углы сведены.<span class="why">Щель под плинтусом видна на фоне светлой стены.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Покрытие без сколов, царапин, следов клея и пены; лак или масло без наплывов.<span class="why">Царапины после мебели уже не отличить от брака.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>8. Натяжные потолки</h3>
+    <p class="intro">Монтаж после покраски и плитки, но до полов: профиль сверлят, стружка остаётся внизу. Светильники и люки ставятся после полотна.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Профиль выставлен по уровню, зазор у стен одинаковый, стык с плиткой закрыт вставкой.<span class="why">Перекошенный профиль виден по линии потолка на фоне светлой стены.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Полотно без волн, складок и пузырей при включённом свете.<span class="why">Волны видны только на скользящем свете — смотреть сбоку.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Углы без перекосов и «гармошки», полотно не отходит от профиля.<span class="why">Угол — первое, что бросается в глаза при входе.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Обход труб, вентиляции и люков: кольца приклеены, зазоров нет.<span class="why">Щель вокруг трубы — путь для влаги, пыли и запаха.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Швы (если полотно сварное) совпадают с линиями комнаты и не видны при свете.<span class="why">Шов через центр комнаты виден всегда, его место выбирают до заказа.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Светильники, кольца и закладные на месте: выводы совпадают, люстры держатся.<span class="why">Переделка — демонтаж и повторная натяжка полотна.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">При лёгком нажатии полотно возвращается, без хлопков и «барабана».<span class="why">Слабое натяжение провиснет через месяц.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Паспорт и гарантия на полотно; температура и влажность при монтаже по инструкции.<span class="why">Гарантия действует только при соблюдении условий монтажа.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>9. Двери (4 шт.: проём 2,40 м, створ 70 см в санузлы, 80 см в комнаты)</h3>
+    <p class="intro">Замерять каждый из четырёх проёмов и записывать фактическую высоту и ширину: 2,40 м — высота проёма, проверяется до заказа полотен.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Фактическая высота и ширина каждого проёма замерены и записаны под створ 70 и 80 см.<span class="why">Разнапряжённые проёмы — обычная причина, по которой дверь «не встала».</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Коробки выставлены по уровню и отвесу, зазоры между коробкой и стеной одинаковые.<span class="why">Перекос коробки на 3 мм — самозакрывающаяся дверь.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Зазор между створом и коробкой 2–3 мм по периметру — проверить в трёх точках и по верху.<span class="why">Меньше — дверь трёт; больше — продувает.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Створ не задевает пол и порог, открывается без усилия, фиксируется в любом положении.<span class="why">Дверь, которая едет сама, — перекос петель или коробки.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Притвор равномерный, уплотнитель без разрывов, просвета по контуру нет.<span class="why">Просвет — шум и сквозняк из подъезда.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Фурнитура: петли без люфта и скрипа, ручки и защёлки работают, планка выставлена.<span class="why">Люфт петли через год превращается в провис полотна.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Наличники и доборы: стыки под 45° без щелей, крепления не видны, примыкание плотное.<span class="why">Щель в стыке наличника не закрывается ничем, кроме переделки.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Замок и защёлка в санузле работают, аварийное открывание снаружи возможно.<span class="why">Заклинившая дверь в санузле — ситуация, которую проверяют до заселения.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>10. Кухня и техника</h3>
+    <p class="intro">Заказ от 14.12.2026, 80 рабочих дней, ориентир готовности 14.04.2027. При приёмке сверять по спецификации заказа, а не по памяти.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Комплектность при доставке: модули, фасады, столешница, фартук, цоколь, фурнитура — сверить по спецификации.<span class="why">Недостающую позицию ждать ещё один цикл производства.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Геометрия стен и углов в зоне кухни проверена до монтажа, отклонения зафиксированы.<span class="why">Кухня встаёт только в прямоугольное помещение.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Каждая точка подключения работает: вода, слив, электрика; розетки доступны.<span class="why">Розетка за глухим шкафом — удлинитель на всю жизнь.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Вытяжка подключена, обратный клапан на месте, тяга проверена листом бумаги.<span class="why">Без клапана вытяжка гонит воздух обратно в квартиру.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Столешница и фартук: стыки без щелей, кромка ровная, примыкание герметизировано, врезки без сколов.<span class="why">Щель в стыке набирает воду и вздувается.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Фасады: зазоры одинаковые по линии, доводчики отрегулированы, двери не задевают друг друга.<span class="why">Разные зазоры видны сразу.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Ящики, петли и подъёмники ходят плавно, доводчики срабатывают, перекосов нет.<span class="why">Люфт направляющих — скрип и стук при каждом открывании.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Мойка, смеситель, посудомоечная машина, холодильник и плита проверены в работе.<span class="why">«Подключено» и «работает» — разные вещи.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="acc">
+    <h3>11. Финиш и уборка</h3>
+    <p class="intro">Последняя приёмка: всё, что осталось «на потом», собирается в один список. Пока он не пуст — акт не подписывается.</p>
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox"><span class="txt">Плинтусы, пороги, заглушки, решётки, ревизионные люки смонтированы, ничего не «ждёт запчасть».<span class="why">«Доделаем позже» после акта доделывается месяцами.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Розетки и выключатели с рамками, без зазоров, повторно проверены под нагрузкой.<span class="why">Проверка под нагрузкой выявляет плохой контакт.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Сантехника в работе: смесители не текут, слив уходит, унитаз закреплён, сифон сухой.<span class="why">Мокрое пятно под сифоном появляется через сутки.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Светильники на месте, включаются, мерцания нет; выключатели в правильных точках.<span class="why">Мерцание — плохой контакт, а не «так и должно быть».</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Повторный осмотр стен, полов и дверей на царапины, сколы и следы краски.<span class="why">Финишные повреждения фиксируются только до мебели.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Окна и балконный блок: створки регулируются, штапики и уплотнители на месте.<span class="why">Регулировку после отделки делают бесплатно только сейчас.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Мусор вывезен, полы вымыты, пыли нет в шкафах, углах, на вентиляции и светильниках.<span class="why">Пыль из вентканала оседает ещё месяц.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox"><span class="txt">Собран комплект: фото скрытых работ, паспорта и гарантии, подписанный чек-лист.<span class="why">Без фото гарантия на скрытые работы — только на словах.</span></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Контрольные даты</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Дата</th><th>Событие</th><th>Что должно быть сделано к ней</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">27.12.2026</td><td>Договор и закупки</td><td>Договор подписан, график платежей согласован, трубы с коллектором и кабель заказаны</td></tr>
+        <tr><td class="mono">24.01.2027</td><td>Водоснабжение</td><td>Коллектор в шкафчике над инсталляцией, опрессовка записана, трубы не закрыты</td></tr>
+        <tr><td class="mono">31.01.2027</td><td>Электрика</td><td>До 10 точек из потолочных коробов, трассы сфотографированы, новые линии подписаны в щите</td></tr>
+        <tr><td class="mono">07.02.2027</td><td>Гидроизоляция и штукатурка</td><td>Слои сфотографированы, локальные стены закрыты, поверхность под плитку готова</td></tr>
+        <tr><td class="mono">28.02.2027</td><td>Плитка готова</td><td>Санузел, кухня и коридор облицованы, швы и уклоны проверены</td></tr>
+        <tr><td class="mono">21.03.2027</td><td>Покраска готова</td><td>Стены и потолки окрашены, стык с плиткой закрыт</td></tr>
+        <tr><td class="mono">28.03.2027</td><td>Потолки смонтированы</td><td>Полотно натянуто до полов, светильники и люки проверены</td></tr>
+        <tr><td class="mono">04.04.2027</td><td>Полы готовы</td><td>Покрытие уложено, зазоры у стен и пороги проверены</td></tr>
+        <tr><td class="mono">11.04.2027</td><td>Двери готовы</td><td>4 межкомнатные двери выставлены, зазоры 2–3 мм, фурнитура работает</td></tr>
+        <tr><td class="mono">14.04.2027</td><td>Кухня готова к доставке</td><td>80 рабочих дней от 14.12.2026; полы и двери к этому моменту закончены</td></tr>
+        <tr><td class="mono">09.05.2027</td><td>Приёмка</td><td>Недоделки закрыты, акты и гарантии собраны</td></tr>
+        <tr><td class="mono">30.05.2027</td><td>Заезд</td><td>Буфер использован на сдвиги или оставлен как запас</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Сроки — оценка от 13.12.2026, не проверены у подрядчика и поставщиков. Кухня: 80 рабочих дней с 14.12.2026 при праздниках 1–8 января, 23 февраля и 8 марта даёт ориентир 14.04.2027. Первый сдвиг больше недели — пересчитать хвост графика, а не догонять в последний месяц.</p>
+</section>
+
+<footer>
+  <p>Документ предварительный: собран по вашим данным (65 м², предчистовая отделка, бригада с бригадиром, кухня заказана 14.12.2026) и обычной технологии ремонта. Даты поставок и работ уточняются у исполнителей; цены и нормы не проверялись.</p>
+  <p>Отметки в чек-листе не сохраняются — файл для печати или ручных пометок. Автономный HTML без внешних зависимостей, печатается на A4 горизонтально.</p>
+</footer>
+
+</div>
+</body>
+</html>

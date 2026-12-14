@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт квартиры: порядок, решения, деньги</title>
+<style>
+:root{
+  --bg:#E8EEF4; --ink:#2C3E50; --muted:#666666; --accent:#1E3A5F;
+  --line:#D1D9E0; --alarm:#B3261E;
+  --sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+  --mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+}
+.page{max-width:1000px; margin:0 auto; padding:48px 28px 64px}
+header.top{margin-bottom:36px; animation:rise .45s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){header.top{animation:none}}
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:14px;
+}
+h1{
+  font-size:38px; line-height:1.12; font-weight:650; letter-spacing:-.015em;
+  margin:0 0 14px; max-width:22ch;
+}
+.lede{font-size:17px; color:var(--muted); max-width:62ch; margin:0 0 28px}
+.figures{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:0;
+  background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden;
+}
+.figure{padding:14px 16px; border-right:1px solid var(--line)}
+.figure:last-child{border-right:none}
+.figure .k{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:7px;
+}
+.blank{
+  display:block; height:20px; border-bottom:1.5px dashed #9FAFBE;
+}
+.val{
+  display:block; font-family:var(--mono); font-size:15px; font-weight:600;
+  line-height:1.3; padding-bottom:3px; border-bottom:1.5px solid var(--line);
+}
+.figure .hint{font-size:12px; color:var(--muted)}
+
+h2{
+  font-size:23px; line-height:1.2; font-weight:650; margin:0 0 6px;
+  letter-spacing:-.01em;
+}
+.sec{margin:44px 0 0; break-inside:avoid}
+.sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:14px}
+.sec-num{
+  font-family:var(--mono); font-size:12px; color:var(--accent);
+  letter-spacing:.08em; padding-top:5px; min-width:22px;
+}
+.sec-sub{color:var(--muted); font-size:14.5px; margin:0 0 18px 36px; max-width:66ch}
+.sec-body{margin-left:36px}
+.deck{color:var(--muted); font-size:14.5px; margin:0 0 16px; max-width:68ch}
+@media (max-width:700px){
+  .page{padding:32px 16px 48px}
+  h1{font-size:29px}
+  .figures{grid-template-columns:repeat(2,1fr)}
+  .figure{border-bottom:1px solid var(--line)}
+  .figure:nth-child(2n){border-right:none}
+  .sec-sub,.sec-body{margin-left:0}
+}
+
+table{width:100%; border-collapse:collapse; font-size:14.5px}
+th{
+  text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  padding:0 12px 8px 0; border-bottom:1px solid var(--ink); vertical-align:bottom;
+}
+td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+tbody tr:hover{background:#fff}
+td .small{display:block; font-size:12.5px; color:var(--muted); margin-top:3px}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+table.compact td{padding-top:9px;padding-bottom:9px}
+.tbl-wrap{overflow-x:auto}
+
+.pick{table-layout:auto}
+.pick td:first-child{font-weight:600; min-width:170px}
+.pick tr.rec td{background:#fff; box-shadow:inset 3px 0 0 var(--accent)}
+.pick tr.rec td:first-child{padding-left:12px}
+.rec-note{
+  font-size:13.5px; color:var(--muted); margin:12px 0 0; padding-left:12px;
+  border-left:2px solid var(--accent);
+}
+
+/* structural centre: dependency rail */
+.rail{list-style:none; margin:0; padding:0}
+.stop{position:relative; padding:0 0 26px 52px; break-inside:avoid}
+.stop::before{
+  content:""; position:absolute; left:15px; top:32px; bottom:0; width:2px;
+  background:var(--line);
+}
+.stop:last-child::before{display:none}
+.stop .node{
+  position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%;
+  background:#fff; border:2px solid var(--accent); color:var(--accent);
+  font-family:var(--mono); font-size:12px; font-weight:600;
+  display:flex; align-items:center; justify-content:center;
+}
+.stop h3{font-size:16.5px; font-weight:650; margin:4px 0 4px}
+.stop p{margin:0 0 7px; font-size:14.5px}
+.stop .dep,.stop .par{
+  font-size:13.5px; color:var(--muted); margin:0 0 4px; padding-left:0;
+}
+.stop .dep b,.stop .par b{
+  font-family:var(--mono); font-size:10px; letter-spacing:.07em;
+  text-transform:uppercase; font-weight:600; color:var(--accent);
+  display:inline-block; min-width:118px;
+}
+.stop .par b{color:var(--muted)}
+.stop.blocked .node{border-color:var(--alarm); color:var(--alarm)}
+.stat{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid var(--line); border-radius:2px; padding:1px 5px; margin-left:8px;
+  vertical-align:2px; font-weight:600; white-space:nowrap; color:var(--muted);
+}
+.stat.done{color:var(--muted); border-color:#B9C6D2}
+.stat.next{color:var(--accent); border-color:var(--accent)}
+.stop.blocked h3::after{
+  content:"блокирует"; font-family:var(--mono); font-size:9.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--alarm); border:1px solid var(--alarm);
+  border-radius:2px; padding:1px 5px; margin-left:8px; vertical-align:2px;
+  font-weight:600; white-space:nowrap;
+}
+.callout{
+  margin:18px 0 0; padding:14px 16px; background:#fff; border:1px solid var(--line);
+  border-left:3px solid var(--accent); font-size:14px;
+}
+.callout.alarm{border-left-color:var(--alarm)}
+.callout b{font-weight:650}
+
+.phase{margin:0 0 24px; break-inside:avoid}
+.phase-head{
+  display:flex; align-items:baseline; gap:10px; margin:0 0 8px;
+  padding-bottom:7px; border-bottom:1px solid var(--line);
+}
+.phase-head .tag{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--accent);
+}
+.phase-head .note{font-size:12.5px; color:var(--muted); margin-left:auto}
+ul.check{list-style:none; margin:0; padding:0}
+ul.check li{font-size:15px; break-inside:avoid}
+ul.check label.chk{display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer}
+ul.check input[type=checkbox]{
+  flex:0 0 auto; width:16px; height:16px; margin:4px 0 0; accent-color:var(--accent);
+}
+ul.check .txt{display:block}
+ul.check .why{
+  display:block; font-size:13px; color:var(--muted); margin-top:2px; max-width:74ch;
+}
+ul.check li.crit b{color:var(--alarm); font-weight:650}
+ul.check li.crit .why{color:#8a4a45}
+
+.pairs{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); background:#fff; border-radius:4px; overflow:hidden}
+.pairs > div{padding:14px 16px}
+.pairs .yes{border-right:1px solid var(--line)}
+.pairs h4{
+  margin:0 0 8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.pairs .yes h4{color:var(--accent)}
+.pairs .no h4{color:var(--alarm)}
+.pairs p{margin:0 0 10px; font-size:14px}
+.pairs p:last-child{margin-bottom:0}
+.pairs p q{font-style:normal}
+@media (max-width:700px){.pairs{grid-template-columns:1fr}.pairs .yes{border-right:none;border-bottom:1px solid var(--line)}.kv{grid-template-columns:1fr}.kv > div:nth-child(odd){border-right:none}}
+
+.kv{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); background:#fff; border-radius:4px; overflow:hidden; margin:0}
+.kv > div{padding:12px 14px; border-bottom:1px solid var(--line)}
+.kv > div:nth-child(odd){border-right:1px solid var(--line)}
+.kv dt{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.kv dd{margin:4px 0 0; font-size:14px; line-height:1.45}
+.total td{border-top:2px solid var(--ink); border-bottom:none; font-weight:650}
+.money td:nth-child(2),.money td:nth-child(3){font-family:var(--mono); color:#93A3B2; white-space:nowrap}
+.note{font-size:13px; color:var(--muted); margin:14px 0 0; max-width:74ch}
+footer{
+  margin-top:52px; padding-top:18px; border-top:1px solid var(--line);
+  font-size:12.5px; color:var(--muted); max-width:82ch;
+}
+footer p{margin:0 0 6px}
+@media print{
+  body{background:#fff; font-size:11pt}
+  .page{max-width:none; padding:0}
+  header.top{animation:none}
+  .sec{margin-top:22px}
+  tbody tr:hover{background:transparent}
+  .figure .blank{border-bottom-color:var(--muted)}
+  .callout,table,.pairs,ul.check li{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="eyebrow">Рабочий документ · ремонт квартиры</div>
+  <h1>Ремонт квартиры: порядок, решения, деньги</h1>
+  <p class="lede">Планирую ремонт 65 м² евротрешки: бригада без прораба делает этапы под ключ до чистовой, проект и дизайн — на мне. Задача — уложиться в 5–6 месяцев и не переделывать сделанное.</p>
+
+  <div class="figures">
+    <div class="figure"><span class="k">Площадь</span><span class="val">65 м²</span><span class="hint">евротрешка: двушка + кухня-гостиная</span></div>
+    <div class="figure"><span class="k">Бюджет</span><span class="blank"></span><span class="hint">не определён, считаем по смете</span></div>
+    <div class="figure"><span class="k">Срок до заезда</span><span class="val">5–6 месяцев</span><span class="hint">жёсткая дата: —</span></div>
+    <div class="figure"><span class="k">Формат работ</span><span class="val">Бригада без прораба</span><span class="hint">под ключ до чистовой, проект — сам</span></div>
+    <div class="figure"><span class="k">Стадия</span><span class="val">Планирование</span><span class="hint">квартира в предчистовой отделке</span></div>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Формат работ</h2></div>
+  <p class="sec-sub">Решено: бригада с бригадиром, без прораба. Проект, дизайн и приёмка — на вас; расходники и крепёж — на бригаде.</p>
+  <div class="sec-body">
+    <dl class="kv">
+      <div><dt>Кто ведёт работы</dt><dd>Бригадир: очередь этапов, люди, вопросы на объекте</dd></div>
+      <div><dt>Прораб</dt><dd>Отдельной роли нет — организация и приёмка делятся между вами и бригадиром</dd></div>
+      <div><dt>Смета</dt><dd>По позициям: объёмы и цены за работу, а не одна сумма</dd></div>
+      <div><dt>Договор</dt><dd>Простой, но письменный: этапы, сроки, оплата после приёмки, гарантия</dd></div>
+      <div><dt>Материалы</dt><dd>Крупное — вы, расходники — бригада; чек хранит тот, кто покупает</dd></div>
+      <div><dt>Электрика</dt><dd>Щит и часть розеток уже есть; до 10 новых точек из потолочных коробов</dd></div>
+      <div><dt>Водоснабжение</dt><dd>Первый этап: коллектор в туалете над инсталляцией, шкафчик с люком</dd></div>
+      <div><dt>Приёмка</dt><dd>Лично, наездами; фото и акт по каждому этапу</dd></div>
+    </dl>
+    <div class="callout"><b>Два слабых места схемы:</b> договора пока нет, а материалы «пополам» легко превращаются в спор о чеках. Закрыть до демонтажа: подписать короткий договор и договориться, что наценки на материалы нет.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Порядок работ: что от чего зависит</h2></div>
+  <p class="sec-sub">Квартира в предчистовой отделке: стяжка и стены готовы. Первый шаг — переукладка водоснабжения; электрика точечная, до 10 точек из существующих потолочных коробов. Кухня заказана, остальные закупки — нет.</p>
+  <div class="sec-body">
+    <ol class="rail">
+      <li class="stop">
+        <span class="node">01</span>
+        <h3>Обмеры, планировка, согласования<span class="stat done">готово</span></h3>
+        <p>План с точными размерами, расстановка мебели и техники, решение по мокрым зонам.</p>
+        <p class="dep"><b>Согласование</b> не требуется: планировка остаётся как есть, несущие стены и мокрые зоны не трогаем.</p>
+        <p class="par"><b>Закрыто</b> смета по позициям и формат работ; проект электрики готов.</p>
+      </li>
+      <li class="stop">
+        <span class="node">02</span>
+        <h3>Водоснабжение: коллектор в туалете<span class="stat next">первый шаг</span></h3>
+        <p>Разобрать коллекторный ряд застройщика, перенести трубы в туалет над инсталляцией, спрятать в шкафчик с люком.</p>
+        <p class="dep"><b>Не начинать</b> без согласованного списка контуров и доступа к стоякам; отключение воды — через УК.</p>
+        <p class="par"><b>Дальше</b> опрессовка и фото узла; только потом закрывать шкафчик и класть плитку.</p>
+      </li>
+      <li class="stop">
+        <span class="node">03</span>
+        <h3>Электрика: до 10 точек<span class="stat">из потолочных коробов</span></h3>
+        <p>2–3 новые точки в комнате: розетки, выключатели, выводы. Щит и часть розеток уже есть.</p>
+        <p class="dep"><b>Не начинать</b> до водоснабжения: иначе один и тот же потолок и стены вскрываются дважды.</p>
+        <p class="par"><b>Сразу после</b> — локальная штукатурка и гидроизоляция, пока трассы открыты.</p>
+      </li>
+      <li class="stop">
+        <span class="node">04</span>
+        <h3>Гидроизоляция и локальная штукатурка<span class="stat done">стяжка и стены готовы</span></h3>
+        <p>Мокрые зоны санузла и ремонт стен только в местах штроб и новых труб.</p>
+        <p class="dep"><b>Не начинать</b>, пока разводка не принята и не опрессована: течь под плиткой вскрывается вместе с плиткой.</p>
+        <p class="par"><b>Параллельно</b> заказать плитку одной партией с запасом 10 % и ванну; замер потолка — после штукатурки.</p>
+      </li>
+      <li class="stop">
+        <span class="node">05</span>
+        <h3>Плитка: санузел и фартук</h3>
+        <p>Укладка, швы, уклоны к трапу, подрезка у выводов.</p>
+        <p class="dep"><b>Не начинать</b>, пока стяжка и штукатурка не высохли по паспорту смеси и не проверены уровнем.</p>
+        <p class="par"><b>Параллельно</b> заказать двери, плинтус и светильники; согласовать расположение люка ревизии.</p>
+      </li>
+      <li class="stop">
+        <span class="node">06</span>
+        <h3>Чистовая отделка</h3>
+        <p>Шпаклёвка, покраска, обои. Самый заметный этап и самый зависимый от предыдущих.</p>
+        <p class="dep"><b>Не начинать</b>, пока не закончены мокрые процессы и штукатурка: влага проступит через краску. Потолок — уже после покраски.</p>
+        <p class="par"><b>Параллельно</b> заказать свет, мебель и двери; собрать фурнитуру и замер потолка.</p>
+      </li>
+      <li class="stop">
+        <span class="node">07</span>
+        <h3>Натяжные потолки<span class="stat next">после покраски</span></h3>
+        <p>Профиль по периметру, полотно, обходы труб и светильников.</p>
+        <p class="dep"><b>Не начинать</b> до покраски и плитки: полотно ставится последним из грязных работ, иначе его испачкают и придётся перетягивать.</p>
+        <p class="par"><b>До полов</b> — профиль сверлят, стружка остаётся внизу; светильники и люки ставятся после полотна.</p>
+      </li>
+      <li class="stop">
+        <span class="node">08</span>
+        <h3>Полы, двери, плинтус</h3>
+        <p>Финальная геометрия помещения: зазоры, пороги, наличники.</p>
+        <p class="dep"><b>Не начинать</b>, пока не высохла стяжка, не закончена покраска и не натянут потолок; двери ставить после плитки, иначе зазоры не сойдутся.</p>
+        <p class="par"><b>Параллельно</b> принять и сфотографировать скрытые работы, собрать акты и чеки.</p>
+      </li>
+      <li class="stop">
+        <span class="node">09</span>
+        <h3>Кухня, мебель, подключение</h3>
+        <p>Сборка, техника, свет, финальная уборка.</p>
+        <p class="dep"><b>Не начинать</b>, пока не готовы электрика, вентиляция и выводы воды; стены под шкафами должны быть выровнены.</p>
+        <p class="par"><b>Параллельно</b> составить список недоделок письменно — до финального расчёта.</p>
+      </li>
+    </ol>
+    <div class="callout alarm"><b>Три пункта блокируют всё остальное:</b> опрессовка до закрытия коллектора, электрика до штукатурки, потолок до полов. Ошибка в любом из них стоит вскрытия готовой отделки.</div>
+    <div class="callout"><b>Узкое место — поставки, а не бригада.</b> Кухня заказана 14.12.2026 на 80 рабочих дней: ориентир 14 апреля 2027. Плитку, двери и потолки заказывать до чистовых — это оставшиеся длинные позиции.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Чек-листы по фазам</h2></div>
+  <p class="sec-sub">Закрыто: обмеры, решения, смета по позициям, приёмка за вами. Открыто до старта: бюджет с резервом, договор, соседи. Метки фаз — ориентир; свои сроки проставьте после сметы.</p>
+  <div class="sec-body">
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">До старта</span><span class="note">2–4 недели</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" checked aria-label="Замерить всё и перенести на план"><span class="txt">Замерить всё и перенести на план: стены, окна, стояки, вентиляция, высоты.
+          <span class="why">Точные обмеры есть — смета и закупки опираются на них, а не на глаз.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" checked aria-label="Планировка без перепланировки"><span class="txt">Перепланировка не требуется: стены, проёмы и мокрые зоны не трогаем.
+          <span class="why">Планировка остаётся как есть — согласование не нужно, риск штрафа снят.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" checked aria-label="Получить смету по позициям"><span class="txt">Получить смету по позициям, а не общую сумму.
+          <span class="why">Смета по позициям от бригады есть: видно, за что платите, и есть с чем сравнивать.</span></span></label></li>
+        <li class="crit"><label class="chk"><input type="checkbox" checked aria-label="Утвердить расстановку мебели и техники"><span class="txt"><b>Утвердить расстановку мебели и техники.</b>
+          <span class="why">Расстановка утверждена — розетки, выводы воды и вентиляция считаются от неё.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Согласовать коллектор и шкафчик"><span class="txt">Согласовать схему коллектора и место шкафчика над инсталляцией.
+          <span class="why">Список контуров и размер шкафчика определяют, где закончится вода и начнётся плитка.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Зафиксировать бюджет и резерв"><span class="txt">Зафиксировать бюджет и резерв 10–15 % отдельной строкой.
+          <span class="why">Пока не зафиксирован: бюджета нет и резерв не заложен — нужен хотя бы потолок по смете.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Обсудить схему оплаты бригаде"><span class="txt">Обсудить схему оплаты: аванс, этапы, акт до денег.
+          <span class="why">Ещё не обсуждали. Без этого смета есть, а порядка расчётов нет.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Договориться с УК и соседями"><span class="txt">Договориться с УК и соседями о времени шумных работ и вывозе мусора.
+          <span class="why">Пока не согласовано: закрыть до демонтажа, иначе первая жалоба остановит работы.</span></span></label></li>
+        <li class="crit"><label class="chk"><input type="checkbox" aria-label="Проверить договор"><span class="txt"><b>Проверить договор:</b> объём работ, сроки, оплата по этапам, акты, гарантия, ответственность.
+          <span class="why">Договора пока нет. Даже короткий должен содержать этапы, сроки, оплату после приёмки и гарантию.</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Нулевой цикл</span><span class="note">1–2 недели</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Отключить и защитить стояки"><span class="txt">Отключить и защитить стояки, обесточить линии, закрыть вентиляцию от пыли.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Демонтировать и вывезти мусор"><span class="txt">Демонтировать, вывезти мусор, сохранить то, что остаётся.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Проверить основание"><span class="txt">Проверить основание: трещины, сырость, кривизна стен и потолков.
+          <span class="why">Скрытый дефект дешевле найти сейчас, чем после штукатурки.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Согласовать фотофиксацию"><span class="txt">Согласовать фотофиксацию: до и после каждого этапа, скрытые работы — обязательно.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Черновые</span><span class="note">3–6 недель</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Смонтировать коллектор"><span class="txt">Смонтировать коллектор в туалете над инсталляцией, каждый контур подписать.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Опрессовать воду"><span class="txt">Опрессовать ХВС и ГВС, записать давление и время выдержки.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Сделать электрику"><span class="txt">До 10 точек из существующих потолочных коробов; новые линии подписать в щите.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Сделать гидроизоляцию санузла"><span class="txt">Сделать гидроизоляцию санузла с заходом на стены, проверить уклоны к трапу.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Локальная стяжка и штукатурка"><span class="txt">Локально залить стяжку и оштукатурить в местах штроб и новых труб; сушить по паспорту смеси.
+          <span class="why">Основные стяжка и стены уже готовы — мокрые работы идут только пятнами.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Закрыть короба после приёмки"><span class="txt">Закрывать короба и штробы только после приёмки и фото скрытых работ.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Чистовые</span><span class="note">3–5 недель</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Купить плитку одной партией"><span class="txt">Купить плитку одной партией и с запасом 10 %.
+          <span class="why">Докупить партию через месяц почти нельзя: оттенок отличается.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Уложить плитку"><span class="txt">Уложить плитку, проверить швы, углы, уклоны и подрезку у выводов.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Шпаклевать и красить"><span class="txt">Шпаклевать и красить без сквозняка, при влажности по инструкции производителя.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Смонтировать натяжные потолки"><span class="txt">Смонтировать натяжные потолки после покраски и плитки, до полов.
+          <span class="why">Профиль сверлят — стружка останется внизу; светильники и люки ставятся после полотна.</span></span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Поставить двери"><span class="txt">Ставить двери после плитки и стяжки, проверять зазоры и пороги.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Уложить полы"><span class="txt">Уложить полы с зазором у стен под плинтус, не прижимать вплотную.</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Финиш и приёмка</span><span class="note">1–2 недели</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Подключить кухню и технику"><span class="txt">Подключить кухню и технику, проверить все выводы и сливы.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Проверить розетки, свет и воду"><span class="txt">Проверить каждую розетку, выключатель, светильник, воду и канализацию.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Собрать документы"><span class="txt">Собрать документы: акты, чеки, гарантии, схему разводки и щита.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Сфотографировать скрытые работы"><span class="txt">Сфотографировать скрытые работы с привязкой к стенам и сохранить фото отдельно.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Составить список недоделок"><span class="txt">Составить список недоделок письменно и подписать срок устранения до финального расчёта.</span></label></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Что решать и к какому моменту</h2></div>
+  <p class="sec-sub">Большая часть решений закрыта: квартира в предчистовой отделке, планировка не меняется, щит и часть розеток есть. Открыты полы, вентиляция и цвет стен — их нельзя откладывать дальше штукатурки.</p>
+  <div class="sec-body">
+    <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th>Решение</th><th>Что выбрано</th><th>Когда нужно</th><th>Что будет, если поздно</th></tr></thead>
+      <tbody>
+        <tr><td>Планировка</td><td>Без изменений, перепланировки нет</td><td>Закрыто</td><td>—</td></tr>
+        <tr><td>Расстановка мебели и техники</td><td>Утверждена</td><td>Закрыто</td><td>—</td></tr>
+        <tr><td>Водоснабжение</td><td>Коллектор в туалете над инсталляцией, шкафчик с люком</td><td>Первый этап, 11–24.01</td><td>Зашитый узел без доступа</td></tr>
+        <tr><td>Электрика: до 10 точек</td><td>Щит и часть розеток есть; новые — из потолочных коробов, по 2–3 в комнате</td><td>До штукатурки</td><td>Точки не там, вскрытие стен</td></tr>
+        <tr><td>Санузел</td><td>Ванна; гидроизоляция и плитка впереди</td><td>До закрытия коллектора</td><td>Течь и вскрытие плитки</td></tr>
+        <tr><td>Стены</td><td>ГКЛ выровнены и оштукатурены; локальная штукатурка в местах штроб</td><td>По ходу электрики</td><td>Трещины, неровности под плиткой</td></tr>
+        <tr><td>Стяжка</td><td>Существующая; локально под новые трубы</td><td>До чистовых</td><td>Пороги и зазоры у дверей</td></tr>
+        <tr><td>Потолок</td><td>Натяжной; замер после штукатурки, монтаж после покраски и плитки</td><td>22–28.03.2027</td><td>Профиль и полотно под пылью; переделка — демонтаж</td></tr>
+        <tr><td>Кухня</td><td>Заказана 14.12.2026, аванс оплачен, 80 рабочих дней</td><td>Ориентир 14.04.2027</td><td>Финиш упрётся в ожидание</td></tr>
+        <tr><td>Плитка</td><td>Санузел, кухня, коридор</td><td>До укладки</td><td>Докупка другим оттенком</td></tr>
+        <tr><td>Полы</td><td>Ламинат или паркет — не решено</td><td>До чистовых</td><td>Толщина меняет пороги и двери</td></tr>
+        <tr><td>Двери</td><td>4 межкомнатные: высота 2,40, створ 70 (санузлы) и 80 (комнаты); входную не трогаем</td><td>До чистовых</td><td>Подрезка полотна, зазоры</td></tr>
+        <tr><td>Вентиляция</td><td>Не решено</td><td>До закрытия коробов</td><td>Духота, переделка коробов</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Деньги</h2></div>
+  <p class="sec-sub">Суммы не заполнены намеренно: без площади, города и объёма работ любая цифра была бы выдуманной. Заполняем после обмеров и проверки цен; дату проверки ставим в подвал.</p>
+  <div class="sec-body">
+    <div class="tbl-wrap">
+    <table class="money">
+      <thead><tr><th>Статья</th><th>Экономно</th><th>Комфортно</th><th>Когда платить</th></tr></thead>
+      <tbody>
+        <tr><td>Локальный демонтаж и вывоз</td><td>—</td><td>—</td><td>По факту, после вывоза</td></tr>
+        <tr><td>Электрика: до 10 точек</td><td>—</td><td>—</td><td>После проверки точек и фото трасс</td></tr>
+        <tr><td>Водоснабжение: коллектор, трубы, шкафчик</td><td>—</td><td>—</td><td>После опрессовки и приёмки узла</td></tr>
+        <tr><td>Локальная стяжка и штукатурка</td><td>—</td><td>—</td><td>После высыхания и приёмки</td></tr>
+        <tr><td>Плитка и укладка</td><td>—</td><td>—</td><td>Материал — до начала, работы — по этапу</td></tr>
+        <tr><td>Чистовая отделка</td><td>—</td><td>—</td><td>По этапам</td></tr>
+        <tr><td>Полы</td><td>—</td><td>—</td><td>После чистовых работ</td></tr>
+        <tr><td>Натяжные потолки</td><td>—</td><td>—</td><td>Аванс при заказе, остаток после монтажа</td></tr>
+        <tr><td>Двери</td><td>—</td><td>—</td><td>4 межкомнатные: аванс при заказе, остаток при установке</td></tr>
+        <tr><td>Кухня</td><td>—</td><td>—</td><td>Аванс оплачен 14.12.2026, остаток по графику</td></tr>
+        <tr><td>Мебель и свет</td><td>—</td><td>—</td><td>После финиша, по наличию</td></tr>
+        <tr><td>Непредвиденное, 10–15 %</td><td>—</td><td>—</td><td>Не трогать до конца работ</td></tr>
+        <tr class="total"><td>Итого</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Правила, которые экономят больше, чем торг: платить после приёмки этапа, а не вперёд; аванс — минимальный и только по договору; все материалы — с чеками; не закупать всё сразу, кроме позиций с длинным сроком (плитка, кухня, двери, окна). Кухня: 80 рабочих дней с 14.12.2026 — ориентировочно 14.04.2027, это контрольная дата графика.</p>
+    <div class="callout alarm"><b>Денежные вопросы открыты:</b> бюджета и резерва нет, схема оплаты бригаде не обсуждалась. До демонтажа нужен хотя бы потолок по смете и правило «акт — потом деньги», иначе первая же доплата станет переговорами без позиции.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Что ломается и что тогда делать</h2></div>
+  <p class="sec-sub">Приоритеты: качество, сроки, отношения с соседями. Контроль наездами — значит каждый этап должен быть проверяем по фото и акту, иначе вы увидите только финал, когда переделывать дорого.</p>
+  <div class="sec-body">
+    <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th>Что ломается</th><th>Признак</th><th>Что делать сейчас</th><th>Порог</th></tr></thead>
+      <tbody>
+        <tr><td>Сроки поехали</td><td>Этап не сдан в срок второй раз</td><td>Письменно зафиксировать новый срок и причину</td><td>Сдвиг больше 2 недель — пересмотр графика и оплаты</td></tr>
+        <tr><td>Скрытый дефект</td><td>Трещины, сырость, кривые стены</td><td>Остановить этап, оценить объём, согласовать доплату заранее</td><td>Дороже 10 % этапа — менять решение, не догонять деньгами</td></tr>
+        <tr><td>Брак в чистовой</td><td>Пятна, швы, зазоры, волны</td><td>Список недоделок письменно до оплаты этапа</td><td>Переделка за счёт бригады, без спора по памяти</td></tr>
+        <tr><td>Работы без вашего контроля</td><td>Этап закрыт, фото нет</td><td>Требовать фото до закрытия, отчёт раз в 2–3 дня</td><td>Скрытые работы без фото — не принимать и не оплачивать</td></tr>
+        <tr><td>Течь или протечка</td><td>Мокрые пятна, падение давления</td><td>Перекрыть воду, вскрыть, устранить, опрессовать заново</td><td>Всегда останавливать работы</td></tr>
+        <tr><td>Кухня не встала</td><td>Зазоры, несовпадение с выводами</td><td>Замер по месту, подгонка, письменная претензия</td><td>Переделка за счёт виновного по договору</td></tr>
+        <tr><td>Просят доплату «сверх сметы»</td><td>Работы без согласования</td><td>Не платить до письменного согласования объёма</td><td>Любая сумма — только через допсоглашение</td></tr>
+        <tr><td>Деньги кончаются раньше</td><td>Резерв израсходован до чистовых</td><td>Стоп на необязательном, доделать жизненно важное</td><td>Заём на ремонт — крайний случай</td></tr>
+        <tr><td>Жалобы соседей</td><td>Звонки, визиты, обращения</td><td>Извиниться, дать телефон, сдвинуть шумные работы</td><td>Повторная жалоба — официальный график работ</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout"><b>Правило одного решения:</b> если проблема не угрожает конструкции и соседям и не меняет смету больше чем на 10 % этапа — решаю сам и двигаюсь дальше. Если дороже, касается несущих конструкций, газа или денег сверх согласованного — останавливаю этап, фиксирую письменно и только потом обсуждаю. Резерва нет, поэтому порог считается от этапа, а не от запаса.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Что говорить и чего не говорить</h2></div>
+  <p class="sec-sub">Вы общаетесь напрямую с мастерами и на объекте, решения делите с партнёром. Главный риск — устные договорённости, которые каждый запомнил по-своему.</p>
+  <div class="sec-body">
+    <div class="pairs">
+      <div class="yes">
+        <h4>Работает</h4>
+        <p>«После разговора на объекте пишу в чат: зафиксировал — делаем так, срок такой.»</p>
+        <p>«Изменение сначала с бригадиром, потом мастеру» — один канал, одно указание.</p>
+        <p>«Оплата по этапам, после приёмки и акта. Скрытые работы показываете до закрытия.»</p>
+        <p>«У нас ремонт с такого-то числа, вот мой телефон, о шумных работах предупрежу заранее.»</p>
+        <p>«Бюджет фиксируем вместе, окончательное решение по вкусу — за одним человеком.»</p>
+      </div>
+      <div class="no">
+        <h4>Портит</h4>
+        <p>«На объекте всё обсудили, записывать не надо.»</p>
+        <p>«Я сказал мастеру, он передаст бригадиру.» — два указания, виноватых нет.</p>
+        <p>«Сделайте быстрее, рассчитаемся потом.»</p>
+        <p>«Разберёмся по ходу.» — соседи становятся врагами раньше, чем вы это заметите.</p>
+        <p>«Давай посмотрим ещё варианты» — бесконечные правки вкуса без дедлайна.</p>
+      </div>
+    </div>
+    <div class="callout"><b>Один говоритель.</b> Раз общаетесь с мастерами напрямую, договоритесь: все указания идут через бригадира, а разговор на объекте заканчивается сообщением в чат. Это не бюрократия — это единственный способ доказать, что вы просили именно это.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Документы и следы</h2></div>
+  <p class="sec-sub">Ремонт заканчивается, а споры — нет. Одна папка на всё, чтобы через год найти нужное за минуту.</p>
+  <div class="sec-body">
+    <ul class="check">
+      <li class="crit"><label class="chk"><input type="checkbox" aria-label="Договор с приложением"><span class="txt"><b>Договор с приложением:</b> перечень работ, сроки, цена, гарантия.
+        <span class="why">Подпишем до демонтажа. Даже короткий договор закрывает спор «мы так не договаривались».</span></span></label></li>
+      <li><label class="chk"><input type="checkbox" checked aria-label="Смета по позициям"><span class="txt">Смета по позициям.
+        <span class="why">Смета есть: видно, за что платите, и есть с чем сравнивать.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="График платежей"><span class="txt">График платежей по этапам.
+        <span class="why">Пока не согласован — сделать вместе с договором, до демонтажа.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Акты приёмки по этапам"><span class="txt">Акты приёмки по этапам, включая скрытые работы.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Чеки и гарантии"><span class="txt">Чеки, накладные, гарантийные талоны на материалы и технику.</span></label></li>
+      <li><label class="chk"><input type="checkbox" checked aria-label="Схема электрики"><span class="txt">Схема электрики и планы: что где делается, что где кладётся.
+        <span class="why">Схема и планы уже есть — это ваша опора при спорах с мастерами.</span></span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Фото скрытых работ"><span class="txt">Фото скрытых работ до закрытия — с привязкой к стене.</span></label></li>
+      <li><label class="chk"><input type="checkbox" checked aria-label="Переписка и согласования"><span class="txt">Переписка и согласования: скриншоты в одну папку.
+        <span class="why">Всё хранится в переписке — заведите папку и пересылайте туда ключевые сообщения и файлы.</span></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Структура этапов и зависимостей — по обычной технологии ремонта квартиры; конкретные цены, сроки и нормы не проверялись (13.12.2026). До траты денег перепроверить: состав сметы, сроки поставки, требования к перепланировке в вашем регионе.</p>
+  <p>Отметки в чекбоксах не сохраняются: файл рассчитан на печать или ручные пометки. Прочерки заполняются после обмеров — вписывайте от руки или правьте файл.</p>
+</footer>
+
+</div>
+</body>
+</html>
