@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Покупки и материалы — ремонт 65 м²</title>
+<style>
+:root{--bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;--line:#D1D9E0;--soft:#F4F7FA;--warn:#8A4B08;--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+.page{max-width:1120px;margin:0 auto;padding:44px 24px 64px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:80ch;margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tab{display:inline-block;border:1px solid #B9C8D6;background:#fff;color:var(--accent);border-radius:4px;padding:7px 11px;text-decoration:none;font-size:13px}
+.tab.active{background:#EAF1F7;border-color:var(--accent);font-weight:650}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 18px;overflow:hidden}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
+.sec-head h2{font-size:18px;margin:0;font-weight:650}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:2px 6px}
+.sec-body{padding:12px 18px 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+input.cost{width:140px;max-width:100%;padding:6px 8px;border:1px solid #B9C8D6;border-radius:3px;font:inherit;text-align:right;background:#fff;color:var(--ink)}
+input.cost:focus{outline:2px solid #9FB0C0;outline-offset:1px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:1px 0 0}
+tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;background:#F8FAFC}
+.note{margin:14px 0 0;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
+.note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:var(--warn)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px}
+.card .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.card .v{font-size:18px;font-weight:650}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.page{padding:28px 14px 48px}h1{font-size:27px}.big{grid-template-columns:1fr}input.cost{width:110px}}
+@media print{body{background:#fff;font-size:10px}.page{max-width:none;padding:0}.site-links,.tabs{display:none}.sec{break-inside:auto}.note,tr{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Покупки · ремонт 65 м² · обновлено 27.12.2026</div>
+  <h1>Покупки и материалы</h1>
+  <p class="lede">Всё, что нужно купить, собрано в одном месте: электрика, вода, вентиляция, умный дом, отделка, кухня и мебель. Отмечайте купленное и вводите стоимость; итог автоматически попадает в бюджет на листе «Общий план».</p>
+
+  <div class="tabs">
+    <a class="tab" href="smeta.html">← Смета работ</a>
+    <a class="tab active" href="purchases.html">Покупки и материалы</a>
+    <a class="tab" href="plan-remonta-kvartiry.html#sec-budget">Бюджет в общем плане</a>
+  </div>
+
+  <div class="big">
+    <div class="card"><span class="k">Позиций</span><span class="v" id="buy-count">—</span></div>
+    <div class="card"><span class="k">Куплено / отмечено</span><span class="v" id="buy-checked">0</span></div>
+    <div class="card"><span class="k">Итого покупки</span><span class="v" id="buy-total">0 ₽</span></div>
+  </div>
+
+  <section class="sec" data-section="electro">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Электрика и слаботочка</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="e-cable15"></td><td>Кабель ППГнг(А)-HF 3×1,5</td><td>по расчёту</td><td class="num"><input class="cost buy-cost" data-buy="e-cable15" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-cable25"></td><td>Кабель ППГнг(А)-HF 3×2,5</td><td>по расчёту</td><td class="num"><input class="cost buy-cost" data-buy="e-cable25" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-cable525"></td><td>Кабель ППГнг(А)-HF 5×2,5 (варочная панель)</td><td>по расчёту</td><td class="num"><input class="cost buy-cost" data-buy="e-cable525" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-cablecurt"></td><td>Кабель штор 5×1,5 + 3×0,75</td><td>6 линий</td><td class="num"><input class="cost buy-cost" data-buy="e-cablecurt" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-utp"></td><td>UTP Cat 5e ZH нг(А)-HF 4×2×0,52 в гофротрубе</td><td>по расчёту</td><td class="num"><input class="cost buy-cost" data-buy="e-utp" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-boxes"></td><td>Распаячные коробки, подрозетники, гофра/ПВХ-труба</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="e-boxes" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-sockets"></td><td>Розетки 10 шт, выключатели, рамки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="e-sockets" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-panel"></td><td>ЩК-1.9 на 36 модулей: ввод 63 А 3P, УЗО 32 А, С16/С10/В10, шины N/PE/L1–L3</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="e-panel" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-wifi"></td><td>Wi-Fi реле и 2 силовые розетки 16 А на DIN</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="e-wifi" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="e-nova"></td><td>Щит СС Nova 24+4, двойные RJ45, коробки уравнивания потенциалов</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="e-nova" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Кабели и автоматы — по таблице групп Гр.1–Гр.11; перед закупкой проверить селективность ввода 63 А и УЗО 32 А. Питание и линия связи VRF-блоков — по проекту монтажника.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" data-section="water">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Водоснабжение</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="w-hiterm-gvs"></td><td>Коллектор Hiterm ГВС 4 отвода 3.LM.20</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="w-hiterm-gvs" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-hiterm-hvs"></td><td>Коллектор Hiterm ХВС 4 отвода 4.LM.20</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="w-hiterm-hvs" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-geyser"></td><td>Geyser Premier 10SL 3/4" или 10BB 1" в нерж. колбе</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="w-geyser" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-cartr"></td><td>Картриджи PP 5 мкм (запас)</td><td>2–4 шт</td><td class="num"><input class="cost buy-cost" data-buy="w-cartr" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-strainer"></td><td>Грязевик 100–500 мкм, редуктор с манометром, запорные краны/байпас</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-strainer" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-pex"></td><td>Труба PEX в изоляции, фитинги, коллекторные шкафчики с люком</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-pex" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-tools"></td><td>Инструмент/расходники для извлечения труб: перфоратор с пикой и лопаткой, штроборез/алмазный диск, лом, зубило, труборез</td><td>аренда/покупка</td><td class="num"><input class="cost buy-cost" data-buy="w-tools" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-dust"></td><td>Пылесос, мешки, плёнка, скотч, СИЗ (очки, респиратор P2, перчатки, наушники)</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-dust" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-repair"></td><td>Ремонтная смесь/стяжка, грунтовка, сетка, демпферная лента, заглушки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-repair" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">УВП не покупаем — устройство уже есть и сохраняется при переносе. Точный диаметр ввода и модель УВП уточнить на месте.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" data-section="hvac">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Кондиционирование и вентиляция</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="h-ducts"></td><td>Воздуховоды и фитинги: прямые участки, переходы, отводы, тройники, гибкие вставки</td><td>по трассе</td><td class="num"><input class="cost buy-cost" data-buy="h-ducts" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="h-grilles"></td><td>Решётки и диффузоры с регулируемыми заслонками</td><td>по веткам</td><td class="num"><input class="cost buy-cost" data-buy="h-grilles" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="h-drain"></td><td>Дренаж VP25, фитинги, уклон и точка сброса</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="h-drain" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="h-insul"></td><td>Теплоизоляция, алюминиевый скотч, герметик, хомуты, подвесы, виброразвязки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="h-insul" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="h-hatch"></td><td>Люки обслуживания под фильтр, насос, клеммник и заслонки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="h-hatch" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Внутренние блоки Hisense уже установлены. Наружный блок VRF, фреоновая трасса, вакуумирование и заправка — отдельно, по проекту монтажника.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" data-section="smart">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Умный дом</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="s-connect"></td><td>Ujin Connect-DIN UCD-W-2C16+16A-2D</td><td>6 шт</td><td class="num"><input class="cost buy-cost" data-buy="s-connect" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="s-motor"></td><td>Мотор шторы с сухим контактом</td><td>6 шт</td><td class="num"><input class="cost buy-cost" data-buy="s-motor" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="s-track"></td><td>Скрытый карниз в потолочную нишу с закладной и люком</td><td>6 шт</td><td class="num"><input class="cost buy-cost" data-buy="s-track" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="s-switch"></td><td>Выключатель 3 положения</td><td>6 шт</td><td class="num"><input class="cost buy-cost" data-buy="s-switch" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="s-head"></td><td>Термоголовки M30×1,5: Aqara SRTS-A01 / Siterwell GS361A-H04 / Ujin RHT-Z-H367</td><td>6 шт, выбрать одну модель</td><td class="num"><input class="cost buy-cost" data-buy="s-head" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="s-cable"></td><td>Кабели штор 5×1,5 и 3×0,75 (если не учтены в электрике)</td><td>6 линий</td><td class="num"><input class="cost buy-cost" data-buy="s-cable" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Ujin Pulse/Lume Luxe, Ujin Heat, Aqua-Sense и геркон уже есть. По термоголовкам заполняйте только выбранный вариант; наличие ZigBee-хаба проверить: Ujin Heat 7 в 1 / Pulse / Lume-pro.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" data-section="finish">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Отделка и полы</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="f-tile"></td><td>Плитка, клей, затирка, крестики/СВП</td><td>по площади + 10 %</td><td class="num"><input class="cost buy-cost" data-buy="f-tile" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="f-lam"></td><td>Ламинат 1,2 см</td><td>по площади + запас</td><td class="num"><input class="cost buy-cost" data-buy="f-lam" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="f-under"></td><td>Подложка, плинтус, пороги</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="f-under" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="f-wall"></td><td>Обои, клей, грунтовка</td><td>по площади</td><td class="num"><input class="cost buy-cost" data-buy="f-wall" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="f-ceil"></td><td>Натяжные потолки: полотно, профиль, светильники/люки</td><td>по площади</td><td class="num"><input class="cost buy-cost" data-buy="f-ceil" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="f-doors"></td><td>4 межкомнатные двери, фурнитура, наличники</td><td>4 компл.</td><td class="num"><input class="cost buy-cost" data-buy="f-doors" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" data-section="kitchen">
+    <div class="sec-head"><span class="sec-num">6</span><h2>Кухня, мебель, свет</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="k-kitchen"></td><td>Кухня (заказана 14.12.2026)</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="k-kitchen" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="k-furniture"></td><td>Мебель: шкафы, стол, стулья, диван, кровати</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="k-furniture" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="k-light"></td><td>Светильники, лампы, выключатели/диммеры</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="k-light" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="k-misc"></td><td>Расходники и крепёж: герметик, саморезы, дюбели, мешки, плёнка</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="k-misc" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note warn">Кухня уже заказана и частично оплачена: впишите фактическую стоимость, чтобы она вошла в общий бюджет.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">Σ</span><h2>Итого по покупкам</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table><tbody><tr class="total"><td>Всего за покупки</td><td class="num" id="buy-total-bottom">0 ₽</td></tr></tbody></table></div>
+      <div class="note">Данные сохраняются в этом браузере и автоматически суммируются на листе «Общий план» с работами из сметы. Для печати используйте A4.</div>
+    </div>
+  </section>
+
+  <div class="foot"><span>Покупки и материалы · ремонт 65 м² · 27.12.2026</span><span>Смета работ — <a href="smeta.html">smeta.html</a></span></div>
+</div>
+
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
+  <a href="index.html">Главная</a>
+  <a href="plan-remonta-kvartiry.html" class="main">Общий план</a>
+  <a href="gantt-remonta.html">График</a>
+  <a href="smeta.html">Смета</a>
+  <a href="purchases.html">Покупки</a>
+  <div class="site-group">Разделы</div>
+  <a href="electro-plan.html">Электроснабжение</a>
+  <a href="water-plan.html">Водоснабжение</a>
+  <a href="hvac-plan.html">Кондиционирование</a>
+  <a href="smart-home/index.html">Умный дом</a>
+  <div class="site-group">Материалы</div>
+  <a href="docs/index.html">Документы</a>
+  <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
+  <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
+
+<script>
+(function(){
+  var KEY='mt:budget:v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  if(!state.purchases) state.purchases={};
+  if(!state.checks) state.checks={};
+  var costs=[].slice.call(document.querySelectorAll('.buy-cost'));
+  var checks=[].slice.call(document.querySelectorAll('[data-check]'));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function fmt(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
+  function recalc(){
+    var total=0;
+    [].slice.call(document.querySelectorAll('.sec[data-section]')).forEach(function(sec){
+      var sum=0;
+      sec.querySelectorAll('.buy-cost').forEach(function(el){sum+=Number(el.value)||0;});
+      var t=sec.querySelector('[data-total]');
+      if(t) t.textContent=fmt(sum);
+      total+=sum;
+    });
+    document.getElementById('buy-total').textContent=fmt(total);
+    document.getElementById('buy-total-bottom').textContent=fmt(total);
+    document.getElementById('buy-count').textContent=costs.length;
+  }
+  costs.forEach(function(el){
+    var id=el.getAttribute('data-buy');
+    if(state.purchases[id]!=null) el.value=state.purchases[id];
+    el.addEventListener('input',function(){
+      state.purchases[id]=Number(el.value)||0;
+      save();recalc();
+    });
+  });
+  checks.forEach(function(el){
+    var id=el.getAttribute('data-check');
+    if(state.checks[id]) el.checked=true;
+    el.addEventListener('change',function(){
+      state.checks[id]=el.checked; save();
+    });
+  });
+  function countChecked(){document.getElementById('buy-checked').textContent=checks.filter(function(c){return c.checked;}).length;}
+  checks.forEach(function(c){c.addEventListener('change',countChecked);});
+  recalc(); countChecked();
+})();
+</script>
+</body>
+</html>

@@ -83,6 +83,19 @@ table.compact td{padding-top:9px;padding-bottom:9px}
     <div class="st"><span class="k">Блокер</span><span class="v">Нет замеров трасс и финальных цен</span></div>
   </div>
 
+  <section class="sec" id="sec-budget">
+    <div class="sec-head"><span class="sec-num">₽</span><h2>Бюджет по смете и покупкам</h2></div>
+    <div class="sec-body">
+      <div class="status" style="margin-bottom:0">
+        <div class="st"><span class="k">Работы</span><span class="v" id="budget-works">0 ₽</span></div>
+        <div class="st"><span class="k">Покупки</span><span class="v" id="budget-purchases">0 ₽</span></div>
+        <div class="st"><span class="k">Итого</span><span class="v" id="budget-total">0 ₽</span></div>
+        <div class="st"><span class="k">Резерв 10–15 %</span><span class="v" id="budget-reserve">0 – 0 ₽</span></div>
+      </div>
+      <div class="note">Цифры подтягиваются из вкладок <a href="smeta.html">«Смета работ»</a> и <a href="purchases.html">«Покупки»</a>. Ввод сохраняется в этом браузере; на другом устройстве его нужно повторить.</div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="sec-head"><span class="sec-num">01</span><h2>Этапы и статус</h2></div>
     <div class="sec-body">
@@ -384,6 +397,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
   <a href="plan-remonta-kvartiry.html" class="main">Общий план</a>
   <a href="gantt-remonta.html">График</a>
   <a href="smeta.html">Смета</a>
+  <a href="purchases.html">Покупки</a>
   <div class="site-group">Разделы</div>
   <a href="electro-plan.html">Электроснабжение</a>
   <a href="water-plan.html">Водоснабжение</a>
@@ -394,5 +408,19 @@ table.compact td{padding-top:9px;padding-bottom:9px}
   <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
   <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
 </nav>
+<script>
+(function(){
+  var KEY='mt:budget:v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function sum(obj){var s=0; if(obj){Object.keys(obj).forEach(function(k){s+=Number(obj[k])||0;});} return s;}
+  function fmt(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
+  var w=sum(state.works), p=sum(state.purchases), total=w+p;
+  document.getElementById('budget-works').textContent=fmt(w);
+  document.getElementById('budget-purchases').textContent=fmt(p);
+  document.getElementById('budget-total').textContent=fmt(total);
+  document.getElementById('budget-reserve').textContent=fmt(total*0.1)+' – '+fmt(total*0.15);
+})();
+</script>
 </body>
 </html>
