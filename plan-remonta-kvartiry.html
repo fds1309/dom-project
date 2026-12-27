@@ -581,7 +581,7 @@ footer p{margin:0 0 6px}
 
     <figure class="plan-fig">
       <div class="svg-scroll">
-      <svg viewBox="0 0 1280 1340" role="img" aria-label="Схема квартиры с номерами помещений 9.1–9.8, окнами, колоннами и трассой вентиляции">
+      <svg viewBox="0 0 1280 1340" role="img"            aria-label="Схема квартиры с номерами помещений 9.1–9.8, окнами и колоннами">
         <defs>
           <pattern id="wall-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="14" stroke="var(--line)" stroke-width="1.6"/>
@@ -714,25 +714,6 @@ footer p{margin:0 0 6px}
             <text x="1098" y="1274">№7</text>
           </g>
 
-          <!-- трасса вентиляции по приложенному плану (схематично) -->
-          <g fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round">
-            <path d="M112 112 H360 L395 207"/>
-            <path d="M419 219 L665 350"/>
-            <path d="M419 219 L470 470 L660 455"/>
-            <path d="M470 470 L600 690 L660 710"/>
-          </g>
-          <rect x="395" y="198" width="24" height="19" fill="#fff" stroke="var(--accent)" stroke-width="2.5"/>
-          <g fill="var(--accent)">
-            <circle cx="665" cy="350" r="6"/>
-            <circle cx="660" cy="455" r="6"/>
-            <circle cx="660" cy="710" r="6"/>
-          </g>
-          <g fill="var(--accent)" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
-            <text x="145" y="103" font-size="10.5">200×250</text>
-            <text x="548" y="366" font-size="10">ДПУ-М Ø100</text>
-            <text x="535" y="736" font-size="10">2× ДПУ-М Ø100</text>
-          </g>
-
           <!-- номера, названия и площади -->
           <g text-anchor="middle" fill="var(--ink)" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
             <text x="280" y="170" font-size="22" font-weight="650">9.8</text>
@@ -770,12 +751,10 @@ footer p{margin:0 0 6px}
         </g>
       </svg>
       </div>
-      <figcaption class="cap">Схема помещений с номерами и площадями по приложенным планам (не масштабный обмерный чертёж). Справа и снизу — окна №1–№10; штриховой линией схематично показана видимая на плане вентиляции магистраль 200×250 и выводы ДПУ-М Ø100 в 9.5 и 9.6.</figcaption>
+      <figcaption class="cap">Схема помещений с номерами и площадями по приложенным планам (не масштабный обмерный чертёж). Справа и снизу — окна №1–№10.</figcaption>
       <div class="legend">
         <span><i class="sw box"></i> санузлы 9.5, 9.6</span>
         <span><i class="sw win"></i> окна №1–№10</span>
-        <span><i class="sw dash"></i> вентиляция 200×250 (по плану)</span>
-        <span><i class="sw dot"></i> диффузоры ДПУ-М Ø100</span>
       </div>
     </figure>
 
