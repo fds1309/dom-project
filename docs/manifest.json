@@ -1,6 +1,26 @@
 {
-    "generated":  "2026-12-14T15:56:20",
+    "generated":  "2026-12-27T11:26:00",
     "files":  [
-
+                  {
+                      "cat":  "pasporta",
+                      "name":  "2026-12-27_каталог_Hisense_AVE-HJFDL.pdf",
+                      "path":  "pasporta/2026-12-27_каталог_Hisense_AVE-HJFDL.pdf",
+                      "size":  780828,
+                      "date":  "2026-12-27"
+                  },
+                  {
+                      "cat":  "pasporta",
+                      "name":  "2026-12-27_техлист_Hisense_AVE-09HJFDL_AVE-12HJFDL.pdf",
+                      "path":  "pasporta/2026-12-27_техлист_Hisense_AVE-09HJFDL_AVE-12HJFDL.pdf",
+                      "size":  674155,
+                      "date":  "2026-12-27"
+                  },
+                  {
+                      "cat":  "pasporta",
+                      "name":  "2026-12-27_техлист_Hisense_AVE-15HJFDL_AVE-17HJFDL.pdf",
+                      "path":  "pasporta/2026-12-27_техлист_Hisense_AVE-15HJFDL_AVE-17HJFDL.pdf",
+                      "size":  663576,
+                      "date":  "2026-12-27"
+                  }
               ]
 }
