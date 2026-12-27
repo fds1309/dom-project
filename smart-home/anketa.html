@@ -38,6 +38,7 @@ footer{margin-top:20px;font-size:12px;color:var(--muted);max-width:84ch}
 @media(max-width:640px){.page{padding:26px 14px 30px}h1{font-size:26px}.bar-in{padding:10px 14px}button{width:100%}.count{width:100%}.status{width:100%}}
 @media print{.bar{display:none}body{padding-bottom:0}fieldset{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="../site-nav.css">
 </head>
 <body>
 <div class="page">
@@ -204,5 +205,20 @@ document.getElementById('reset').addEventListener('click', () => {
 });
 restore(); updateCount();
 </script>
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <a href="../index.html">Главная</a>
+  <a href="../plan-remonta-kvartiry.html" class="main">Общий план</a>
+  <a href="../gantt-remonta.html">График</a>
+  <a href="../smeta.html">Смета</a>
+  <a href="../electro-plan.html">Электроснабжение</a>
+  <a href="index.html">Умный дом</a>
+  <a href="plan.html">План умного дома</a>
+  <a href="obzor.html">Обзор Ujin</a>
+  <a href="anketa.html">Анкета</a>
+  <a href="../docs/index.html">Документы</a>
+  <a href="../perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
+  <a href="../ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
 </body>
 </html>
