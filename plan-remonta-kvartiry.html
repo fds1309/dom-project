@@ -185,6 +185,17 @@ ul.check li.crit .why{color:#8a4a45}
 .total td{border-top:2px solid var(--ink); border-bottom:none; font-weight:650}
 .money td:nth-child(2),.money td:nth-child(3){font-family:var(--mono); color:#93A3B2; white-space:nowrap}
 .note{font-size:13px; color:var(--muted); margin:14px 0 0; max-width:74ch}
+.plan-fig{background:#fff; border:1px solid var(--line); border-radius:4px; padding:14px; margin:18px 0 0; break-inside:avoid}
+.plan-fig .svg-scroll{overflow-x:auto}
+.plan-fig svg{display:block; width:100%; min-width:680px; height:auto}
+.plan-fig .cap{font-size:13px; color:var(--muted); margin:10px 0 0; max-width:78ch}
+.plan-fig .legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; color:var(--muted); margin:8px 0 0}
+.plan-fig .legend span{display:inline-flex; align-items:center; gap:6px}
+.plan-fig .sw{display:inline-block; width:22px; height:0; border-top:3px solid var(--accent)}
+.plan-fig .sw.dash{border-top-style:dashed}
+.plan-fig .sw.win{border-top-width:5px}
+.plan-fig .sw.box{width:12px; height:12px; border:1px solid var(--line); border-top-width:1px; background:var(--bg)}
+.plan-fig .sw.dot{width:10px; height:10px; border:2px solid var(--accent); border-radius:50%; border-top-width:2px}
 footer{
   margin-top:52px; padding-top:18px; border-top:1px solid var(--line);
   font-size:12.5px; color:var(--muted); max-width:82ch;
@@ -567,6 +578,112 @@ footer p{margin:0 0 6px}
     </table>
     </div>
     <p class="note">Площади — из присланной таблицы помещений. Привязка окон к комнатам восстановлена по приложенному плану с окнами (голубая заливка, №1–№10); окна на границе 9.7/9.2 и 9.1/9.2 сверить по месту.</p>
+
+    <figure class="plan-fig">
+      <div class="svg-scroll">
+      <svg viewBox="0 0 980 820" role="img" aria-label="Схема квартиры с номерами помещений 9.1–9.8, окнами и трассой вентиляции">
+        <!-- комнаты -->
+        <g fill="#fff" stroke="var(--ink)" stroke-width="2.5">
+          <rect x="30" y="30" width="280" height="200"/>
+          <rect x="310" y="30" width="180" height="70"/>
+          <polygon points="490,30 740,30 740,120 940,120 940,440 490,440"/>
+          <rect x="350" y="150" width="140" height="100" fill="var(--bg)"/>
+          <rect x="350" y="250" width="140" height="250" fill="var(--bg)"/>
+          <rect x="350" y="500" width="270" height="260"/>
+          <rect x="620" y="440" width="320" height="320"/>
+        </g>
+        <!-- кухня-ниша 9.4 (открыта в столовую 9.7) -->
+        <rect x="740" y="30" width="200" height="90" fill="#fff"/>
+        <path d="M740 30 V120 H940" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+        <!-- контур квартиры -->
+        <path d="M30 30 H940 V760 H350 V230 H30 Z" fill="none" stroke="var(--ink)" stroke-width="6"/>
+        <!-- окна -->
+        <g stroke="var(--accent)" stroke-width="7" stroke-linecap="butt">
+          <line x1="940" y1="50" x2="940" y2="95"/>
+          <line x1="940" y1="150" x2="940" y2="210"/>
+          <line x1="940" y1="250" x2="940" y2="310"/>
+          <line x1="940" y1="460" x2="940" y2="515"/>
+          <line x1="940" y1="545" x2="940" y2="600"/>
+          <line x1="940" y1="640" x2="940" y2="695"/>
+          <line x1="380" y1="760" x2="440" y2="760"/>
+          <line x1="480" y1="760" x2="540" y2="760"/>
+          <line x1="670" y1="760" x2="730" y2="760"/>
+          <line x1="800" y1="760" x2="860" y2="760"/>
+        </g>
+        <g fill="var(--muted)" font-size="11" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+          <text x="949" y="77">№1</text>
+          <text x="949" y="185">№2</text>
+          <text x="949" y="285">№3</text>
+          <text x="949" y="492">№4</text>
+          <text x="949" y="577">№5</text>
+          <text x="949" y="672">№6</text>
+          <text x="370" y="782">№10</text>
+          <text x="497" y="782">№9</text>
+          <text x="678" y="782">№8</text>
+          <text x="808" y="782">№7</text>
+        </g>
+        <!-- трасса вентиляции по приложенному плану (схематично) -->
+        <g fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round">
+          <path d="M30 105 H350 L350 135 H372"/>
+          <path d="M372 135 L445 205"/>
+          <path d="M372 135 L400 300"/>
+          <path d="M400 300 L455 330"/>
+        </g>
+        <rect x="360" y="124" width="24" height="19" fill="#fff" stroke="var(--accent)" stroke-width="2.5"/>
+        <g fill="var(--accent)">
+          <circle cx="445" cy="205" r="6"/>
+          <circle cx="400" cy="300" r="6"/>
+          <circle cx="455" cy="330" r="6"/>
+        </g>
+        <g fill="var(--accent)" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+          <text x="78" y="97" font-size="10.5">200×250</text>
+          <text x="455" y="196" font-size="10">ДПУ-М Ø100</text>
+          <text x="470" y="335" font-size="10">2× ДПУ-М Ø100</text>
+        </g>
+        <!-- номера, названия и площади -->
+        <g text-anchor="middle" fill="var(--ink)" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+          <text x="170" y="118" font-size="22" font-weight="650">9.8</text>
+          <text x="170" y="139" font-size="13" fill="var(--muted)">Холл</text>
+          <text x="170" y="155" font-size="12" fill="var(--muted)">11,78 м²</text>
+
+          <text x="400" y="52" font-size="17" font-weight="650">9.3</text>
+          <text x="400" y="67" font-size="10.5" fill="var(--muted)">Коридор</text>
+          <text x="400" y="81" font-size="10" fill="var(--muted)">1,27 м²</text>
+
+          <text x="840" y="60" font-size="19" font-weight="650">9.4</text>
+          <text x="840" y="77" font-size="11.5" fill="var(--muted)">Кухня-ниша</text>
+          <text x="840" y="92" font-size="10.5" fill="var(--muted)">2,41 м²</text>
+
+          <text x="700" y="265" font-size="22" font-weight="650">9.7</text>
+          <text x="700" y="287" font-size="13" fill="var(--muted)">Столовая</text>
+          <text x="700" y="304" font-size="12" fill="var(--muted)">16,54 м²</text>
+
+          <text x="428" y="182" font-size="17" font-weight="650">9.5</text>
+          <text x="428" y="197" font-size="10.5" fill="var(--muted)">Санузел</text>
+          <text x="428" y="211" font-size="10" fill="var(--muted)">1,68 м²</text>
+
+          <text x="420" y="360" font-size="20" font-weight="650">9.6</text>
+          <text x="420" y="380" font-size="12.5" fill="var(--muted)">Санузел</text>
+          <text x="420" y="396" font-size="11.5" fill="var(--muted)">5,74 м²</text>
+
+          <text x="485" y="620" font-size="22" font-weight="650">9.1</text>
+          <text x="485" y="642" font-size="13" fill="var(--muted)">Жилая комната</text>
+          <text x="485" y="659" font-size="12" fill="var(--muted)">10,72 м²</text>
+
+          <text x="780" y="590" font-size="22" font-weight="650">9.2</text>
+          <text x="780" y="612" font-size="13" fill="var(--muted)">Жилая комната</text>
+          <text x="780" y="629" font-size="12" fill="var(--muted)">13,88 м²</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption class="cap">Схема помещений с номерами и площадями по приложенным планам (не масштабный обмерный чертёж). Справа и снизу — окна №1–№10; штриховой линией схематично показана видимая на плане вентиляции магистраль 200×250 и выводы ДПУ-М Ø100 в 9.5 и 9.6.</figcaption>
+      <div class="legend">
+        <span><i class="sw box"></i> санузлы 9.5, 9.6</span>
+        <span><i class="sw win"></i> окна №1–№10</span>
+        <span><i class="sw dash"></i> вентиляция 200×250 (по плану)</span>
+        <span><i class="sw dot"></i> диффузоры ДПУ-М Ø100</span>
+      </div>
+    </figure>
 
     <div class="tbl-wrap" style="margin-top:18px;">
     <table class="compact">
