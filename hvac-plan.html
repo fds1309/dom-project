@@ -39,6 +39,17 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
 .airfig .legend i.l2{border-top-color:var(--ink)}
 .airfig .legend i.l3{border-top-style:dashed}
 .airfig .legend i.l4{border-top-color:var(--muted);border-top-style:dashed}
+.plan-fig{background:#fff;border:1px solid var(--line);border-radius:5px;padding:14px;margin:18px 0 0;break-inside:avoid}
+.plan-fig .svg-scroll{overflow-x:auto}
+.plan-fig svg{display:block;width:100%;min-width:820px;height:auto}
+.plan-fig .cap{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:85ch}
+.plan-fig .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.plan-fig .legend span{display:inline-flex;align-items:center;gap:6px}
+.plan-fig .legend i{display:inline-block;width:24px;height:0;border-top:4px solid var(--accent);vertical-align:middle}
+.plan-fig .legend i.ret{border-top:4px dashed var(--muted)}
+.plan-fig .legend i.box{width:14px;height:14px;border:2px solid var(--accent);background:#F4F7FA;border-radius:2px}
+.plan-fig .legend i.dot{width:12px;height:12px;background:var(--accent);border:none;border-radius:2px}
+.sec-body .small{font-size:11.5px;color:var(--muted);line-height:1.35}
 .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media(max-width:700px){.page{padding:28px 14px 48px}h1{font-size:27px}}
 @media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links{display:none}.note,tr{break-inside:avoid}}
@@ -49,7 +60,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
 <div class="page">
   <div class="eyebrow">Раздел 4.1 · кондиционирование и вентиляция · обновлено 27.12.2026</div>
   <h1>Кондиционирование и вентиляция</h1>
-  <p class="lede">Два внутренних блока Hisense в санузле, воздуховоды в две спальни через проход гостиной и отдельный вывод в гостиную. Блоки работают от центральной системы кондиционирования здания (наружный VRF-блок в подъезде); общеобменная вентиляция — механическая вытяжка и естественный приток. Главное ограничение — низкий свободный напор блоков; трассы и сечения проверить до заказа воздуховодов и потолков.</p>
+  <p class="lede">Два внутренних блока Hisense в ванной 9.6: AVE-15HJFDL — на общую открытую зону 9.4 + 9.7 + 9.3 + 9.8 (32,00 м²), AVE-09HJFDL — на две жилые комнаты 9.1 + 9.2 (24,60 м²). Блоки работают от центральной системы кондиционирования здания (наружный VRF-блок в подъезде); общеобменная вентиляция — механическая вытяжка и естественный приток. Главное ограничение — низкий свободный напор блоков; трассы и сечения проверить до заказа воздуховодов и потолков.</p>
   <p><a href="plan-remonta-kvartiry.html">← Общий план</a> · <a href="docs/index.html">Документы</a></p>
 
   <section class="sec">
@@ -70,7 +81,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
           <tr><td>Комплект</td><td colspan="2">Проводной пульт, фильтр; опционально 3D-панель и датчик влажности</td><td>3D-панель — только при прямом выходе</td></tr>
         </tbody>
       </table>
-      <p class="note">Источники: русский каталог Hisense AVE-HJFDL, английская спецификация AVE-HJFDL и английское руководство по родственной серии AVE-HCFRL (тот же корпус, AC-мотор); проверено 27.12.2026. Ссылки на файлы — в разделе 8. Запорные вентили на трубопроводах кондиционирования предусмотрены застройщиком для ремонтных работ.</p>
+      <p class="note">Источники: русский каталог Hisense AVE-HJFDL, английская спецификация AVE-HJFDL и английское руководство по родственной серии AVE-HCFRL (тот же корпус, AC-мотор); проверено 27.12.2026. Ссылки на файлы — в разделе 9. Запорные вентили на трубопроводах кондиционирования предусмотрены застройщиком для ремонтных работ.</p>
     </div>
   </section>
 
@@ -146,7 +157,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
           <!-- Комнаты -->
           <rect x="800" y="190" width="170" height="140" rx="6" fill="#fff" stroke="#D1D9E0"/>
           <text x="885" y="232" text-anchor="middle" font-size="13" font-weight="650" fill="#2C3E50">Комнаты</text>
-          <text x="885" y="250" text-anchor="middle" font-size="13" font-weight="650" fill="#1E3A5F">9.1 · 9.2 · 9.7</text>
+          <text x="885" y="250" text-anchor="middle" font-size="13" font-weight="650" fill="#1E3A5F">9.1 · 9.2 · 9.7–9.4</text>
           <text x="885" y="268" text-anchor="middle" font-size="10" fill="#66727C">жилые + столовая</text>
 
           <!-- Подача -->
@@ -170,7 +181,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
           <text x="525" y="561" text-anchor="middle" font-size="10" fill="#66727C">зонт над плитой: 200 м³/ч</text>
         </svg>
         </div>
-        <figcaption class="cap">Принципиальная схема. Внутренние блоки стоят в санузлах 9.5/9.6 (на схеме не показаны), поэтому подача и обратка идут отдельными воздуховодами в комнаты 9.1, 9.2 и 9.7. Свежий воздух из пленум-бокса подмешивается к обратному воздуху (до ~10 %, 50–70 м³/ч на блок); остальной воздухообмен — общедомовая вытяжка и естественный приток через окна/клапаны. Для работы вытяжки нужен переток воздуха из комнат в санузлы и кухню — подрезы дверей или переточные решётки.</figcaption>
+        <figcaption class="cap">Принципиальная схема. Внутренние блоки стоят в ванной 9.6 (на схеме не показаны), поэтому подача и обратка идут отдельными воздуховодами в комнаты 9.1, 9.2 и общую зону 9.7/9.4. Свежий воздух из пленум-бокса подмешивается к обратному воздуху (до ~10 %, 50–70 м³/ч на блок); остальной воздухообмен — общедомовая вытяжка и естественный приток через окна/клапаны. Для работы вытяжки нужен переток воздуха из комнат в санузлы и кухню — подрезы дверей или переточные решётки.</figcaption>
         <div class="legend">
           <span><i class="l1"></i> подача охлаждённого/нагретого воздуха</span>
           <span><i class="l2"></i> обратный воздух (рециркуляция)</span>
@@ -181,8 +192,273 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
     </div>
   </section>
 
+  <section class="sec" id="sec-duct-layout">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Расчёт воздуховодов и план разводки по квартире</h2></div>
+    <div class="sec-body">
+      <p class="lede">Распределение по площадям: <b>AVE-15HJFDL</b> — общая открытая зона 9.4 + 9.7 + 9.3 + 9.8 = <b>32,00 м²</b> (330 м³/ч на минимальном режиме, один подающий воздуховод в зону 9.7/9.4); <b>AVE-09HJFDL</b> — две жилые комнаты 9.1 (10,72 м²) + 9.2 (13,88 м²) = <b>24,60 м²</b> (312 м³/ч, ветки 136 и 176 м³/ч). Оба внутренних блока — в ванной 9.6; на плане показаны условно, их можно повернуть/сдвинуть по потолку.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Участок</th><th>Расход (мин. режим)</th><th>Прямоугольный, высота 100 мм</th><th>Прямоугольный, высота 125 мм</th><th>Круглый, не более Ø125</th></tr></thead>
+        <tbody>
+          <tr><td>AVE-15 → общая зона 9.4+9.7+9.3+9.8</td><td>330 м³/ч</td><td><b>350×100 мм</b><br><span class="small">2,62 м/с; 0,70 Па/м; L15/L35 = 16,5 / 38,4 м</span></td><td><b>300×125 мм</b> (компактнее 250×125)<br><span class="small">2,44 м/с; 0,53 Па/м; 21,9 / 51,1 м</span></td><td><b>2×Ø125 параллельно</b><br><span class="small">3,73 м/с в каждой; 1,77 Па/м; 3×Ø125 тише — 2,49 м/с</span></td></tr>
+          <tr><td>AVE-09 → 9.1</td><td>136 м³/ч</td><td><b>160×100 мм</b><br><span class="small">2,36 м/с; 0,78 Па/м; 14,8 / 34,5 м</span></td><td><b>125×125 мм</b><br><span class="small">2,42 м/с; 0,80 Па/м; 14,4 / 33,7 м</span></td><td><b>Ø125</b><br><span class="small">3,08 м/с; 1,24 Па/м; 9,3 / 21,7 м</span></td></tr>
+          <tr><td>AVE-09 → 9.2</td><td>176 м³/ч</td><td><b>200×100 мм</b><br><span class="small">2,44 м/с; 0,75 Па/м; 15,4 / 35,8 м</span></td><td><b>160×125 мм</b><br><span class="small">2,44 м/с; 0,70 Па/м; 16,4 / 38,2 м</span></td><td><b>2×Ø100</b> (или 2×Ø125)<br><span class="small">3,11 / 1,99 м/с; ~1,6 / 0,55 Па/м</span></td></tr>
+          <tr><td>AVE-09, общий участок до разделения</td><td>312 м³/ч</td><td><b>300×100 мм</b><br><span class="small">2,89 м/с; 0,88 Па/м; 13,1 / 30,7 м</span></td><td><b>250×125 мм</b><br><span class="small">2,77 м/с; 0,71 Па/м; 16,2 / 37,7 м</span></td><td><b>2×Ø125 параллельно</b><br><span class="small">3,53 м/с; 1,60 Па/м; 3×Ø125 — 2,35 м/с</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">L15/L35 — предельная длина одного участка, если на него целиком приходится остаток 15/35 Па после решёток и заслонок (настройка 30/50 Па; +30 % на местные сопротивления). Потери подачи и обратки суммируются: с прямоугольными сечениями из таблицы при 30 Па ориентир — 4–6 м на каждый контур (подача и обратка), при 50 Па — 8–10 м; круглые 2×Ø125 короче — 2–3 м на контур при 30 Па и 5–7 м при 50 Па. При 10 Па разводка не проходит. Расчёт — на минимальный/тихий режим 312/330 м³/ч; на максимальных оборотах (540/720 м³/ч) эти сечения не подходят.</p>
+      <p class="note">Высота 125 мм предпочтительнее 100 мм: при том же расходе 250×125 теряет меньше, чем 300×100 (0,71 против 0,88 Па/м). Прямоугольный короб сам по себе не «лучше» круглого: при равной площади круг имеет больший гидравлический диаметр и меньшее сопротивление; прямоугольник выигрывает только тем, что при высоте 100–125 мм вмещает большую площадь сечения.</p>
+      <figure class="plan-fig">
+        <div class="svg-scroll">
+<svg viewBox="0 0 1280 1340" role="img"            aria-label="План квартиры с размещением блоков AVE-09 и AVE-15 в ванной 9.6 и трассами подачи и обратки воздуха">
+        <defs>
+          <pattern id="wall-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="14" stroke="var(--line)" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="col-mesh" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 0 L12 12 M12 0 L0 12" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+          </pattern>
+          <marker id="hvacS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E3A5F"/></marker>
+          <marker id="hvacR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#66727C"/></marker>
+        </defs>
+        <g transform="translate(20,18)">
+          <!-- внутренняя площадь квартиры -->
+          <path d="M112 42 H1033 V67 H1164 V1219 H500 V322 H112 Z" fill="#fff"/>
+          <rect x="500" y="272" width="206" height="107" fill="var(--bg)"/>
+          <rect x="500" y="396" width="206" height="371" fill="var(--bg)"/>
+
+          <!-- наружные стены и несущие конструкции -->
+          <rect x="78" y="2" width="326" height="40" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="404" y="14" width="629" height="28" fill="#f4f3ee" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="224" y="6" width="34" height="36" fill="#a9a8a2" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="323" y="6" width="33" height="36" fill="#a9a8a2" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="1033" y="14" width="131" height="53" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="78" y="2" width="34" height="140" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="88" y="142" width="24" height="26" fill="#f0eee8" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="100" y="168" width="12" height="10" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
+          <polygon points="88,293 112,293 112,326 143,326 143,356 88,356" fill="#f0eee8" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="98" y="293" width="14" height="8" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="106" y1="176" x2="56" y2="270" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M106 282 A106 106 0 0 1 0 176" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="143" y="322" width="355" height="34" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="466" y="322" width="34" height="922" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+
+          <!-- правая наружная стена: простенки, колонны и окна -->
+          <g stroke="var(--ink)" stroke-width="2.5">
+            <rect x="1164" y="14" width="25" height="64" fill="url(#col-mesh)"/>
+            <rect x="1164" y="78" width="25" height="125" fill="#fff"/>
+            <rect x="1164" y="203" width="25" height="51" fill="url(#col-mesh)"/>
+            <rect x="1164" y="254" width="25" height="146" fill="#fff"/>
+            <rect x="1164" y="400" width="25" height="50" fill="url(#col-mesh)"/>
+            <rect x="1164" y="450" width="25" height="150" fill="#fff"/>
+            <rect x="1164" y="600" width="25" height="44" fill="url(#col-mesh)"/>
+            <rect x="1164" y="644" width="25" height="139" fill="#fff"/>
+            <rect x="1164" y="783" width="25" height="55" fill="url(#col-mesh)"/>
+            <rect x="1164" y="838" width="25" height="147" fill="#fff"/>
+            <rect x="1164" y="985" width="25" height="49" fill="url(#col-mesh)"/>
+            <rect x="1164" y="1034" width="25" height="144" fill="#fff"/>
+            <rect x="1164" y="1178" width="25" height="66" fill="url(#col-mesh)"/>
+          </g>
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="butt">
+            <line x1="1176" y1="82" x2="1176" y2="199"/>
+            <line x1="1176" y1="258" x2="1176" y2="396"/>
+            <line x1="1176" y1="454" x2="1176" y2="596"/>
+            <line x1="1176" y1="648" x2="1176" y2="779"/>
+            <line x1="1176" y1="842" x2="1176" y2="981"/>
+            <line x1="1176" y1="1038" x2="1176" y2="1174"/>
+          </g>
+          <g fill="#fff" stroke="var(--line)" stroke-width="1.5">
+            <rect x="1189" y="24" width="23" height="43"/>
+            <rect x="1189" y="404" width="23" height="36"/>
+            <rect x="1189" y="607" width="23" height="33"/>
+            <rect x="1189" y="788" width="23" height="35"/>
+            <rect x="1189" y="992" width="23" height="37"/>
+          </g>
+          <rect x="1033" y="400" width="131" height="38" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="1033" y="783" width="131" height="39" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="1113" y="1145" width="51" height="60" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+
+          <!-- нижняя наружная стена и окна -->
+          <g stroke="var(--ink)" stroke-width="2.5">
+            <rect x="500" y="1219" width="27" height="25" fill="url(#col-mesh)"/>
+            <rect x="527" y="1219" width="104" height="25" fill="#fff"/>
+            <rect x="631" y="1219" width="41" height="25" fill="url(#col-mesh)"/>
+            <rect x="672" y="1219" width="110" height="25" fill="#fff"/>
+            <rect x="782" y="1219" width="24" height="25" fill="#d8d6d0"/>
+            <rect x="806" y="1219" width="35" height="25" fill="url(#col-mesh)"/>
+            <rect x="841" y="1219" width="129" height="25" fill="#fff"/>
+            <rect x="970" y="1219" width="45" height="25" fill="url(#col-mesh)"/>
+            <rect x="1015" y="1219" width="113" height="25" fill="#fff"/>
+            <rect x="1128" y="1219" width="36" height="25" fill="url(#col-mesh)"/>
+          </g>
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="butt">
+            <line x1="531" y1="1231" x2="627" y2="1231"/>
+            <line x1="678" y1="1231" x2="779" y2="1231"/>
+            <line x1="845" y1="1231" x2="966" y2="1231"/>
+            <line x1="1019" y1="1231" x2="1124" y2="1231"/>
+          </g>
+          <g fill="none" stroke="var(--line)" stroke-width="1.5">
+            <rect x="637" y="1244" width="32" height="48"/>
+            <rect x="807" y="1244" width="32" height="48"/>
+            <rect x="977" y="1244" width="32" height="48"/>
+            <path d="M1189 1204 L1232 1250 L1210 1292 H1189"/>
+          </g>
+
+          <!-- шахты и колонны внутри квартиры -->
+          <rect x="721" y="42" width="50" height="84" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="731" y="52" width="30" height="54" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+          <rect x="440" y="259" width="60" height="68" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="449" y="268" width="42" height="45" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="500" y="493" width="58" height="59" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="805" y="1071" width="36" height="148" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
+
+          <!-- внутренние перегородки и двери -->
+          <g fill="#e8e6de" stroke="var(--ink)" stroke-width="2.5">
+            <rect x="500" y="255" width="62" height="17"/>
+            <rect x="643" y="255" width="78" height="17"/>
+            <rect x="706" y="255" width="15" height="378"/>
+            <rect x="500" y="379" width="221" height="17"/>
+            <rect x="706" y="730" width="15" height="37"/>
+            <rect x="500" y="767" width="227" height="17"/>
+            <rect x="838" y="631" width="326" height="16"/>
+            <rect x="825" y="756" width="16" height="315"/>
+          </g>
+          <!-- дверь 9.5 -->
+          <line x1="640" y1="255" x2="604" y2="184" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M562 255 A78 78 0 0 1 604 184" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <!-- дверь 9.6 -->
+          <line x1="710" y1="637" x2="640" y2="713" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M710 733 A98 98 0 0 1 640 713" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <!-- дверь 9.1 -->
+          <line x1="821" y1="784" x2="748" y2="838" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M727 784 A94 94 0 0 0 748 838" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <!-- дверь 9.2 -->
+          <line x1="841" y1="650" x2="885" y2="733" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M929 650 A91 91 0 0 1 885 733" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+          <!-- окна: номера -->
+          <g fill="var(--muted)" font-size="12" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+            <text x="1218" y="145">№1</text>
+            <text x="1218" y="331">№2</text>
+            <text x="1218" y="528">№3</text>
+            <text x="1218" y="718">№4</text>
+            <text x="1218" y="918">№5</text>
+            <text x="1218" y="1110">№6</text>
+            <text x="565" y="1274">№10</text>
+            <text x="714" y="1274">№9</text>
+            <text x="893" y="1274">№8</text>
+            <text x="1059" y="1274">№7</text>
+          </g>
+
+          <!-- номера, названия и площади -->
+          <g text-anchor="middle" fill="var(--ink)" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+            <text x="280" y="170" font-size="22" font-weight="650">9.8</text>
+            <text x="280" y="191" font-size="13" fill="var(--muted)">Холл</text>
+            <text x="280" y="207" font-size="12" fill="var(--muted)">11,78 м²</text>
+
+            <text x="610" y="137" font-size="17" font-weight="650">9.3</text>
+            <text x="610" y="153" font-size="10.5" fill="var(--muted)">Коридор</text>
+            <text x="610" y="167" font-size="10" fill="var(--muted)">1,27 м²</text>
+
+            <text x="950" y="112" font-size="19" font-weight="650">9.4</text>
+            <text x="950" y="130" font-size="11.5" fill="var(--muted)">Кухня-ниша</text>
+            <text x="950" y="145" font-size="10.5" fill="var(--muted)">2,41 м²</text>
+
+            <text x="940" y="365" font-size="22" font-weight="650">9.7</text>
+            <text x="940" y="387" font-size="13" fill="var(--muted)">Столовая</text>
+            <text x="940" y="404" font-size="12" fill="var(--muted)">16,54 м²</text>
+
+            <text x="608" y="306" font-size="17" font-weight="650">9.5</text>
+            <text x="608" y="321" font-size="10.5" fill="var(--muted)">Санузел</text>
+            <text x="608" y="335" font-size="10" fill="var(--muted)">1,68 м²</text>
+
+            <text x="603" y="535" font-size="20" font-weight="650">9.6</text>
+            <text x="603" y="555" font-size="12.5" fill="var(--muted)">Санузел</text>
+            <text x="603" y="571" font-size="11.5" fill="var(--muted)">5,74 м²</text>
+
+            <text x="660" y="950" font-size="22" font-weight="650">9.1</text>
+            <text x="660" y="972" font-size="13" fill="var(--muted)">Жилая комната</text>
+            <text x="660" y="989" font-size="12" fill="var(--muted)">10,72 м²</text>
+
+            <text x="985" y="900" font-size="22" font-weight="650">9.2</text>
+            <text x="985" y="922" font-size="13" fill="var(--muted)">Жилая комната</text>
+            <text x="985" y="939" font-size="12" fill="var(--muted)">13,88 м²</text>
+          </g>
+        
+          <!-- Кондиционирование: блоки в ванной 9.6 и трассы -->
+          <g id="hvac-overlay" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
+            <rect x="520" y="420" width="78" height="36" rx="4" fill="#F4F7FA" stroke="#1E3A5F" stroke-width="3"/>
+            <rect x="608" y="420" width="78" height="36" rx="4" fill="#F4F7FA" stroke="#1E3A5F" stroke-width="3"/>
+            <text x="559" y="443" text-anchor="middle" font-size="11" font-weight="650" fill="#1E3A5F">AVE-09</text>
+            <text x="647" y="443" text-anchor="middle" font-size="11" font-weight="650" fill="#1E3A5F">AVE-15</text>
+            <text x="603" y="474" text-anchor="middle" font-size="10" fill="#66727C" paint-order="stroke" stroke="#fff" stroke-width="3">блоки условно в ванной 9.6</text>
+
+            <!-- подача AVE-09: 9.1 и 9.2 -->
+            <g fill="none" stroke="#1E3A5F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M575 456 V600"/>
+              <path d="M575 600 V800 H650 V880" marker-end="url(#hvacS)"/>
+              <path d="M575 600 H760 V720 H870 V812" marker-end="url(#hvacS)"/>
+            </g>
+            <!-- подача AVE-15: общая зона 9.7 и 9.4 -->
+            <g fill="none" stroke="#1E3A5F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M686 438 H760 V520 H875" marker-end="url(#hvacS)"/>
+              <path d="M760 520 V300 H950 V176" marker-end="url(#hvacS)"/>
+            </g>
+            <!-- обратка из 9.1 и 9.2 к AVE-09 -->
+            <g fill="none" stroke="#66727C" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M720 884 V720 H590 V456" marker-end="url(#hvacR)"/>
+              <path d="M980 814 V700 H830 V650 H590 V456" marker-end="url(#hvacR)"/>
+            </g>
+            <!-- обратка из холла/коридора к AVE-15 -->
+            <g fill="none" stroke="#66727C" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M350 260 H640 V400 H660 V420" marker-end="url(#hvacR)"/>
+            </g>
+            <!-- переток в открытую зону холла/коридора -->
+            <path d="M720 260 H520 V210 H440" fill="none" stroke="#1E3A5F" stroke-width="3" stroke-dasharray="5 5" opacity=".75" marker-end="url(#hvacS)"/>
+
+            <!-- диффузоры подачи -->
+            <g fill="#1E3A5F">
+              <rect x="640" y="878" width="20" height="14" rx="2"/>
+              <rect x="860" y="810" width="20" height="14" rx="2"/>
+              <rect x="865" y="512" width="20" height="14" rx="2"/>
+              <rect x="940" y="168" width="20" height="14" rx="2"/>
+            </g>
+            <!-- обратные решётки -->
+            <g fill="#fff" stroke="#66727C" stroke-width="3">
+              <rect x="710" y="878" width="20" height="14" rx="2"/>
+              <rect x="970" y="808" width="20" height="14" rx="2"/>
+              <rect x="340" y="252" width="20" height="14" rx="2"/>
+            </g>
+            <!-- подписи трасс -->
+            <g font-size="11.5" font-weight="650" paint-order="stroke" stroke="#fff" stroke-width="3">
+              <text x="655" y="908" fill="#1E3A5F">подача 9.1</text>
+              <text x="880" y="846" fill="#1E3A5F">подача 9.2</text>
+              <text x="890" y="505" fill="#1E3A5F">подача 9.7</text>
+              <text x="962" y="158" fill="#1E3A5F">подача 9.4</text>
+              <text x="725" y="864" fill="#66727C">обратка 9.1</text>
+              <text x="990" y="794" fill="#66727C">обратка 9.2</text>
+              <text x="365" y="242" fill="#66727C">обратка: холл 9.8 / коридор 9.3</text>
+              <text x="530" y="202" fill="#1E3A5F" font-size="10.5">переток в холл/коридор</text>
+            </g>
+          </g>
+
+        </g>
+      </svg>
+        </div>
+        <figcaption class="cap">План квартиры с номерами помещений 9.1–9.8, окнами №1–№10, двумя внутренними блоками в ванной 9.6 и схематичными трассами подачи (сплошная синяя) и обратки (пунктир серая). AVE-15 — на общую зону 9.4/9.7/9.3/9.8; AVE-09 — на 9.1 и 9.2. Положение блоков и трасс условное — перед монтажом привязать по месту; дренаж и приток Ø65 на плане не показаны.</figcaption>
+        <div class="legend">
+          <span><i class="sw"></i> подача (охлаждённый воздух)</span>
+          <span><i class="sw ret"></i> обратка (рециркуляция)</span>
+          <span><i class="sw box"></i> внутренний блок</span>
+          <span><i class="sw dot"></i> диффузор подачи / решётка обратки</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Схема и ограничения</h2></div>
+    <div class="sec-head"><span class="sec-num">5</span><h2>Схема и ограничения</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Замерить запотолочное пространство в санузле, проходе гостиной и у решёток; корпус 192 мм плюс подвес, дренаж и зазор.</span></label></li>
@@ -190,6 +466,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
         <li><label><input type="checkbox"><span>Подключить приток к пленум-боксу: фасадный воздуховод 60×100 с решёткой и москитной сеткой или индивидуальная ПВУ; уточнить у застройщика/в проекте ОВ, что означает «СПК» и есть ли внутри клапан, фильтр или вентилятор.</span></label></li>
         <li><label><input type="checkbox"><span>Развести от пленум-бокса воздуховоды 100×150 к патрубкам свежего воздуха Ø65 кондиционеров через переходники и балансировочные заслонки; проверить допустимый подмес (~10 %, 50–70 м³/ч на блок) и защиту от холода зимой. Патрубки Ø65 не заглушать; вытяжку санузлов и кухни не соединять с кондиционерами и приточным боксом.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить свободный напор по паспорту конкретного блока; при 10–30 Па длинная трасса с поворотами не проходит.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить распределение по площадям: AVE-15 — общая зона 9.4+9.7+9.3+9.8 (32,0 м²), AVE-09 — 9.1+9.2 (24,6 м²); при теплопритоках выше 100–150 Вт/м² пересмотреть подбор.</span></label></li>
         <li><label><input type="checkbox"><span>Предусмотреть обратный воздух из комнат: отдельный воздуховод или переточные решётки и подрез дверей; забор из санузла исключить.</span></label></li>
       </ul>
       <div class="note alarm">Три вещи ломают схему: низкий напор не держит длинную трассу с поворотами; забор воздуха из санузла затянет запахи и влагу; потолок закрыт до приёмки — нет доступа к фильтру, насосу и заслонкам.</div>
@@ -197,12 +474,12 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Покупка воздуховодов и комплектующих</h2></div>
+    <div class="sec-head"><span class="sec-num">6</span><h2>Покупка воздуховодов и комплектующих</h2></div>
     <div class="sec-body">
       <table>
         <thead><tr><th>Что купить</th><th>Состав</th><th>Примечание</th></tr></thead>
         <tbody>
-          <tr><td>Воздуховоды и фитинги</td><td>Прямые участки, переходы, отводы, тройники, торцевые заглушки, гибкие вставки</td><td>Ориентир сечений: магистраль 250 / 200–225, ветки в спальни 160 мм; по расчёту</td></tr>
+          <tr><td>Воздуховоды и фитинги</td><td>Прямые участки, переходы, отводы, тройники, торцевые заглушки, гибкие вставки</td><td>Ориентир сечений (мин. режим): магистраль 250×125 / 300×100; ветки 160×100 и 200×100; круглый вариант — 2×Ø125; по расчёту раздела 4</td></tr>
           <tr><td>Решётки и диффузоры</td><td>С регулируемыми заслонками под расход каждой ветки</td><td>Проверить живое сечение и шум; ориентир 2–3 м/с</td></tr>
           <tr><td>Дренаж</td><td>Труба VP25, фитинги, уклон, точка сброса в канализацию</td><td>Пролить водой, проверить насос и датчик уровня</td></tr>
           <tr><td>Изоляция и герметизация</td><td>Теплоизоляция, алюминиевый скотч, герметик, хомуты, подвесы, виброразвязки</td><td>Стыки герметичны; крепление к перекрытию</td></tr>
@@ -214,7 +491,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">6</span><h2>Что сделать</h2></div>
+    <div class="sec-head"><span class="sec-num">7</span><h2>Что сделать</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Замерить зазоры и длины трасс, число поворотов; согласовать трассы с водой и канализацией.</span></label></li>
@@ -229,7 +506,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">7</span><h2>Приёмка</h2></div>
+    <div class="sec-head"><span class="sec-num">8</span><h2>Приёмка</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Проверить расход на каждой решётке и балансировку заслонок.</span></label></li>
@@ -241,7 +518,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">8</span><h2>Документы раздела</h2></div>
+    <div class="sec-head"><span class="sec-num">9</span><h2>Документы раздела</h2></div>
     <div class="sec-body">
       <p>Документы в GitHub: <code>docs/pasporta/hvac/</code>:</p>
       <ul>
@@ -254,7 +531,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
     </div>
   </section>
 
-  <div class="foot">Источники: русский каталог Hisense, английское руководство AVE-HCFRL и английская спецификация AVE-HJFDL, системы общеобменной вентиляции и кондиционирования застройщика, уточнения пользователя (вытяжка общедомовая уже подключена, приток к пленум-боксу не подключён); проверено 27.12.2026.</div>
+  <div class="foot">Источники: русский каталог Hisense, английское руководство AVE-HCFRL и английская спецификация AVE-HJFDL, системы общеобменной вентиляции и кондиционирования застройщика, уточнения пользователя (вытяжка общедомовая уже подключена, приток к пленум-боксу не подключён); проверено 27.12.2026. План разводки и расчёт воздуховодов — раздел 4.</div>
 </div>
 
 <nav class="site-links" aria-label="Страницы проекта">
