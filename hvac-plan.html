@@ -29,6 +29,16 @@ ul.check li{padding:7px 0;border-bottom:1px solid #EDF1F5}
 ul.check li:last-child{border-bottom:none}
 ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+.airfig{background:#fff;border:1px solid var(--line);border-radius:5px;padding:14px;margin:16px 0 0;break-inside:avoid}
+.airfig .scroll{overflow-x:auto}
+.airfig svg{display:block;width:100%;min-width:720px;height:auto}
+.airfig .cap{font-size:13px;color:var(--muted);margin:9px 0 0;max-width:82ch}
+.airfig .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.airfig .legend span{display:inline-flex;align-items:center;gap:6px}
+.airfig .legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--accent);vertical-align:middle}
+.airfig .legend i.l2{border-top-color:var(--ink)}
+.airfig .legend i.l3{border-top-style:dashed}
+.airfig .legend i.l4{border-top-color:var(--muted);border-top-style:dashed}
 .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media(max-width:700px){.page{padding:28px 14px 48px}h1{font-size:27px}}
 @media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links{display:none}.note,tr{break-inside:avoid}}
@@ -60,7 +70,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
           <tr><td>Комплект</td><td colspan="2">Проводной пульт, фильтр; опционально 3D-панель и датчик влажности</td><td>3D-панель — только при прямом выходе</td></tr>
         </tbody>
       </table>
-      <p class="note">Источники: каталог Hisense и техлисты серии AVE-HJFDL, проверено 27.12.2026. Ссылки на PDF — в разделе 7. Запорные вентили на трубопроводах кондиционирования предусмотрены застройщиком для ремонтных работ.</p>
+      <p class="note">Источники: каталог Hisense и техлисты серии AVE-HJFDL, проверено 27.12.2026. Ссылки на PDF — в разделе 8. Запорные вентили на трубопроводах кондиционирования предусмотрены застройщиком для ремонтных работ.</p>
     </div>
   </section>
 
@@ -84,7 +94,94 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">3</span><h2>Схема и ограничения</h2></div>
+    <div class="sec-head"><span class="sec-num">3</span><h2>Схема движения воздуха</h2></div>
+    <div class="sec-body">
+      <figure class="airfig">
+        <div class="scroll">
+        <svg viewBox="0 0 1000 640" role="img" aria-label="Схема движения воздуха: улица и пленум-бокс притока, внутренний блок кондиционера, комнаты, обратный воздух, общедомовая вытяжка">
+          <defs>
+            <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E3A5F"/></marker>
+            <marker id="arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2C3E50"/></marker>
+            <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#66727C"/></marker>
+          </defs>
+          <rect x="10" y="10" width="980" height="620" rx="10" fill="#F8FAFC" stroke="#D1D9E0"/>
+
+          <!-- Приток с улицы -->
+          <rect x="30" y="46" width="110" height="52" rx="6" fill="#fff" stroke="#D1D9E0"/>
+          <text x="85" y="68" text-anchor="middle" font-size="13" font-weight="650" fill="#2C3E50">Улица</text>
+          <text x="85" y="84" text-anchor="middle" font-size="10" fill="#66727C">наружный воздух</text>
+          <path d="M142 72 H212" fill="none" stroke="#1E3A5F" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrA)"/>
+          <text x="145" y="58" font-size="10" fill="#66727C">60×100</text>
+          <text x="145" y="98" font-size="9.5" fill="#66727C">решётка +</text>
+          <text x="145" y="110" font-size="9.5" fill="#66727C">москитная сетка</text>
+          <rect x="220" y="35" width="195" height="74" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="2"/>
+          <text x="317" y="57" text-anchor="middle" font-size="12.5" font-weight="650" fill="#1E3A5F">Пленум-бокс притока</text>
+          <text x="317" y="73" text-anchor="middle" font-size="10" fill="#66727C">узел внутренней разводки</text>
+          <text x="317" y="90" text-anchor="middle" font-size="10" font-weight="650" fill="#B3261E">приток пока не подключён</text>
+          <path d="M400 109 V198" fill="none" stroke="#1E3A5F" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrA)"/>
+          <text x="412" y="132" font-size="10" fill="#66727C">100×150 → Ø65</text>
+          <text x="412" y="146" font-size="10" fill="#66727C">заслонка, фильтр</text>
+          <text x="412" y="166" font-size="10.5" font-weight="650" fill="#1E3A5F">подмес ~10 %</text>
+          <text x="412" y="180" font-size="9.5" fill="#66727C">(50–70 м³/ч на блок)</text>
+
+          <!-- Внутренний блок -->
+          <rect x="350" y="205" width="380" height="205" rx="8" fill="#fff" stroke="#1E3A5F" stroke-width="2"/>
+          <text x="365" y="228" font-size="12.5" font-weight="650" fill="#1E3A5F">Внутренний блок AVE-09/15HJFDL</text>
+          <path d="M400 198 V340" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="397" y="262" text-anchor="middle" font-size="9" fill="#66727C">смешение</text>
+          <path d="M400 340 V345 H435" fill="none" stroke="#2C3E50" stroke-width="2" marker-end="url(#arrI)"/>
+          <rect x="435" y="275" width="80" height="70" rx="4" fill="#F4F7FA" stroke="#1E3A5F"/>
+          <text x="475" y="307" text-anchor="middle" font-size="11.5" font-weight="650" fill="#2C3E50">Фильтр</text>
+          <text x="475" y="322" text-anchor="middle" font-size="9" fill="#66727C">грубой очистки</text>
+          <path d="M515 310 H530" fill="none" stroke="#2C3E50" stroke-width="2" marker-end="url(#arrI)"/>
+          <rect x="530" y="275" width="110" height="70" rx="4" fill="#F4F7FA" stroke="#1E3A5F"/>
+          <text x="585" y="302" text-anchor="middle" font-size="11" font-weight="650" fill="#2C3E50">Теплообменник</text>
+          <text x="585" y="317" text-anchor="middle" font-size="9.5" fill="#66727C">R410A</text>
+          <path d="M640 310 H655" fill="none" stroke="#2C3E50" stroke-width="2" marker-end="url(#arrI)"/>
+          <rect x="655" y="275" width="60" height="70" rx="4" fill="#F4F7FA" stroke="#1E3A5F"/>
+          <text x="685" y="302" text-anchor="middle" font-size="11" font-weight="650" fill="#2C3E50">Вент.</text>
+          <text x="685" y="317" text-anchor="middle" font-size="9.5" fill="#66727C">DC</text>
+          <text x="410" y="432" font-size="10" fill="#66727C">вход обратного воздуха (снизу/сзади)</text>
+
+          <!-- Комнаты -->
+          <rect x="800" y="190" width="170" height="140" rx="6" fill="#fff" stroke="#D1D9E0"/>
+          <text x="885" y="232" text-anchor="middle" font-size="13" font-weight="650" fill="#2C3E50">Комнаты</text>
+          <text x="885" y="250" text-anchor="middle" font-size="13" font-weight="650" fill="#1E3A5F">9.1 · 9.2 · 9.7</text>
+          <text x="885" y="268" text-anchor="middle" font-size="10" fill="#66727C">жилые + столовая</text>
+
+          <!-- Подача -->
+          <path d="M715 310 H780 V250 H796" fill="none" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arrA)"/>
+          <text x="735" y="299" font-size="10.5" font-weight="650" fill="#1E3A5F">подача</text>
+
+          <!-- Обратка -->
+          <path d="M885 330 V455 H400 V413" fill="none" stroke="#2C3E50" stroke-width="2.5" marker-end="url(#arrI)"/>
+          <text x="470" y="445" font-size="10.5" fill="#2C3E50">обратный воздух из комнат (рециркуляция)</text>
+
+          <!-- Вытяжка -->
+          <rect x="40" y="505" width="250" height="85" rx="6" fill="#fff" stroke="#66727C"/>
+          <text x="165" y="528" text-anchor="middle" font-size="11.5" font-weight="650" fill="#2C3E50">Санузлы 9.5/9.6, кухня 9.4</text>
+          <text x="165" y="545" text-anchor="middle" font-size="10" fill="#66727C">вытяжные решётки: 25 / 50 / 60 м³/ч</text>
+          <text x="165" y="561" text-anchor="middle" font-size="10" fill="#66727C">зонт над плитой: 200 м³/ч</text>
+          <path d="M290 548 H365" fill="none" stroke="#66727C" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrM)"/>
+          <rect x="370" y="505" width="330" height="85" rx="6" fill="#fff" stroke="#66727C"/>
+          <text x="535" y="528" text-anchor="middle" font-size="12" font-weight="650" fill="#2C3E50">Общедомовая вытяжка</text>
+          <text x="535" y="545" text-anchor="middle" font-size="10" fill="#66727C">уже подключена и проведена</text>
+          <text x="535" y="561" text-anchor="middle" font-size="10" fill="#66727C">с кондиционерами не соединяется</text>
+        </svg>
+        </div>
+        <figcaption class="cap">Принципиальная схема. Внутренние блоки стоят в санузлах 9.5/9.6 (на схеме не показаны), поэтому подача и обратка идут отдельными воздуховодами в комнаты 9.1, 9.2 и 9.7. Свежий воздух из пленум-бокса подмешивается к обратному воздуху (до ~10 %, 50–70 м³/ч на блок); остальной воздухообмен — общедомовая вытяжка и естественный приток через окна/клапаны. Для работы вытяжки нужен переток воздуха из комнат в санузлы и кухню — подрезы дверей или переточные решётки.</figcaption>
+        <div class="legend">
+          <span><i class="l1"></i> подача охлаждённого/нагретого воздуха</span>
+          <span><i class="l2"></i> обратный воздух (рециркуляция)</span>
+          <span><i class="l3"></i> приток с улицы (подмес ~10 %)</span>
+          <span><i class="l4"></i> общедомовая вытяжка (отдельно)</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Схема и ограничения</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Замерить запотолочное пространство в санузле, проходе гостиной и у решёток; корпус 192 мм плюс подвес, дренаж и зазор.</span></label></li>
@@ -99,7 +196,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Покупка воздуховодов и комплектующих</h2></div>
+    <div class="sec-head"><span class="sec-num">5</span><h2>Покупка воздуховодов и комплектующих</h2></div>
     <div class="sec-body">
       <table>
         <thead><tr><th>Что купить</th><th>Состав</th><th>Примечание</th></tr></thead>
@@ -116,7 +213,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Что сделать</h2></div>
+    <div class="sec-head"><span class="sec-num">6</span><h2>Что сделать</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Замерить зазоры и длины трасс, число поворотов; согласовать трассы с водой и канализацией.</span></label></li>
@@ -131,7 +228,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">6</span><h2>Приёмка</h2></div>
+    <div class="sec-head"><span class="sec-num">7</span><h2>Приёмка</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Проверить расход на каждой решётке и балансировку заслонок.</span></label></li>
@@ -143,7 +240,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">7</span><h2>Документы раздела</h2></div>
+    <div class="sec-head"><span class="sec-num">8</span><h2>Документы раздела</h2></div>
     <div class="sec-body">
       <p>PDF в GitHub: <code>docs/pasporta/hvac/</code>:</p>
       <ul>
