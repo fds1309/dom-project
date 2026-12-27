@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>План электроснабжения — группы, щит и помещения</title>
+<title>Электроснабжение — группы, щит ЩК-1.9 и схемы</title>
 <style>
 :root{
   --bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;
@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font
 .page{max-width:1120px;margin:0 auto;padding:42px 24px 60px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 h1{font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
-.lede{color:var(--muted);max-width:78ch;margin:0 0 20px}
+.lede{color:var(--muted);max-width:82ch;margin:0 0 20px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .btn{display:inline-block;border:1px solid #B9C8D6;background:#fff;color:var(--accent);border-radius:4px;padding:7px 11px;text-decoration:none;font-size:13px}
 .btn:hover{background:var(--soft)}
@@ -29,265 +29,169 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);white-space:nowrap}
 td.num,th.num{text-align:right;white-space:nowrap}
-tr.total td{font-weight:650;border-top:2px solid var(--accent);background:#F8FAFC}
 .note{margin:0 18px 16px;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
 .note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:#8A4B08}
 .note a{color:var(--accent)}
-.plan{background:#fff;padding:12px 18px 16px}
-.plan svg{display:block;width:100%;height:auto;min-width:720px}
-.scroll{overflow-x:auto}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0 18px 14px;color:var(--muted);font-size:12.5px}
-.legend span{display:inline-flex;gap:6px;align-items:center}
-.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--accent);background:#fff}
-.sw.panel{background:#FDF2F2;border-color:var(--alarm)}
-.sw.group{background:#EAF1F7;border-color:var(--accent);border-radius:3px}
+.body-text{padding:14px 18px 4px;font-size:14px}
+.body-text p{margin:0 0 11px}
+.body-text ul{margin:0 0 12px;padding-left:20px}
+.body-text li{margin-bottom:5px}
+.body-text code{font-family:var(--mono);font-size:12.5px}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;padding:14px 18px 18px}
+.scheme{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.scheme img{display:block;width:100%;height:auto;background:#fff}
+.scheme figcaption{padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.scheme figcaption b{color:var(--ink)}
+.scheme figcaption a{color:var(--accent)}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media (max-width:700px){.page{padding:28px 14px 46px}h1{font-size:26px}}
-@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.toolbar{display:none}.sec{break-inside:auto}.plan svg{min-width:0}.note,tr{break-inside:avoid}}
+@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.toolbar{display:none}.sec{break-inside:auto}.note,tr{break-inside:avoid}.scheme{break-inside:avoid}}
 </style>
 <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <div class="page">
-  <div class="eyebrow">Отдельный план · электроснабжение · 27.12.2026</div>
-  <h1>План электроснабжения</h1>
-  <p class="lede">Схема на подоснове плана помещений из раздела 3: группы потребителей, щит ЩК-1.9, слаботочный щит Nova 24+4 и привязка групп к комнатам. Это схема группировки, а не поэтажная расстановка каждой розетки; точные точки — в приложенных планах и таблице 4.3.</p>
+  <div class="eyebrow">Раздел · электроснабжение · 27.12.2026</div>
+  <h1>Электроснабжение</h1>
+  <p class="lede">Группы потребителей, щит ЩК-1.9, слаботочный щит Nova 24+4 и исходные схемы. Данные зафиксированы по присланным материалам от 27.12.2026: таблица групп, текст по сетям и щиту, однолинейная схема щита, схема расположения электропотребителей, план электроосвещения и план прокладки кабелей и систем связи.</p>
 
   <div class="toolbar">
-    <a class="btn" href="plan-remonta-kvartiry.html#sec-electric">← Раздел 4.3 «Электроснабжение»</a>
-    <a class="btn" href="plan-remonta-kvartiry.html#sec-rooms">Раздел 3 «Помещения»</a>
+    <a class="btn" href="#groups">Группы потребителей</a>
+    <a class="btn" href="#shchek">Щит ЩК-1.9</a>
+    <a class="btn" href="#scheme">Однолинейная схема</a>
+    <a class="btn" href="#plans">Исходные схемы</a>
+    <a class="btn" href="plan-remonta-kvartiry.html">← Общий план</a>
   </div>
 
-  <section class="sec">
-    <div class="sec-head"><span class="sec-num">1</span><h2>План: помещения, щиты и группы</h2></div>
-    <div class="plan">
-      <div class="scroll">
-      <svg viewBox="0 0 1280 1340" role="img" aria-label="План квартиры с группами электроснабжения, щитом ЩК-1.9 и слаботочным щитом">
-        <defs>
-          <pattern id="wall-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="14" stroke="#D1D9E0" stroke-width="1.6"/>
-          </pattern>
-          <pattern id="col-mesh" width="12" height="12" patternUnits="userSpaceOnUse">
-            <path d="M0 0 L12 12 M12 0 L0 12" fill="none" stroke="#D1D9E0" stroke-width="1.3"/>
-          </pattern>
-        </defs>
-        <g transform="translate(20,18)">
-          <path d="M112 42 H1033 V67 H1164 V1219 H500 V322 H112 Z" fill="#fff"/>
-          <rect x="500" y="272" width="206" height="107" fill="#F7FAFC"/>
-          <rect x="500" y="396" width="206" height="371" fill="#F7FAFC"/>
-
-          <g fill="url(#wall-hatch)" stroke="#2C3E50" stroke-width="2.5">
-            <rect x="78" y="2" width="326" height="40"/>
-            <rect x="404" y="14" width="629" height="28"/>
-            <rect x="1033" y="14" width="131" height="53"/>
-            <rect x="78" y="2" width="34" height="140"/>
-            <rect x="143" y="322" width="355" height="34"/>
-            <rect x="466" y="322" width="34" height="922"/>
-            <rect x="1033" y="400" width="131" height="38"/>
-            <rect x="1033" y="783" width="131" height="39"/>
-            <rect x="1113" y="1145" width="51" height="60"/>
-          </g>
-
-          <g fill="#f4f3ee" stroke="#2C3E50" stroke-width="2.5">
-            <rect x="500" y="255" width="62" height="17"/>
-            <rect x="643" y="255" width="78" height="17"/>
-            <rect x="706" y="255" width="15" height="378"/>
-            <rect x="500" y="379" width="221" height="17"/>
-            <rect x="706" y="730" width="15" height="37"/>
-            <rect x="500" y="767" width="227" height="17"/>
-            <rect x="838" y="631" width="326" height="16"/>
-            <rect x="825" y="756" width="16" height="315"/>
-          </g>
-
-          <g fill="url(#col-mesh)" stroke="#2C3E50" stroke-width="2">
-            <rect x="224" y="6" width="34" height="36"/>
-            <rect x="323" y="6" width="33" height="36"/>
-            <rect x="500" y="493" width="58" height="59"/>
-            <rect x="805" y="1071" width="36" height="148"/>
-          </g>
-
-          <g stroke="#1E3A5F" stroke-width="5" stroke-linecap="butt">
-            <line x1="1176" y1="82" x2="1176" y2="199"/>
-            <line x1="1176" y1="258" x2="1176" y2="396"/>
-            <line x1="1176" y1="454" x2="1176" y2="596"/>
-            <line x1="1176" y1="648" x2="1176" y2="779"/>
-            <line x1="1176" y1="842" x2="1176" y2="981"/>
-            <line x1="1176" y1="1038" x2="1176" y2="1174"/>
-            <line x1="531" y1="1231" x2="627" y2="1231"/>
-            <line x1="678" y1="1231" x2="779" y2="1231"/>
-            <line x1="845" y1="1231" x2="966" y2="1231"/>
-            <line x1="1019" y1="1231" x2="1124" y2="1231"/>
-          </g>
-
-          <!-- двери -->
-          <g stroke="#2C3E50" stroke-width="3" fill="none">
-            <path d="M640 255 L604 184 M562 255 A78 78 0 0 1 604 184"/>
-            <path d="M710 637 L640 713 M710 733 A98 98 0 0 1 640 713"/>
-            <path d="M821 784 L748 838 M727 784 A94 94 0 0 0 748 838"/>
-            <path d="M841 650 L885 733 M929 650 A91 91 0 0 1 885 733"/>
-          </g>
-
-          <!-- номера помещений -->
-          <g text-anchor="middle" font-family="-apple-system,'Segoe UI',Arial,sans-serif" fill="#2C3E50">
-            <text x="280" y="170" font-size="22" font-weight="650">9.8</text>
-            <text x="280" y="191" font-size="13" fill="#66727C">Холл</text>
-            <text x="610" y="137" font-size="17" font-weight="650">9.3</text>
-            <text x="610" y="153" font-size="10.5" fill="#66727C">Коридор</text>
-            <text x="950" y="112" font-size="19" font-weight="650">9.4</text>
-            <text x="950" y="130" font-size="11.5" fill="#66727C">Кухня-ниша</text>
-            <text x="940" y="365" font-size="22" font-weight="650">9.7</text>
-            <text x="940" y="387" font-size="13" fill="#66727C">Столовая</text>
-            <text x="608" y="306" font-size="17" font-weight="650">9.5</text>
-            <text x="608" y="321" font-size="10.5" fill="#66727C">Санузел</text>
-            <text x="603" y="535" font-size="20" font-weight="650">9.6</text>
-            <text x="603" y="555" font-size="12.5" fill="#66727C">Санузел</text>
-            <text x="660" y="950" font-size="22" font-weight="650">9.1</text>
-            <text x="660" y="972" font-size="13" fill="#66727C">Жилая комната</text>
-            <text x="985" y="900" font-size="22" font-weight="650">9.2</text>
-            <text x="985" y="922" font-size="13" fill="#66727C">Жилая комната</text>
-          </g>
-
-          <!-- щиты -->
-          <g>
-            <rect x="130" y="82" width="190" height="52" rx="6" fill="#FDF2F2" stroke="#B3261E" stroke-width="2.5"/>
-            <text x="225" y="104" text-anchor="middle" font-size="13" font-weight="650" fill="#B3261E">ЩК-1.9 · 36 мод.</text>
-            <text x="225" y="122" text-anchor="middle" font-size="11" fill="#8A4B08">ввод 63 А · УЗО 32 А</text>
-
-            <rect x="130" y="215" width="190" height="46" rx="6" fill="#EAF1F7" stroke="#1E3A5F" stroke-width="2"/>
-            <text x="225" y="236" text-anchor="middle" font-size="12.5" font-weight="650" fill="#1E3A5F">Щит СС Nova 24+4</text>
-            <text x="225" y="252" text-anchor="middle" font-size="10.5" fill="#66727C">СКС · умный дом · RJ45</text>
-          </g>
-
-          <!-- группы -->
-          <g font-family="-apple-system,'Segoe UI',Arial,sans-serif">
-            <g fill="#1E3A5F">
-              <rect x="160" y="270" width="190" height="34" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="255" y="292" text-anchor="middle" font-size="12">Гр.1 · Гр.2 · Гр.4</text>
-
-              <rect x="530" y="180" width="150" height="30" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="605" y="200" text-anchor="middle" font-size="12">Гр.1</text>
-
-              <rect x="870" y="190" width="160" height="76" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="950" y="210" text-anchor="middle" font-size="12">Гр.2 · Гр.3 · Гр.5</text>
-              <text x="950" y="228" text-anchor="middle" font-size="12">Гр.6 · Гр.7 · Гр.8</text>
-              <text x="950" y="248" text-anchor="middle" font-size="10.5" fill="#66727C">кухня-ниша</text>
-
-              <rect x="870" y="430" width="170" height="34" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="955" y="452" text-anchor="middle" font-size="12">Гр.1/2 · Гр.10</text>
-
-              <rect x="540" y="360" width="130" height="30" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="605" y="380" text-anchor="middle" font-size="12">Гр.9</text>
-
-              <rect x="530" y="600" width="160" height="34" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="610" y="622" text-anchor="middle" font-size="12">Гр.9 · Гр.11</text>
-
-              <rect x="540" y="1030" width="170" height="34" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="625" y="1052" text-anchor="middle" font-size="12">Гр.1 · Гр.10</text>
-
-              <rect x="900" y="1000" width="170" height="34" rx="4" fill="#EAF1F7" stroke="#1E3A5F"/>
-              <text x="985" y="1022" text-anchor="middle" font-size="12">Гр.1 · Гр.10</text>
-            </g>
-          </g>
-
-          <g fill="#66727C" font-size="11" font-family="-apple-system,'Segoe UI',Arial,sans-serif">
-            <text x="130" y="1280">Подоснова — план помещений из раздела 3. Трассы кабелей — по потолку в ПВХ-трубах, опуски — в штробах; точная раскладка — в приложенных планах.</text>
-          </g>
-        </g>
-      </svg>
-      </div>
-    </div>
-    <div class="legend">
-      <span><i class="sw panel"></i> ЩК-1.9 / слаботочный щит</span>
-      <span><i class="sw group"></i> группы потребителей по помещениям</span>
-      <span>План не показывает каждую розетку и светильник — см. таблицу 4.3 и приложенные листы</span>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><span class="sec-num">2</span><h2>Щит ЩК-1.9 и слаботочный щит</h2></div>
+  <section class="sec" id="groups">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Группы потребителей</h2></div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Узел</th><th>Состав</th><th>Примечание</th></tr></thead>
+        <thead><tr><th>Группа</th><th class="num">Макс. мощность</th><th class="num">Расчётный ток</th><th>Кабель</th><th>Назначение</th></tr></thead>
         <tbody>
-          <tr><td>ЩК-1.9</td><td>36 модулей; вводной автомат 63 А, 3P (380/220 В); УЗО 32 А; групповые С16/С10/В10; отключающая способность 4,5 кА</td><td>По тексту исходных материалов; проверить селективность ввода 63 А и УЗО 32 А по схеме щита</td></tr>
-          <tr><td>Умный дом в щите</td><td>Wi-Fi реле; 2 силовые розетки 220 В, 16 А на DIN-рейке; шины N, PE, L1–L3</td><td>Проверить место под 6 модулей Connect-DIN и запас на DIN-рейке</td></tr>
-          <tr><td>Щит СС</td><td>Nova 24+4; СКС, умный дом, розеточная сеть</td><td>Трассы по потолку и опуски в стенах; кабель UTP Cat 5e ZH нг(А)-HF 4×2×0.52 в гофро-трубе; двойные RJ45</td></tr>
+          <tr><td>Гр.1</td><td class="num">1,9 кВт</td><td class="num">9 А</td><td>ППГнг(А)-HF 3×1,5</td><td>Освещение комнат, коридора</td></tr>
+          <tr><td>Гр.2</td><td class="num">1,0 кВт</td><td class="num">4,5 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Системы умного дома; диммер для кухни-гостиной; домофон, звонок</td></tr>
+          <tr><td>Гр.3</td><td class="num">0,3 кВт</td><td class="num">1,0 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Холодильник</td></tr>
+          <tr><td>Гр.4</td><td class="num">0,1 кВт</td><td class="num">0,3 А</td><td>ППГнг(А)-HF 3×1,5</td><td>Щит СС</td></tr>
+          <tr><td>Гр.5</td><td class="num">8,5 кВт</td><td class="num">13,5 А</td><td>ППГнг(А)-HF 5×2,5</td><td>Варочная панель</td></tr>
+          <tr><td>Гр.6</td><td class="num">3,0 кВт</td><td class="num">13,5 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Духовой шкаф</td></tr>
+          <tr><td>Гр.7</td><td class="num">3,0 кВт</td><td class="num">13,5 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Розетки и освещение рабочей зоны кухни</td></tr>
+          <tr><td>Гр.8</td><td class="num">2,5 кВт</td><td class="num">11,3 А</td><td>ППГнг(А)-HF 3×2,5</td><td>ПМ машина, измельчитель</td></tr>
+          <tr><td>Гр.9</td><td class="num">2,7 кВт</td><td class="num">12,9 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Розетки и освещение с/у, полотенцесушитель, бойлер</td></tr>
+          <tr><td>Гр.10</td><td class="num">2,5 кВт</td><td class="num">11,3 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Розетки комнат</td></tr>
+          <tr><td>Гр.11</td><td class="num">2,5 кВт</td><td class="num">11,3 А</td><td>ППГнг(А)-HF 3×2,5</td><td>Стиральная машина</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="note">В присланной таблице марка кабеля указана сокращённо; в пояснительном тексте и на однолинейной схеме — <code>ППГнг(А)-HF</code>. На схеме для групп подписаны предельные значения «до 1,9 кВт / до 9 А» и т. д.</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Устройство сетей, зануление и уравнивание потенциалов</h2></div>
+    <div class="body-text">
+      <p>Электроосветительные и розеточные сети выполняются кабелями марки ППГнг(А)-HF, проложенными в ПВХ трубах под потолком с распаячными коробками и опусками в штробе стен до розеток или электрических выводов, а к розеткам, расположенным в напольных лючках — в подготовке пола в негорючей ПВХ трубе.</p>
+      <p>Розеточные сети делятся на группы, каждая из которых соответствует определённым потребителям, таким как розетки, бытовая техника и системы умного дома.</p>
+      <p>Для защиты людей от поражения электрическим током предусматривается зануление металлических нетоковедущих частей, которые могут оказаться под напряжением в результате повреждения изоляции. Занулению подлежат:</p>
+      <ul>
+        <li>металлические корпуса электрооборудования;</li>
+        <li>светильники;</li>
+        <li>металлические трубы водопровода и канализации;</li>
+        <li>металлические конструкции здания и воздуховоды вентиляции;</li>
+        <li>каркас ГКЛ.</li>
+      </ul>
+      <p>Для этого предусматривается система уравнивания потенциалов с установкой коробок уравнивания потенциалов. На однолинейной схеме отдельной линией показано уравнивание потенциалов в ванной: <code>ПВВнг(А)-LS 1×4, L=25 м в трубе Ø16</code>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="shchek">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Щит ЩК-1.9</h2></div>
+    <div class="body-text">
+      <p>В квартире предусмотрен электрический щит <b>ЩК-1.9 на 36 модулей</b> (см. стр. «Схема квартирного щита ЩК-1»). Щит применяется для распределения электроэнергии в квартире.</p>
+      <p><b>Основные компоненты щита (по присланному тексту):</b></p>
+      <ul>
+        <li><b>Вводные устройства:</b> вводной автомат номиналом 63 А, тип 3P (трёхполюсный) для сети 380/220 В; УЗО с номиналом 32 А.</li>
+        <li><b>Групповые автоматические выключатели:</b> C16 — освещение, розетки, маломощные потребители; C10 — диммеры, домофон, полотенцесушитель; B10 — специфичные нагрузки. Отключающая способность 4,5 кА для всех аппаратов.</li>
+        <li><b>Дополнительные элементы:</b> Wi-Fi реле (для возможности интегрирования системы умного дома); силовые розетки — 2 розетки 220 В, 16 А на DIN-рейке для возможности интегрирования системы умного дома; шины N (нейтраль) и PE (заземление) — раздельные с индивидуальными клеммами; L1, L2, L3 — фазные шины для трёхфазной сети.</li>
+      </ul>
+    </div>
+    <div class="note warn">В присланном тексте ввод указан как автомат 63 А, 3P и УЗО 32 А, а на приложенной однолинейной схеме ввод выполнен через QS 32 А, 3P и контактор 1КМ2 63 А, 3L, 4НО (управление от Wi-Fi-реле), а на группах стоят дифавтоматы 30 мА. Перед закупкой и сборкой нужно свести текст и схему: уточнить номиналы вводного аппарата, тип и номинал УЗО/дифавтоматов и раскладку 36 модулей с учётом Wi-Fi-реле, двух розеток 16 А и модулей умного дома.</div>
   </section>
 
   <section class="sec" id="scheme">
-    <div class="sec-head"><span class="sec-num">3</span><h2>Однолинейная схема щита ЩК-1.9</h2></div>
-    <div class="note warn">Условная схема по тексту исходных данных. Перед сборкой сверить с проектной схемой ЩК-1: номиналы ввода и УЗО, селективность и число модулей.</div>
-    <div style="padding:14px 18px 18px;overflow-x:auto;">
-      <svg viewBox="0 0 980 430" role="img" aria-label="Однолинейная схема щита ЩК-1.9" style="display:block;width:100%;min-width:760px;height:auto">
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1E3A5F"/></marker>
-        </defs>
-        <g font-family="-apple-system,'Segoe UI',Arial,sans-serif" font-size="13" fill="#2C3E50">
-          <rect x="18" y="165" width="132" height="58" rx="5" fill="#FDF2F2" stroke="#B3261E" stroke-width="2"/>
-          <text x="84" y="188" text-anchor="middle" font-weight="650">Ввод 3P · 63 А</text>
-          <text x="84" y="206" text-anchor="middle" font-size="11" fill="#66727C">380/220 В</text>
-          <line x1="150" y1="194" x2="212" y2="194" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr)"/>
+    <div class="sec-head"><span class="sec-num">4</span><h2>Однолинейная схема и аппараты по группам</h2></div>
+    <div class="gallery" style="padding-bottom:6px">
+      <figure class="scheme">
+        <a href="docs/shemy/2026-12-27_схема_щита_ЩК-1_однолинейная.png" target="_blank" rel="noopener">
+          <img src="docs/shemy/2026-12-27_схема_щита_ЩК-1_однолинейная.png" alt="Однолинейная схема квартирного щита ЩК-1" loading="lazy">
+        </a>
+        <figcaption><b>Электрощит — однолинейная схема ЩК-1.</b> Нажмите, чтобы открыть в полном размере. Щит квартирный пластиковый встраиваемый, 36 модулей; ввод от ЩЭ кабелем ППГнг(А)-HF 5×6; на листе также приведены расчётные нагрузки для 1–4-комнатных квартир (11 / 13 / 15 / 17 кВт, cos φ = 0,93).</figcaption>
+      </figure>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Группа</th><th>Аппараты защиты по схеме</th><th>Кабель и длина по схеме</th><th>Нагрузка по таблице</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td>Гр.1</td><td>1КМ1 20 А (1НЗ+1НО), 1QF1 B10 А, L1</td><td>ППгнг(А)-HF 3×1,5; L=110 м; труба Ø16</td><td>до 1,9 кВт · до 9 А</td><td>Освещение комнат, коридора</td></tr>
+          <tr><td>Гр.2</td><td>1QF2 B10 А, L1, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=2 м; труба Ø20</td><td>до 1,0 кВт · до 4,5 А</td><td>Системы умного дома; диммер кухни-гостиной; домофон, звонок</td></tr>
+          <tr><td>Гр.3</td><td>1QFD2 C10 А, 30 мА, L2+N, тип AC</td><td>ППгнг(А)-HF 3×2,5; L=10 м; труба Ø20</td><td>до 0,3 кВт · до 1,0 А</td><td>Холодильник</td></tr>
+          <tr><td>Гр.4</td><td>2QF7 C16 А, L3, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×1,5; L=5 м; труба Ø20</td><td>до 0,1 кВт · до 0,3 А</td><td>Щит СС</td></tr>
+          <tr><td>Гр.5</td><td>1QFD3 C16 А, 30 мА, 3L+N, тип AC</td><td>ППгнг(А)-HF 5×2,5; L=17 м; труба Ø25</td><td>до 8,5 кВт · до 13,5 А</td><td>Варочная панель</td></tr>
+          <tr><td>Гр.6</td><td>1QD4 32 А, 30 мА, 1L+N, тип AC + 2QF1 C16 А, L1, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=35 м; труба Ø20</td><td>до 3,0 кВт · до 13,5 А</td><td>Духовой шкаф</td></tr>
+          <tr><td>Гр.7</td><td>от 1QD4: 2QF2 C16 А, L1, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=40 м; труба Ø20</td><td>до 3,0 кВт · до 13,5 А</td><td>Розетки и освещение рабочей зоны кухни</td></tr>
+          <tr><td>Гр.8</td><td>1QD5 32 А, 30 мА, 1L+N, тип AC + 2QF3 C16 А, L2, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=5 м; труба Ø20</td><td>до 2,5 кВт · до 11,3 А</td><td>ПМ машина, измельчитель</td></tr>
+          <tr><td>Гр.9</td><td>от 1QD5: 2QF4 C16 А, L2, 1P+N, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=30 м; труба Ø20</td><td>до 2,7 кВт · до 12,9 А</td><td>Розетки и освещение с/у, полотенцесушитель, бойлер</td></tr>
+          <tr><td>Гр.10</td><td>1QD6 32 А, 30 мА, 1L+N, тип AC + 2QF5 C16 А, L3, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=50 м; труба Ø20</td><td>до 2,5 кВт · до 11,3 А</td><td>Розетки комнат</td></tr>
+          <tr><td>Гр.11</td><td>от 1QD6: 2QF6 C16 А, L3, 1P, 4,5 кА</td><td>ППгнг(А)-HF 3×2,5; L=9 м; труба Ø20</td><td>до 2,5 кВт · до 11,3 А</td><td>Стиральная машина</td></tr>
+          <tr><td>Уравнивание потенциалов</td><td>—</td><td>ПВВнг(А)-LS 1×4; L=25 м; труба Ø16</td><td>—</td><td>Уравнивание потенциалов в ванной</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Схема также показывает Wi-Fi-реле в цепи управления вводным контактором 1КМ2 и контакт управления A1/A2 у контактора 1КМ1. Длины линий приведены так, как подписаны на листе схемы, включая Гр.1 — L=110 м.</div>
+  </section>
 
-          <rect x="214" y="165" width="132" height="58" rx="5" fill="#FDF2F2" stroke="#B3261E" stroke-width="2"/>
-          <text x="280" y="188" text-anchor="middle" font-weight="650">УЗО 32 А</text>
-          <text x="280" y="206" text-anchor="middle" font-size="11" fill="#66727C">проверить селективность</text>
-          <line x1="346" y1="194" x2="408" y2="194" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr)"/>
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Слаботочный щит Nova 24+4 и системы связи</h2></div>
+    <div class="body-text">
+      <p>В квартирах проложены кабельные трассы слаботочных инженерных систем (СКС, умный дом, розеточная сеть) от слаботочного щита <b>Nova 24+4</b>. Прокладка трасс ведётся по потолку и опусками в стенах информационным кабелем <code>UTP Cat 5e ZH нг(А)-HF 4×2×0,52</code> в гофро-трубе до информационных розеток RJ45 (двойная).</p>
+      <p>В квартирах предусмотрена возможность разработки системы «Умного дома». Подробности по контроллеру и сценариям — в разделе <a href="smart-home/index.html">«Умный дом»</a>.</p>
+    </div>
+    <div class="note">Щит СС получает питание отдельной группой Гр.4 (см. таблицу выше).</div>
+  </section>
 
-          <rect x="410" y="132" width="150" height="124" rx="5" fill="#EAF1F7" stroke="#1E3A5F" stroke-width="2"/>
-          <text x="485" y="153" text-anchor="middle" font-weight="650">ЩК-1.9 · 36 модулей</text>
-          <text x="425" y="176" font-size="12">L1 · L2 · L3</text>
-          <text x="425" y="194" font-size="12">N — отдельная шина</text>
-          <text x="425" y="212" font-size="12">PE — отдельная шина</text>
-          <text x="425" y="236" font-size="11" fill="#66727C">Wi-Fi реле · 2 розетки 16 А</text>
-
-          <line x1="560" y1="150" x2="640" y2="70" stroke="#1E3A5F" stroke-width="1.8"/>
-          <line x1="560" y1="180" x2="640" y2="160" stroke="#1E3A5F" stroke-width="1.8"/>
-          <line x1="560" y1="210" x2="640" y2="250" stroke="#1E3A5F" stroke-width="1.8"/>
-          <line x1="560" y1="240" x2="640" y2="340" stroke="#1E3A5F" stroke-width="1.8"/>
-
-          <rect x="642" y="40" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
-          <text x="656" y="63" font-weight="650">С16 — освещение, розетки, маломощные</text>
-          <text x="656" y="82" font-size="11.5" fill="#66727C">4,5 кА · группы Гр.1, Гр.5–Гр.11</text>
-
-          <rect x="642" y="130" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
-          <text x="656" y="153" font-weight="650">С10 — диммер, домофон, полотенцесушитель</text>
-          <text x="656" y="172" font-size="11.5" fill="#66727C">4,5 кА · группы Гр.2, Гр.9</text>
-
-          <rect x="642" y="220" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
-          <text x="656" y="243" font-weight="650">В10 — специфичные нагрузки</text>
-          <text x="656" y="262" font-size="11.5" fill="#66727C">4,5 кА · уточнить по проекту</text>
-
-          <rect x="642" y="310" width="310" height="58" rx="5" fill="#EAF1F7" stroke="#1E3A5F"/>
-          <text x="656" y="333" font-weight="650">Щит СС Nova 24+4</text>
-          <text x="656" y="352" font-size="11.5" fill="#66727C">UTP Cat 5e ZH нг(А)-HF · двойные RJ45</text>
-        </g>
-      </svg>
+  <section class="sec" id="plans">
+    <div class="sec-head"><span class="sec-num">6</span><h2>Исходные планы и схемы</h2></div>
+    <div class="gallery">
+      <figure class="scheme">
+        <a href="docs/shemy/2026-12-27_расположение_электропотребителей.png" target="_blank" rel="noopener">
+          <img src="docs/shemy/2026-12-27_расположение_электропотребителей.png" alt="Схема расположения электропотребителей с подписями групп" loading="lazy">
+        </a>
+        <figcaption><b>Схема расположения электропотребителей.</b> План с подписями групп Гр.1–Гр.11, щитом ЩК-1.9 и привязкой потребителей к помещениям. Открыть в полном размере.</figcaption>
+      </figure>
+      <figure class="scheme">
+        <a href="docs/shemy/2026-12-27_план_электроосвещения.png" target="_blank" rel="noopener">
+          <img src="docs/shemy/2026-12-27_план_электроосвещения.png" alt="План электроосвещения" loading="lazy">
+        </a>
+        <figcaption><b>План электроосвещения.</b> Светильники, выключатели и группы освещения по помещениям.</figcaption>
+      </figure>
+      <figure class="scheme">
+        <a href="docs/shemy/2026-12-27_план_прокладки_кабелей_и_систем_связи.png" target="_blank" rel="noopener">
+          <img src="docs/shemy/2026-12-27_план_прокладки_кабелей_и_систем_связи.png" alt="План прокладки кабелей и систем связи К5.ЩС.9" loading="lazy">
+        </a>
+        <figcaption><b>План прокладки кабелей и систем связи (К5.ЩС.9).</b> Трассы слаботочных систем от щита Nova 24+4 по потолку и опусками в стенах.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Как читать план</h2></div>
+    <div class="sec-head"><span class="sec-num">7</span><h2>Документы раздела</h2></div>
     <div class="note">
-      ЩК-1.9 стоит в холле 9.8; от него идут групповые линии. Группы 1 и 2 завязаны на освещение и умный дом, группы 3–8 — на кухню, 9 и 11 — на санузлы, 10 — на розетки комнат. Точные высоты, привязки и количество точек смотри в таблицах раздела 4.3 и в приложенных планах.
-    </div>
-    <div class="note warn">
-      В исходном тексте указаны вводной автомат 63 А, 3P и УЗО 32 А. Это разные номиналы; перед закупкой и сборкой щита проверить схему ЩК-1 и селективность защиты. Также проверить, что 36 модулей хватает с учётом Wi-Fi реле, двух розеток и 6 модулей Connect-DIN.
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Документы раздела</h2></div>
-    <div class="note">
-      Паспорта и инструкции по электрике — в <a href="docs/index.html">библиотеке документов</a>, папка <code>docs/pasporta/electro/</code>. Схемы и фото скрытых работ — в <code>docs/shemy</code> и <code>docs/skrytye-raboty</code>. Исходные планы — в <a href="plan-remonta-kvartiry.html">общем плане</a>.
+      Все схемы сохранены в <a href="docs/index.html">библиотеке документов</a>, папка <code>docs/shemy/</code>. Паспорта и инструкции по электрике — в <code>docs/pasporta/electro/</code>. Фото скрытых работ — в <code>docs/skrytye-raboty/</code>. Общий план — <a href="plan-remonta-kvartiry.html">plan-remonta-kvartiry.html</a>.
     </div>
   </section>
 
   <div class="foot">
-    <span>План электроснабжения · ремонт 65 м² · 27.12.2026</span>
-    <span>Подоснова — план помещений из раздела 3</span>
+    <span>Электроснабжение · ремонт 65 м² · 27.12.2026</span>
+    <span>Данные зафиксированы по присланным материалам</span>
   </div>
 </div>
 <nav class="site-links" aria-label="Страницы проекта">
