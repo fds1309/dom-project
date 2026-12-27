@@ -19,7 +19,7 @@ body{
 }
 .page{max-width:1000px; margin:0 auto; padding:48px 28px 64px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.layout{max-width:1268px; margin:0 auto; padding:48px 16px 0; display:grid; grid-template-columns:200px minmax(0,1000px); gap:20px; align-items:start}
+.layout{max-width:1300px; margin:0 auto; padding:48px 16px 0; display:grid; grid-template-columns:230px minmax(0,1000px); gap:20px; align-items:start}
 .layout .page{max-width:none; margin:0; padding:0 0 64px; min-width:0}
 .toc{position:sticky; top:20px; max-height:calc(100vh - 40px); overflow-y:auto; background:#fff; border:1px solid var(--line); border-radius:4px; padding:12px 8px; font-size:12.5px; line-height:1.35}
 .toc-title{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:0 6px 8px}
@@ -29,7 +29,15 @@ body{
 .toc a:hover{background:var(--bg); border-left-color:var(--accent)}
 .toc a.active{background:var(--bg); border-left-color:var(--accent); font-weight:600}
 .toc-num{font-family:var(--mono); font-size:10px; color:var(--accent); flex:0 0 auto}
+.toc ol ol{margin:2px 0 4px 12px; padding-left:4px; border-left:1px solid var(--line)}
+.toc ol ol a{font-size:12px; padding:4px 6px}
+.toc ol ol .toc-num{min-width:22px}
 .sec{scroll-margin-top:20px}
+.subsec{margin-top:30px}
+.subsec > .sec-head{margin-bottom:10px}
+.subsec > .sec-head h2{font-size:20px}
+.subsec > .sec-sub{margin-left:0}
+.subsec > .sec-body{margin-left:0}
 @media (max-width:1260px){
   .layout{display:block; max-width:none; padding:0}
   .layout .page{max-width:1000px; margin:0 auto; padding:48px 28px 64px}
@@ -236,7 +244,28 @@ footer p{margin:0 0 6px}
 <div class="layout">
 <nav class="toc" id="toc" aria-label="Оглавление страницы">
   <div class="toc-title">Оглавление</div>
-  <ol id="toc-list"></ol>
+  <ol id="toc-list">
+    <li><a href="#sec-format"><span class="toc-num">1</span>Формат работ</a></li>
+    <li><a href="#sec-docs"><span class="toc-num">2</span>Документы и следы</a></li>
+    <li><a href="#sec-rooms"><span class="toc-num">3</span>Помещения, окна и инженерные планы</a></li>
+    <li><a href="#sec-systems"><span class="toc-num">4</span>Инженерные системы</a>
+      <ol>
+        <li><a href="#sec-cond"><span class="toc-num">4.1</span>Кондиционирование и вентиляция</a></li>
+        <li><a href="#sec-water"><span class="toc-num">4.2</span>Водоснабжение</a></li>
+        <li><a href="#sec-electric"><span class="toc-num">4.3</span>Электроснабжение</a></li>
+      </ol>
+    </li>
+    <li><a href="#sec-works"><span class="toc-num">5</span>Работы, решения и контроль</a>
+      <ol>
+        <li><a href="#sec-order"><span class="toc-num">5.1</span>Порядок работ</a></li>
+        <li><a href="#sec-checklists"><span class="toc-num">5.2</span>Чек-листы по фазам</a></li>
+        <li><a href="#sec-decisions"><span class="toc-num">5.3</span>Что решать и к какому моменту</a></li>
+        <li><a href="#sec-money"><span class="toc-num">5.4</span>Деньги</a></li>
+        <li><a href="#sec-risks"><span class="toc-num">5.5</span>Что ломается и что тогда делать</a></li>
+        <li><a href="#sec-talk"><span class="toc-num">5.6</span>Что говорить и чего не говорить</a></li>
+      </ol>
+    </li>
+  </ol>
 </nav>
 <div class="page">
 
@@ -254,7 +283,7 @@ footer p{margin:0 0 6px}
   </div>
 </header>
 
-<section class="sec">
+<section class="sec" id="sec-format">
   <div class="sec-head"><span class="sec-num">01</span><h2>Формат работ</h2></div>
   <p class="sec-sub">Решено: бригада с бригадиром, без прораба. Проект, дизайн и приёмка — на вас; расходники и крепёж — на бригаде.</p>
   <div class="sec-body">
@@ -272,8 +301,12 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">02</span><h2>Порядок работ: что от чего зависит</h2></div>
+<section class="sec" id="sec-works">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Работы, решения и контроль</h2></div>
+  <p class="sec-sub">Порядок этапов, чек-листы, решения, деньги, риски и договорённости — всё, что касается хода работ.</p>
+  <div class="sec-body">
+<section class="sec subsec" id="sec-order">
+  <div class="sec-head"><span class="sec-num">5.1</span><h2>Порядок работ: что от чего зависит</h2></div>
   <p class="sec-sub">Квартира в предчистовой отделке: стяжка и стены готовы. Первый шаг — переукладка водоснабжения; электрика — 10 розеток из существующих потолочных коробов. Кухня заказана, остальные закупки — нет.</p>
   <div class="sec-body">
     <ol class="rail">
@@ -346,8 +379,8 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">03</span><h2>Чек-листы по фазам</h2></div>
+<section class="sec subsec" id="sec-checklists">
+  <div class="sec-head"><span class="sec-num">5.2</span><h2>Чек-листы по фазам</h2></div>
   <p class="sec-sub">Закрыто: обмеры, решения, смета по позициям, приёмка за вами. Открыто до старта: бюджет с резервом, договор, соседи. Метки фаз — ориентир; свои сроки проставьте после сметы.</p>
   <div class="sec-body">
 
@@ -430,8 +463,8 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">04</span><h2>Что решать и к какому моменту</h2></div>
+<section class="sec subsec" id="sec-decisions">
+  <div class="sec-head"><span class="sec-num">5.3</span><h2>Что решать и к какому моменту</h2></div>
   <p class="sec-sub">Большая часть решений закрыта: квартира в предчистовой отделке, планировка не меняется, щит и часть розеток есть. Открыты модели обоев, схема воздуховодов и детали дверей — их нельзя откладывать дальше штукатурки.</p>
   <div class="sec-body">
     <div class="tbl-wrap">
@@ -451,7 +484,7 @@ footer p{margin:0 0 6px}
         <tr><td>Плитка</td><td>Санузел, кухня, коридор</td><td>До укладки</td><td>Докупка другим оттенком</td></tr>
         <tr><td>Полы</td><td>Ламинат 1,2 см; подложка и пороги — по месту</td><td>До чистовых</td><td>Толщина меняет пороги и двери</td></tr>
         <tr><td>Двери</td><td>4 межкомнатные: высота 2,40, створ 70 (санузлы) и 80 (комнаты); входную не трогаем; ставим последними, срок уточнить</td><td>После чистовых</td><td>Подрезка полотна, зазоры</td></tr>
-        <tr><td>Вентиляция</td><td>2 внутренних блока кондиционеров в санузле; воздуховоды в 2 спальни через проход гостиной и отдельный вывод в гостиную; модели и разводка — раздел 09</td><td>До закрытия потолков</td><td>Духота, переделка коробов</td></tr>
+        <tr><td>Вентиляция</td><td>2 внутренних блока кондиционеров в санузле; воздуховоды в 2 спальни через проход гостиной и отдельный вывод в гостиную; модели и разводка — раздел 4.1</td><td>До закрытия потолков</td><td>Духота, переделка коробов</td></tr>
       </tbody>
     </table>
     </div>
@@ -459,8 +492,8 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">05</span><h2>Деньги</h2></div>
+<section class="sec subsec" id="sec-money">
+  <div class="sec-head"><span class="sec-num">5.4</span><h2>Деньги</h2></div>
   <p class="sec-sub">Суммы не заполнены намеренно: без площади, города и объёма работ любая цифра была бы выдуманной. Заполняем после обмеров и проверки цен; дату проверки ставим в подвал.</p>
   <div class="sec-body">
     <div class="tbl-wrap">
@@ -489,8 +522,8 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">06</span><h2>Что ломается и что тогда делать</h2></div>
+<section class="sec subsec" id="sec-risks">
+  <div class="sec-head"><span class="sec-num">5.5</span><h2>Что ломается и что тогда делать</h2></div>
   <p class="sec-sub">Приоритеты: качество, сроки, отношения с соседями. Контроль наездами — значит каждый этап должен быть проверяем по фото и акту, иначе вы увидите только финал, когда переделывать дорого.</p>
   <div class="sec-body">
     <div class="tbl-wrap">
@@ -513,8 +546,8 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">07</span><h2>Что говорить и чего не говорить</h2></div>
+<section class="sec subsec" id="sec-talk">
+  <div class="sec-head"><span class="sec-num">5.6</span><h2>Что говорить и чего не говорить</h2></div>
   <p class="sec-sub">Вы общаетесь напрямую с мастерами и на объекте, решения делите с партнёром. Главный риск — устные договорённости, которые каждый запомнил по-своему.</p>
   <div class="sec-body">
     <div class="pairs">
@@ -538,9 +571,11 @@ footer p{margin:0 0 6px}
     <div class="callout"><b>Один говоритель.</b> Раз общаетесь с мастерами напрямую, договоритесь: все указания идут через бригадира, а разговор на объекте заканчивается сообщением в чат. Это не бюрократия — это единственный способ доказать, что вы просили именно это.</div>
   </div>
 </section>
+  </div>
+</section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">08</span><h2>Документы и следы</h2></div>
+<section class="sec" id="sec-docs">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Документы и следы</h2></div>
   <p class="sec-sub">Ремонт заканчивается, а споры — нет. Одна папка на всё, чтобы через год найти нужное за минуту.</p>
   <div class="sec-body">
     <ul class="check">
@@ -558,11 +593,25 @@ footer p{margin:0 0 6px}
       <li><label class="chk"><input type="checkbox" checked aria-label="Переписка и согласования"><span class="txt">Переписка и согласования: скриншоты в одну папку.
         <span class="why">Всё хранится в переписке — заведите папку и пересылайте туда ключевые сообщения и файлы.</span></span></label></li>
     </ul>
+
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Фото скрытых работ</span><span class="note">до закрытия</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Фото водоснабжения"><span class="txt"><b>Вода:</b> коллектор до и после сборки, бирки контуров, фильтры и редуктор, отвод УВП, манометр при опрессовке с давлением и датой, трассы PEX с рулеткой и привязкой к стенам, ввод и запорные краны.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Фото электрики"><span class="txt"><b>Электрика:</b> трассы кабелей до штукатурки, потолочные коробки, щит с подписанными линиями, выводы штор и выключателей, розетки с высотами, места Ujin.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Фото вентиляции"><span class="txt"><b>Вентиляция:</b> воздуховоды и стыки до закрытия, герметизация, заслонки, решётки, дренаж и уклон, люки обслуживания, крепления и виброразвязки.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Общие фото и документы"><span class="txt"><b>Общее:</b> панорамы комнат, привязка к стенам, акты и схемы, чеки; фото складывать в <code>docs/skrytye-raboty</code>.</span></label></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">09</span><h2>Кондиционеры: модели и вывод воздуха в комнаты</h2></div>
+<section class="sec" id="sec-systems">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Инженерные системы</h2></div>
+  <p class="sec-sub">Кондиционирование и вентиляция, водоснабжение и электроснабжение: что заказывать, что проверять и в каком порядке монтировать.</p>
+  <div class="sec-body">
+<section class="sec subsec" id="sec-cond">
+  <div class="sec-head"><span class="sec-num">4.1</span><h2>Кондиционирование и вентиляция</h2></div>
   <p class="sec-sub">Характеристики Hisense AVE-09HJFDL / AVE-15HJFDL, рабочая привязка блоков к комнатам, схема разводки воздуха и проверки до монтажа. Главное ограничение — низкий свободный напор этих блоков; расхождения между планами нужно снять до заказа воздуховодов.</p>
   <div class="sec-body">
 
@@ -649,13 +698,98 @@ footer p{margin:0 0 6px}
       </ul>
     </div>
 
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Покупка воздуховодов</span><span class="note">после замеров</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Купить воздуховоды"><span class="txt"><b>Купить воздуховоды и фитинги</b> по утверждённой трассе: прямые участки, переходы, отводы, тройники, гибкие вставки; диаметры — по расчёту, ориентир 250 / 200–225 / 160 мм.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Купить решётки"><span class="txt"><b>Купить решётки и диффузоры</b> с регулируемыми заслонками под расход каждой ветки; проверить живое сечение и шум.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Купить дренаж и изоляцию"><span class="txt"><b>Купить дренаж VP25</b>, теплоизоляцию, люки обслуживания, виброразвязки, крепёж, герметик и алюминиевый скотч.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Заказать после проверки напора"><span class="txt"><b>Заказать после проверки напора</b> и утверждения трассы; проверить комплектность до монтажа.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Смонтировать и сбалансировать"><span class="txt"><b>Смонтировать и сбалансировать:</b> герметичность стыков, уклон дренажа, замер расхода на решётках, отсутствие конденсата.</span></label></li>
+      </ul>
+    </div>
+
     <div class="callout alarm"><b>Три вещи ломают схему:</b> низкий напор не держит длинную трассу с поворотами; забор воздуха из санузла вместо комнат затянет запахи и влагу; потолок закрыт до приёмки — нет доступа к фильтру, насосу и заслонкам.</div>
     <div class="callout"><b>Чего не хватает для точного расчёта:</b> 1) высота потолка и фактический запотолочный зазор в 9.5, 9.6, 9.7 и проходе 9.3; 2) расстояния от блоков до решёток и диаметры существующих выводов; 3) модель наружного блока VRF и место сброса дренажа; 4) расшифровка подписей CARU 125, Ø63, 100×150, B23.Ж.МО.К5 и красного знака в 9.4. Площади и привязка комнат уже есть — см. таблицу в разделе 10.</div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-head"><span class="sec-num">10</span><h2>Помещения, окна и инженерные планы</h2></div>
+<section class="sec subsec" id="sec-water">
+  <div class="sec-head"><span class="sec-num">4.2</span><h2>Водоснабжение</h2></div>
+  <p class="sec-sub">Коллектор Hiterm 4 ГВС + 4 ХВС с отводом УВП, фильтры на входе, трубы PEX в полу. Первый этап — до электрики и штукатурки; всё, что можно проверить, проверяется до закрытия.</p>
+  <div class="sec-body">
+    <ul class="check">
+      <li><label class="chk"><input type="checkbox" aria-label="Смонтировать ввод и фильтры"><span class="txt">Смонтировать ввод: кран → грязевик → редуктор с манометром → Geyser Premier 10BB 1&quot; или 10SL 3/4&quot; → коллектор.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Смонтировать Hiterm"><span class="txt">Hiterm: 4 ГВС 3.LM.20 + 4 ХВС 4.LM.20, один отвод на УВП; подписать каждый контур.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Сохранить УВП"><span class="txt">УВП не отключать и не терять при переносе; проверить доступ к устройству.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Опрессовать"><span class="txt">Опрессовать ХВС и ГВС, записать давление и время выдержки, сфотографировать манометр.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Сфотографировать трассы"><span class="txt">Сфотографировать трассы PEX и коллектор до закрытия, с привязкой к стенам.</span></label></li>
+    </ul>
+
+    <h3 style="font-size:17px; margin:26px 0 6px;">Извлечение труб из стяжки: что купить</h3>
+    <p class="deck">Задача — извлечь трубы из стяжки и заделать борозды. Список покупок; инструмент, который уже есть у бригады, не дублировать — уточнить до закупки.</p>
+    <div class="tbl-wrap">
+      <table class="compact">
+        <thead><tr><th>Что купить</th><th>Зачем</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>Перфоратор или отбойный молоток: пика и лопатка</td><td>Вскрыть стяжку вокруг труб</td><td>Если нет — аренда на 1–2 дня</td></tr>
+          <tr><td>Штроборез или болгарка с алмазным диском</td><td>Резка стяжки и труб</td><td>Работать с пылесосом; не бить наугад по скрытым линиям</td></tr>
+          <tr><td>Зубило, молоток, лом, гвоздодёр</td><td>Выборка и извлечение труб</td><td>Проверить, что есть у бригады</td></tr>
+          <tr><td>Труборез или ножовка по металлу, кусачки</td><td>Резка труб</td><td>Кромки не оставлять острыми</td></tr>
+          <tr><td>Строительный пылесос, мешки, плёнка, скотч</td><td>Пыль и защита отделки</td><td>Пылесос с фильтром; мешки плотные</td></tr>
+          <tr><td>Очки или щиток, респиратор P2, перчатки, наушники</td><td>Защита при резке и демонтаже</td><td>Обязательно для всех на участке</td></tr>
+          <tr><td>Ремонтная смесь или стяжка, грунтовка, сетка, демпферная лента</td><td>Заделать борозды после извлечения</td><td>Объём — по факту; смесь по толщине слоя</td></tr>
+          <tr><td>Заглушки или пробки на открытые концы</td><td>Безопасно оставить трубы до подключения</td><td>Под диаметр труб</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="phase">
+      <div class="phase-head"><span class="tag">Извлечение труб из стяжки</span><span class="note">до стяжки и плитки</span></div>
+      <ul class="check">
+        <li><label class="chk"><input type="checkbox" aria-label="Отключить и проверить давление"><span class="txt">Отключить воду и отопление, убедиться, что давления нет.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Найти трассы"><span class="txt">Найти трассы труб, сфотографировать до вскрытия, согласовать границы работ.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Защитить помещение"><span class="txt">Закрыть пол плёнкой, убрать пыль пылесосом, работать в защите.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Извлечь трубы"><span class="txt">Извлечь трубы, не повредить существующие PEX, гидроизоляцию и скрытые линии; открытые концы заглушить.</span></label></li>
+        <li><label class="chk"><input type="checkbox" aria-label="Заделать и сфотографировать"><span class="txt">Заделать борозды, сфотографировать до и после, проверить опрессовку.</span></label></li>
+      </ul>
+    </div>
+    <div class="callout alarm"><b>Не резать наугад:</b> сначала проверить, что за трубы и куда идут; не повредить PEX, гидроизоляцию и существующие линии. Открытые концы сразу заглушить.</div>
+  </div>
+</section>
+
+<section class="sec subsec" id="sec-electric">
+  <div class="sec-head"><span class="sec-num">4.3</span><h2>Электроснабжение</h2></div>
+  <p class="sec-sub">10 розеток по комнатам, кабели штор, питание Ujin и кондиционеров. Точки — из существующих потолочных коробов; щит и часть линий уже есть.</p>
+  <div class="sec-body">
+    <div class="tbl-wrap">
+      <table class="compact">
+        <thead><tr><th>Помещение</th><th class="num">Розеток</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td>Большая спальня</td><td class="num">3</td><td>По расстановке мебели</td></tr>
+          <tr><td>Малая спальня</td><td class="num">2</td><td>По расстановке мебели</td></tr>
+          <tr><td>Ванная</td><td class="num">1</td><td>Влага — защита и высота по месту</td></tr>
+          <tr><td>Гостиная</td><td class="num">2</td><td>По расстановке мебели</td></tr>
+          <tr><td>Кухня</td><td class="num">1</td><td>Проверить выводы кухни</td></tr>
+          <tr><td>Коридор</td><td class="num">1</td><td>По месту</td></tr>
+          <tr class="total"><td>Итого</td><td class="num">10</td><td>Из потолочных коробов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="check" style="margin-top:16px;">
+      <li><label class="chk"><input type="checkbox" aria-label="Согласовать высоты"><span class="txt">Согласовать высоты и привязки розеток к мебели и технике.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Проверить щит"><span class="txt">Проверить щит: автоматы, УЗО, место под 6 модулей Connect-DIN и запас.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Вывести кабели штор"><span class="txt">Вывести 6 кабелей штор 5×1,5 от щита и 3×0,75 от выключателей.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Подготовить питание кондиционеров"><span class="txt">Подготовить питание и линию связи внутренних блоков VRF по проекту монтажника.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Проверить Ujin"><span class="txt">Проверить ноль для диммера Lume Luxe и подрозетник Ujin Heat.</span></label></li>
+      <li><label class="chk"><input type="checkbox" aria-label="Сфотографировать трассы"><span class="txt">Сфотографировать трассы до штукатурки, подписать линии в щите.</span></label></li>
+    </ul>
+  </div>
+</section>
+  </div>
+</section>
+
+<section class="sec" id="sec-rooms">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Помещения, окна и инженерные планы</h2></div>
   <p class="sec-sub">Таблица помещений с площадями, схема квартиры с окнами №1–№10 и колоннами, а также маркировки ГВС/ХВС, канализации и вентиляции с привязкой к комнатам.</p>
   <div class="sec-body">
     <div class="tbl-wrap">
@@ -870,7 +1004,7 @@ footer p{margin:0 0 6px}
       </tbody>
     </table>
     </div>
-    <div class="callout alarm"><b>Расхождение планов:</b> на приложенном плане вентиляции голубые ветви идут только в санузлы 9.5 и 9.6; выводов в жилые комнаты 9.1, 9.2 и столовую 9.7 на нём нет. Это не совпадает с формулировкой раздела 04 о воздуховодах в спальни и гостиную. Либо план показывает только санузловую вентиляцию, либо схема кондиционирования ещё не нанесена — выяснить у проектировщика до заказа воздуховодов.</div>
+    <div class="callout alarm"><b>Расхождение планов:</b> на приложенном плане вентиляции голубые ветви идут только в санузлы 9.5 и 9.6; выводов в жилые комнаты 9.1, 9.2 и столовую 9.7 на нём нет. Это не совпадает с формулировкой раздела 4.1 о воздуховодах в спальни и гостиную. Либо план показывает только санузловую вентиляцию, либо схема кондиционирования ещё не нанесена — выяснить у проектировщика до заказа воздуховодов.</div>
     <p class="note">Обозначения ДПУ-М — круглый универсальный диффузор (в т. ч. Арктос), АЛН-200×100 — алюминиевая однорядная решётка (Арктос); подписи CARU 125, Ø63, 100×150 и B23.Ж.МО.К5 на плане однозначно не читаются и оставлены на уточнение. Планы ГВС/ХВС и канализации не перечерчиваются в HTML — перенесены только маркировки и привязки.</p>
 
   </div>
@@ -878,7 +1012,7 @@ footer p{margin:0 0 6px}
 
 <footer>
   <p>Структура этапов и зависимостей — по обычной технологии ремонта квартиры; конкретные цены, сроки и нормы не проверялись (13.12.2026). До траты денег перепроверить: состав сметы, сроки поставки, требования к перепланировке в вашем регионе.</p>
-  <p>Раздел 09: данные по Hisense AVE-09HJFDL и AVE-15HJFDL сверены 27.12.2026 по каталогу серии, карточкам дилера и техлистам, PDF — в <code>docs/pasporta</code>. Раздел 10: таблица помещений, окна и маркировки ГВС/ХВС, канализации и вентиляции перенесены с приложенных планов 27.12.2026.</p>
+  <p>Раздел 4.1: данные по Hisense AVE-09HJFDL и AVE-15HJFDL сверены 27.12.2026 по каталогу серии, карточкам дилера и техлистам, PDF — в <code>docs/pasporta</code>. Раздел 3: таблица помещений, окна и маркировки ГВС/ХВС, канализации и вентиляции перенесены с приложенных планов 27.12.2026.</p>
   <p>Отметки в чекбоксах не сохраняются: файл рассчитан на печать или ручные пометки. Прочерки заполняются после обмеров — вписывайте от руки или правьте файл.</p>
 </footer>
 
@@ -886,40 +1020,32 @@ footer p{margin:0 0 6px}
 </div>
 <script>
 (function(){
-  var list=document.getElementById('toc-list');
-  if(!list) return;
-  var links=[];
-  var sections=document.querySelectorAll('.page section.sec');
-  sections.forEach(function(sec,i){
-    var h=sec.querySelector('h2');
-    if(!h) return;
-    if(!sec.id) sec.id='sec-'+String(i+1).padStart(2,'0');
-    var num=sec.querySelector('.sec-num');
-    var a=document.createElement('a');
-    a.href='#'+sec.id;
-    if(num){
-      var s=document.createElement('span');
-      s.className='toc-num';
-      s.textContent=num.textContent.trim();
-      a.appendChild(s);
-    }
-    a.appendChild(document.createTextNode(h.textContent));
-    var li=document.createElement('li');
-    li.appendChild(a);
-    list.appendChild(li);
-    links.push({a:a,sec:sec});
-  });
+  var page=document.querySelector('.page');
+  var footer=page?page.querySelector('footer'):null;
+  var order=['sec-format','sec-docs','sec-rooms','sec-systems','sec-works'];
+  if(page && footer){
+    order.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) page.insertBefore(el, footer);
+    });
+  }
+  var links=Array.prototype.slice.call(document.querySelectorAll('#toc a[href^="#"]'));
+  var items=links.map(function(a){
+    var target=document.getElementById(a.getAttribute('href').slice(1));
+    return target ? {a:a,sec:target} : null;
+  }).filter(Boolean);
+  if(!items.length) return;
   function update(){
-    if(!links.length) return;
     var pos=window.scrollY+140;
-    var current=links[0];
-    links.forEach(function(item){
-      if(item.sec.offsetTop<=pos) current=item;
+    var current=items[0];
+    items.forEach(function(item){
+      var top=item.sec.getBoundingClientRect().top+window.scrollY;
+      if(top<=pos) current=item;
     });
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
-      current=links[links.length-1];
+      current=items[items.length-1];
     }
-    links.forEach(function(item){item.a.classList.toggle('active',item===current);});
+    items.forEach(function(item){item.a.classList.toggle('active',item===current);});
   }
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
