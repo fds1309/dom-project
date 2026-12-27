@@ -41,6 +41,8 @@ ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
 .note{margin:14px 0 0;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
 .note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:var(--wait)}
+.check-head{font-size:15px;margin:18px 0 4px;color:var(--accent);font-weight:650}
+.check-head:first-child{margin-top:0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px}
 .card:hover{background:var(--soft)}
@@ -120,17 +122,75 @@ table.compact td{padding-top:9px;padding-bottom:9px}
   <section class="sec">
     <div class="sec-head"><span class="sec-num">02</span><h2>Чек-лист ближайших шагов</h2></div>
     <div class="sec-body">
+      <p class="note" style="margin:0 0 12px">Замерный лист для закупок и список дел на объекте. Утверждённые решения уже зафиксированы: вода — Hiterm 4+4+УВП и Geyser; электрика — 10 розеток, ЩК-1.9 и группы Гр.1–Гр.11; отопление — 6 Ntherm; полы — ламинат 1,2 см; стены — обои; двери — последними.</p>
+
+      <h3 class="check-head">Вода, коллектор и фильтры</h3>
       <ul class="check">
-        <li><label><input type="checkbox" checked><span>Утвердить решения по воде: Hiterm 4+4+УВП, фильтры Geyser.</span></label></li>
-        <li><label><input type="checkbox" checked><span>Утвердить электрику: 10 розеток, щит ЩК-1.9, группы Гр.1–Гр.11.</span></label></li>
-        <li><label><input type="checkbox"><span>Замерить запотолочное пространство и трассы воздуховодов; проверить свободный напор Hisense.</span></label></li>
-        <li><label><input type="checkbox"><span>Согласовать однолинейную схему щита и селективность ввода 63 А / УЗО 32 А.</span></label></li>
-        <li><label><input type="checkbox"><span>Выбрать модели обоев и плитки; заказать плитку одной партией.</span></label></li>
-        <li><label><input type="checkbox"><span>Заложить ниши, закладные и люки доступа к моторам штор и воздуховодам.</span></label></li>
-        <li><label><input type="checkbox"><span>Проверить комплект документов перед стартом: паспорта, схемы, договор, смета.</span></label></li>
-        <li><label><input type="checkbox"><span>Вести фото скрытых работ по воде, электрике и вентиляции до закрытия.</span></label></li>
+        <li><label><input type="checkbox"><span>Замерить диаметр ввода ХВС/ГВС (3/4″ или 1″), тип резьбы и давление в стояке.</span></label></li>
+        <li><label><input type="checkbox"><span>Сфотографировать и записать модель УВП, место подключения и отвод в коллекторе; проверить доступ к устройству.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить место под Hiterm 4+4+УВП и шкафчик: Ш×Г×В, люк, доступ к арматуре, водомерам и счётчикам.</span></label></li>
+        <li><label><input type="checkbox"><span>Найти трассы существующих труб в стяжке: что именно извлекаем, где можно резать, не задевает ли УВП.</span></label></li>
+        <li><label><input type="checkbox"><span>Уточнить, что из инструмента уже есть у бригады (перфоратор, штроборез, пылесос), чтобы не покупать дубли.</span></label></li>
+        <li><label><input type="checkbox"><span>Определить точку слива/дренажа для опрессовки и место под байпас; проверить доступ к стоякам.</span></label></li>
       </ul>
-      <div class="note">Подробные чек-листы и приёмка — в <a href="gantt-remonta.html">графике</a> и на страницах разделов; здесь только короткий контроль.</div>
+
+      <h3 class="check-head">Электроснабжение</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Отметить высоты и привязки 10 розеток: 3 большая спальня, 2 малая, 1 ванная, 2 гостиная, 1 кухня, 1 коридор.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить щит ЩК-1.9: место, 36 модулей, ввод 63 А 3P, УЗО 32 А, группы, запас под 6 модулей Connect-DIN.</span></label></li>
+        <li><label><input type="checkbox"><span>Уточнить, какие автоматы, УЗО и шины уже есть, а что покупать; проверить селективность ввода и УЗО.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить потолочные распаячные коробки и трассы кабелей; где возможны опуски в штробах.</span></label></li>
+        <li><label><input type="checkbox"><span>Отметить места выключателей штор (3 положения) и кабелей 5×1,5 и 3×0,75 к 6 окнам.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить питание и линию связи внутренних блоков VRF, место наружного блока и трассу фреона.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить место щита СС Nova 24+4, UTP Cat 5e, двойные RJ45, диммер Lume Luxe и подрозетник Ujin Heat.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить зануление и уравнивание потенциалов: металлические корпуса, трубы, воздуховоды, каркас ГКЛ.</span></label></li>
+      </ul>
+
+      <h3 class="check-head">Кондиционирование и вентиляция</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Замерить запотолочное пространство в санузле, проходе гостиной и у решёток; записать высоты.</span></label></li>
+        <li><label><input type="checkbox"><span>Замерить трассы от 2 внутренних блоков до 2 спален и гостиной: длины, повороты, сечения, препятствия.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить свободный напор Hisense (10/30/50 Па) по паспорту; не заказывать длинную трассу без запаса.</span></label></li>
+        <li><label><input type="checkbox"><span>Отметить места решёток и диффузоров, обратный воздух/переточные решётки, подрез дверей.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить дренаж: уклон, точка сброса, насос, доступ; предусмотреть люки к фильтру, насосу и заслонкам.</span></label></li>
+        <li><label><input type="checkbox"><span>Сверить расхождение: на плане вентиляции ветви только в санузлы 9.5/9.6; выводов в спальни и гостиную нет — уточнить.</span></label></li>
+      </ul>
+
+      <h3 class="check-head">Отопление и умный дом</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Снять маркировку с латунной гайки и клапана Ntherm: резьба M30×1,5 или нужен адаптер; записать модель.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить точную модель Ujin Heat: 2 в 1 (Wi-Fi/Bluetooth) или 7 в 1 (ZigBee); нужен ZigBee-хаб Pulse/Lume-pro.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить существующие устройства: Pulse/Lume, Heat, Aqua-Sense, Aqua Lume, геркон — что работает и что за модель.</span></label></li>
+        <li><label><input type="checkbox"><span>Выбрать термоголовки: Aqara SRTS-A01 / Siterwell GS361A-H04 / Ujin RHT-Z-H367; проверить адаптеры и 6 комплектов.</span></label></li>
+        <li><label><input type="checkbox"><span>Замерить 6 окон и шторы: ширина, высота, вес ткани; модель и момент мотора, длину трека.</span></label></li>
+        <li><label><input type="checkbox"><span>Замерить нишу под карниз: глубина, ширина, закладная, люк доступа к мотору; проверить подол над решёткой Ntherm.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить место и питание 6 модулей Connect-DIN; кабели, выключатели и сценарии.</span></label></li>
+        <li><label><input type="checkbox"><span>Уточнить камеру/домофон: модель, место, питание и доступ; выбрать, ставим ли сейчас.</span></label></li>
+      </ul>
+
+      <h3 class="check-head">Помещения, отделка и закупки</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Замерить комнаты, окна, двери и потолки; проверить высоты и зазоры по факту.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить основание пола и стен: трещины, влажность, кривизна, места штроб и стыков.</span></label></li>
+        <li><label><input type="checkbox"><span>Выбрать модели плитки, обоев и ламината; посчитать площади и запас 10 %.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить натяжной потолок: нижние точки, ниша под карниз, светильники, люки обслуживания.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить 4 дверных проёма (высота 2,40; створ 70/80); входную дверь не трогаем.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить кухню по факту: выводы воды, электрики, вентиляции и свет; обмерщик уже был — зафиксировать.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить каналы вытяжки кухни и санузла, обратные клапаны и доступ к вентиляции.</span></label></li>
+        <li><label><input type="checkbox"><span>Сверить, что из материалов уже куплено/есть, чтобы не дублировать покупки.</span></label></li>
+      </ul>
+
+      <h3 class="check-head">Организационное и документы</h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Связаться с УК: отключение воды, шумные часы, вывоз мусора, доступ к стоякам.</span></label></li>
+        <li><label><input type="checkbox"><span>Сфотографировать стояки, запорную арматуру и счётчики; проверить доступ.</span></label></li>
+        <li><label><input type="checkbox"><span>Предупредить соседей; проверить защиту лифта и общих зон на время работ.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить комплект документов: Ntherm, Hiterm, Geyser, Ujin, Hisense; добавить недостающие паспорта.</span></label></li>
+        <li><label><input type="checkbox"><span>Сделать фото до начала работ и вести фото скрытых работ по воде, электрике и вентиляции.</span></label></li>
+        <li><label><input type="checkbox"><span>Передать замеры бригаде для сметы; уточнить, что уже есть у бригады из инструмента и материалов.</span></label></li>
+      </ul>
+
+      <div class="note">Подробные чек-листы и приёмка — в <a href="gantt-remonta.html">графике</a> и на страницах разделов; здесь полный список того, что нужно уточнить на месте.</div>
     </div>
   </section>
 
