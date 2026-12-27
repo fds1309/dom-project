@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План ремонта 65 м² — статус и чек-лист</title>
+<style>
+:root{
+  --bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;
+  --line:#D1D9E0;--alarm:#B3261E;--soft:#F4F7FA;--ok:#2F6B45;--wait:#8A4B08;
+  --sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;
+  --mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.page{max-width:980px;margin:0 auto;padding:44px 24px 64px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:76ch;margin:0 0 22px}
+.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.st{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px}
+.st .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.st .v{font-weight:650;font-size:14.5px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 18px;overflow:hidden}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
+.sec-head h2{font-size:18px;margin:0;font-weight:650}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:2px 6px}
+.sec-body{padding:14px 18px 18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600}
+a{color:var(--accent)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;border:1px solid #B9C8D6;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:#A9C9B3}
+.badge.work{color:var(--accent);border-color:#9FB0C0}
+.badge.wait{color:var(--wait);border-color:#D8B68A}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:7px 0;border-bottom:1px solid #EDF1F5}
+ul.check li:last-child{border-bottom:none}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+.note{margin:14px 0 0;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
+.note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:var(--wait)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px}
+.card:hover{background:var(--soft)}
+.card b{display:block;margin-bottom:3px}
+.card span{display:block;color:var(--muted);font-size:12.5px}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media (max-width:760px){.page{padding:28px 14px 48px}h1{font-size:27px}.status{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links{display:none}.sec{break-inside:avoid}.note,tr{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Рабочий документ · ремонт 65 м² · обновлено 27.12.2026</div>
+  <h1>План ремонта</h1>
+  <p class="lede">Короткий общий план: где мы сейчас, что делаем дальше и что уже решено. Подробности — на страницах разделов: вода, электрика, кондиционирование, умный дом, график и смета.</p>
+
+  <div class="status">
+    <div class="st"><span class="k">Этап</span><span class="v">Проектирование и подготовка</span></div>
+    <div class="st"><span class="k">Сейчас</span><span class="v">Собраны решения по системам; ждём смету бригады</span></div>
+    <div class="st"><span class="k">Следующий шаг</span><span class="v">Согласовать трассы воздуховодов и щит</span></div>
+    <div class="st"><span class="k">Блокер</span><span class="v">Нет замеров трасс и финальных цен</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Этапы и статус</h2></div>
+    <div class="sec-body">
+      <table>
+        <thead><tr><th>Этап</th><th>Статус</th><th>Что дальше</th><th>Подробно</th></tr></thead>
+        <tbody>
+          <tr><td>Обмеры, планировка, согласования</td><td><span class="badge ok">готово</span></td><td>Планировка не меняется</td><td><a href="gantt-remonta.html">График</a></td></tr>
+          <tr><td>Водоснабжение</td><td><span class="badge work">проект</span></td><td>Hiterm, фильтры, УВП; монтаж 11–24.01</td><td><a href="water-plan.html">water-plan.html</a></td></tr>
+          <tr><td>Электроснабжение</td><td><span class="badge work">проект</span></td><td>Щит, 10 розеток, кабели штор; монтаж 25–31.01</td><td><a href="electro-plan.html">electro-plan.html</a></td></tr>
+          <tr><td>Кондиционирование и вентиляция</td><td><span class="badge work">проект</span></td><td>Замерить трассы, заказать воздуховоды</td><td><a href="hvac-plan.html">hvac-plan.html</a></td></tr>
+          <tr><td>Гидроизоляция и штукатурка</td><td><span class="badge wait">ожидает</span></td><td>После воды и электрики</td><td><a href="gantt-remonta.html">График</a></td></tr>
+          <tr><td>Плитка</td><td><span class="badge wait">ожидает</span></td><td>Купить одной партией с запасом 10 %</td><td><a href="smeta.html">Смета</a></td></tr>
+          <tr><td>Чистовая отделка: обои</td><td><span class="badge wait">ожидает</span></td><td>Выбрать модели обоев</td><td><a href="smeta.html">Смета</a></td></tr>
+          <tr><td>Натяжные потолки и карнизы</td><td><span class="badge wait">ожидает</span></td><td>Закладные, ниши и люки доступа к моторам</td><td><a href="smart-home/plan.html">Умный дом</a></td></tr>
+          <tr><td>Полы, плинтус, двери</td><td><span class="badge wait">ожидает</span></td><td>Ламинат 1,2 см; двери — последними</td><td><a href="gantt-remonta.html">График</a></td></tr>
+          <tr><td>Кухня, мебель, подключение</td><td><span class="badge work">заказана</span></td><td>Ориентир 14.04.2027</td><td><a href="gantt-remonta.html">График</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Чек-лист ближайших шагов</h2></div>
+    <div class="sec-body">
+      <ul class="check">
+        <li><label><input type="checkbox" checked><span>Утвердить решения по воде: Hiterm 4+4+УВП, фильтры Geyser.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Утвердить электрику: 10 розеток, щит ЩК-1.9, группы Гр.1–Гр.11.</span></label></li>
+        <li><label><input type="checkbox"><span>Замерить запотолочное пространство и трассы воздуховодов; проверить свободный напор Hisense.</span></label></li>
+        <li><label><input type="checkbox"><span>Согласовать однолинейную схему щита и селективность ввода 63 А / УЗО 32 А.</span></label></li>
+        <li><label><input type="checkbox"><span>Выбрать модели обоев и плитки; заказать плитку одной партией.</span></label></li>
+        <li><label><input type="checkbox"><span>Заложить ниши, закладные и люки доступа к моторам штор и воздуховодам.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить комплект документов перед стартом: паспорта, схемы, договор, смета.</span></label></li>
+        <li><label><input type="checkbox"><span>Вести фото скрытых работ по воде, электрике и вентиляции до закрытия.</span></label></li>
+      </ul>
+      <div class="note">Подробные чек-листы и приёмка — в <a href="gantt-remonta.html">графике</a> и на страницах разделов; здесь только короткий контроль.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Разделы проекта</h2></div>
+    <div class="sec-body">
+      <div class="cards">
+        <a class="card" href="water-plan.html"><b>Водоснабжение</b><span>Hiterm, фильтры, УВП, извлечение труб из стяжки, опрессовка</span></a>
+        <a class="card" href="electro-plan.html"><b>Электроснабжение</b><span>Группы Гр.1–Гр.11, щит ЩК-1.9, план и кабельные трассы</span></a>
+        <a class="card" href="hvac-plan.html"><b>Кондиционирование и вентиляция</b><span>Hisense AVE, воздуховоды, дренаж, закупка и монтаж</span></a>
+        <a class="card" href="smart-home/plan.html"><b>Умный дом</b><span>Ujin, шторы, климат, термоголовки и сценарии</span></a>
+        <a class="card" href="gantt-remonta.html"><b>График и приёмка</b><span>24 недели, закупки, чек-лист приёмки</span></a>
+        <a class="card" href="smeta.html"><b>Смета</b><span>Позиции, цены, резерв и умный дом отдельным блоком</span></a>
+        <a class="card" href="docs/index.html"><b>Документы</b><span>Паспорта, инструкции, схемы, скрытые работы</span></a>
+        <a class="card" href="electro-plan.html#scheme"><b>План щита</b><span>Однолинейная схема ЩК-1.9</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-decisions">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Ключевые решения</h2></div>
+    <div class="sec-body">
+      <ul class="check">
+        <li><label><input type="checkbox" checked><span>Вода: коллектор Hiterm 4 ГВС + 4 ХВС, один УВП; фильтры Geyser Premier; перенос в туалет над инсталляцией.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Электрика: 10 розеток (3+2+1+2+1+1), щит ЩК-1.9 на 36 модулей, 11 групп.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Кондиционирование: 2 внутренних блока Hisense в санузле, воздуховоды в спальни и гостиную.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Умный дом: Ujin Connect-DIN, 6 модулей на шторы, 6 Ntherm; термоголовки M30×1,5.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Полы: ламинат 1,2 см; стены: обои; двери — последними.</span></label></li>
+        <li><label><input type="checkbox"><span>Термоголовки: выбрать Aqara SRTS-A01 / Siterwell GS361A-H04 / Ujin RHT-Z-H367 после проверки хаба.</span></label></li>
+      </ul>
+      <div class="note warn">Открыто: точные модели обоев и плитки, трассы воздуховодов, селективность щита и окончательный выбор термоголовок.</div>
+    </div>
+  </section>
+
+  <div class="foot">Детали не дублируются: вода — <a href="water-plan.html">water-plan.html</a>, электрика — <a href="electro-plan.html">electro-plan.html</a>, кондиционирование — <a href="hvac-plan.html">hvac-plan.html</a>, умный дом — <a href="smart-home/plan.html">smart-home/plan.html</a>.</div>
+</div>
+
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
+  <a href="index.html">Главная</a>
+  <a href="plan-remonta-kvartiry.html" class="main">Общий план</a>
+  <a href="gantt-remonta.html">График</a>
+  <a href="smeta.html">Смета</a>
+  <div class="site-group">Разделы</div>
+  <a href="electro-plan.html">Электроснабжение</a>
+  <a href="water-plan.html">Водоснабжение</a>
+  <a href="hvac-plan.html">Кондиционирование</a>
+  <a href="smart-home/index.html">Умный дом</a>
+  <div class="site-group">Материалы</div>
+  <a href="docs/index.html">Документы</a>
+  <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
+  <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
+</body>
+</html>
