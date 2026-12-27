@@ -195,7 +195,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
   <section class="sec" id="sec-duct-layout">
     <div class="sec-head"><span class="sec-num">4</span><h2>Расчёт воздуховодов и план разводки по квартире</h2></div>
     <div class="sec-body">
-      <p class="lede">Распределение по площадям: <b>AVE-15HJFDL</b> — общая открытая зона 9.4 + 9.7 + 9.3 + 9.8 = <b>32,00 м²</b> (330 м³/ч на минимальном режиме; один подающий воздуховод в зону 9.7/9.4 с одним диффузором, второй диффузор в коридор 9.3 / холл 9.8 — опционально, если перетока не хватит); <b>AVE-09HJFDL</b> — две жилые комнаты 9.1 (10,72 м²) + 9.2 (13,88 м²) = <b>24,60 м²</b> (312 м³/ч, ветки 136 и 176 м³/ч; подача в 9.2 идёт транзитом через 9.1, обратка — отдельными ветками). Оба внутренних блока — в ванной 9.6; на плане показаны условно, их можно повернуть/сдвинуть по потолку.</p>
+      <p class="lede">Распределение по площадям: <b>AVE-15HJFDL</b> — общая открытая зона 9.4 + 9.7 + 9.3 + 9.8 = <b>32,00 м²</b> (330 м³/ч на минимальном режиме; один подающий воздуховод в зону 9.7/9.4 с одним диффузором, второй диффузор в коридор 9.3 / холл 9.8 — опционально, если перетока не хватит); <b>AVE-09HJFDL</b> — две жилые комнаты 9.1 (10,72 м²) + 9.2 (13,88 м²) = <b>24,60 м²</b> (312 м³/ч, ветки 136 и 176 м³/ч; подача и обратка в 9.2 идут парой через 9.1, ветки 9.1 — отдельными ответвлениями). Оба внутренних блока — в ванной 9.6: 09 — вдоль южной стены у двери; 15 — перпендикулярно 09 и ближе к двери, чем к южной стене.</p>
       <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Участок</th><th>Расход (мин. режим)</th><th>Прямоугольный, высота 100 мм</th><th>Прямоугольный, высота 125 мм</th><th>Круглый, не более Ø125</th></tr></thead>
@@ -211,7 +211,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
       <p class="note">Высота 125 мм предпочтительнее 100 мм: при том же расходе 250×125 теряет меньше, чем 300×100 (0,71 против 0,88 Па/м). Прямоугольный короб сам по себе не «лучше» круглого: при равной площади круг имеет больший гидравлический диаметр и меньшее сопротивление; прямоугольник выигрывает только тем, что при высоте 100–125 мм вмещает большую площадь сечения.</p>
       <figure class="plan-fig">
         <div class="svg-scroll">
-<svg viewBox="0 0 1280 1340" role="img"            aria-label="План квартиры с размещением блоков AVE-09 и AVE-15 в ванной 9.6 и трассами подачи и обратки воздуха">
+<svg viewBox="0 0 1280 1340" role="img"            aria-label="План квартиры с блоками AVE-09 и AVE-15 в ванной 9.6 и трассами подачи и обратки воздуха">
         <defs>
           <pattern id="wall-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="14" stroke="var(--line)" stroke-width="1.6"/>
@@ -392,55 +392,54 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
             <rect x="575" y="734" width="115" height="28" rx="4" fill="#F4F7FA" stroke="#1E3A5F" stroke-width="3"/>
             <line x1="575" y1="734" x2="690" y2="734" stroke="#1E3A5F" stroke-width="5"/>
             <text x="632" y="752" text-anchor="middle" font-size="10.5" font-weight="650" fill="#1E3A5F">AVE-09 · шильдик →</text>
-            <!-- AVE-15: перпендикулярно 09, торцом к южной стене; шильдик виден от южной стены -->
-            <rect x="535" y="580" width="28" height="130" rx="4" fill="#F4F7FA" stroke="#1E3A5F" stroke-width="3"/>
-            <line x1="563" y1="580" x2="563" y2="710" stroke="#1E3A5F" stroke-width="5"/>
-            <text x="549" y="645" text-anchor="middle" font-size="10.5" font-weight="650" fill="#1E3A5F" transform="rotate(-90 549 645)">AVE-15</text>
+            <!-- AVE-15: перпендикулярно 09, ближе к двери, чем к южной стене -->
+            <rect x="630" y="560" width="28" height="130" rx="4" fill="#F4F7FA" stroke="#1E3A5F" stroke-width="3"/>
+            <line x1="658" y1="560" x2="658" y2="690" stroke="#1E3A5F" stroke-width="5"/>
+            <text x="644" y="625" text-anchor="middle" font-size="10.5" font-weight="650" fill="#1E3A5F" transform="rotate(-90 644 625)">AVE-15</text>
             <text x="603" y="482" text-anchor="middle" font-size="10" fill="#66727C" paint-order="stroke" stroke="#fff" stroke-width="3">блоки условно в ванной 9.6</text>
-            <text x="603" y="800" text-anchor="middle" font-size="10" fill="#66727C" paint-order="stroke" stroke="#fff" stroke-width="3">09 — у южной стены; 15 — перпендикулярно</text>
 
-            <!-- подача AVE-09: 9.1 и 9.2 (трасса в 9.2 через 9.1) -->
+            <!-- AVE-09 подача: в 9.1 и в 9.2 через 9.1 -->
             <g fill="none" stroke="#1E3A5F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M575 742 H540 V800 H640 V876" marker-end="url(#hvacS)"/>
-              <path d="M690 748 H760 V720 H870 V808" marker-end="url(#hvacS)"/>
+              <path d="M575 734 H555 V820 H880 V836" marker-end="url(#hvacS)"/>
+              <path d="M555 796 H620 V872" marker-end="url(#hvacS)"/>
             </g>
-            <!-- подача AVE-15: один диффузор в общую зону 9.7/9.4; опциональный второй в коридор/холл -->
+            <!-- AVE-15 подача: один диффузор в 9.7/9.4, опционально второй в коридор/холл -->
             <g fill="none" stroke="#1E3A5F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M563 610 H720 V420 H856" marker-end="url(#hvacS)"/>
+              <path d="M658 600 H720 V420 H856" marker-end="url(#hvacS)"/>
             </g>
             <path d="M720 420 V300 H560 V236" fill="none" stroke="#1E3A5F" stroke-width="3" stroke-dasharray="5 5" opacity=".75" marker-end="url(#hvacS)"/>
 
-            <!-- обратка из 9.1 и 9.2 к AVE-09: отдельными ветками -->
+            <!-- AVE-09 обратка: из 9.2 через 9.1 парой с подачей + отдельная ветка из 9.1 -->
             <g fill="none" stroke="#66727C" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M720 880 V840 H650 V764" marker-end="url(#hvacR)"/>
-              <path d="M980 812 V700 H830 V650 H690 V764" marker-end="url(#hvacR)"/>
+              <path d="M940 856 V842 H575 V764" marker-end="url(#hvacR)"/>
+              <path d="M740 890 V842"/>
             </g>
-            <!-- обратка из холла/коридора к AVE-15 -->
+            <!-- AVE-15 обратка: из холла/коридора в заднюю/нижнюю грань -->
             <g fill="none" stroke="#66727C" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M350 260 H620 V520 H549 V580" marker-end="url(#hvacR)"/>
+              <path d="M350 260 H600 V600 H630" marker-end="url(#hvacR)"/>
             </g>
 
             <!-- диффузоры подачи -->
             <g fill="#1E3A5F">
-              <rect x="630" y="874" width="20" height="14" rx="2"/>
-              <rect x="860" y="806" width="20" height="14" rx="2"/>
+              <rect x="610" y="878" width="20" height="14" rx="2"/>
+              <rect x="870" y="838" width="20" height="14" rx="2"/>
               <rect x="846" y="413" width="20" height="14" rx="2"/>
               <rect x="550" y="230" width="20" height="14" rx="2"/>
             </g>
             <!-- обратные решётки -->
             <g fill="#fff" stroke="#66727C" stroke-width="3">
-              <rect x="710" y="874" width="20" height="14" rx="2"/>
-              <rect x="970" y="806" width="20" height="14" rx="2"/>
+              <rect x="730" y="884" width="20" height="14" rx="2"/>
+              <rect x="930" y="850" width="20" height="14" rx="2"/>
               <rect x="340" y="252" width="20" height="14" rx="2"/>
             </g>
             <!-- подписи трасс -->
             <g font-size="11.5" font-weight="650" paint-order="stroke" stroke="#fff" stroke-width="3">
-              <text x="645" y="912" fill="#1E3A5F">подача 9.1</text>
-              <text x="880" y="846" fill="#1E3A5F">подача 9.2 (через 9.1)</text>
-              <text x="872" y="402" fill="#1E3A5F">подача 9.7/9.4 — один диффузор</text>
+              <text x="625" y="912" fill="#1E3A5F">подача 9.1</text>
+              <text x="865" y="872" fill="#1E3A5F">подача 9.2 (через 9.1)</text>
+              <text x="880" y="402" fill="#1E3A5F">подача 9.7/9.4 — один диффузор</text>
               <text x="570" y="220" fill="#1E3A5F" font-size="10.5">опц. 2-й диффузор в коридор 9.3 / холл 9.8</text>
-              <text x="725" y="864" fill="#66727C">обратка 9.1</text>
-              <text x="990" y="794" fill="#66727C">обратка 9.2</text>
+              <text x="748" y="870" fill="#66727C">обратка 9.1</text>
+              <text x="945" y="882" fill="#66727C">обратка 9.2 (через 9.1)</text>
               <text x="365" y="242" fill="#66727C">обратка: холл 9.8 / коридор 9.3</text>
             </g>
           </g>
@@ -448,7 +447,7 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
         </g>
       </svg>
         </div>
-        <figcaption class="cap">План квартиры с номерами помещений 9.1–9.8, окнами №1–№10, двумя внутренними блоками в ванной 9.6 и схематичными трассами подачи (сплошная синяя) и обратки (пунктир серая). AVE-15 — один подающий диффузор в общую зону 9.7/9.4, опционально второй в коридор 9.3 / холл 9.8; AVE-09 — подача в 9.1 и транзитом в 9.2, обратка из 9.1 и 9.2 отдельными ветками. Утолщённая синяя кромка блока — лицевая сторона с выходом воздуха; вход обратки — снизу/сзади. 09 показан вдоль южной стены у двери (шильдик к двери), 15 — перпендикулярно, у юго-западной части ванной (шильдик виден от южной стены). Положение блоков и трасс условное — перед монтажом привязать по месту; дренаж и приток Ø65 на плане не показаны.</figcaption>
+        <figcaption class="cap">План квартиры с номерами помещений 9.1–9.8, окнами №1–№10, двумя внутренними блоками в ванной 9.6 и схематичными трассами подачи (сплошная синяя) и обратки (пунктир серая). AVE-09 — вдоль южной стены у двери (шильдик к двери): подача в 9.1 и парой с обраткой в 9.2 через 9.1, обратка 9.1 и 9.2 отдельными ветками. AVE-15 — перпендикулярно 09, ближе к двери, чем к южной стене: подача с лицевой стороны в общую зону 9.7/9.4 одним диффузором (опционально второй в коридор 9.3 / холл 9.8), обратка из холла/коридора в заднюю/нижнюю грань. Утолщённая синяя кромка блока — лицевая сторона с выходом воздуха; вход обратки — снизу/сзади. Положение блоков и трасс условное — перед монтажом привязать по месту; дренаж и приток Ø65 на плане не показаны.</figcaption>
         <div class="legend">
           <span><i class="sw"></i> подача (охлаждённый воздух)</span>
           <span><i class="sw ret"></i> обратка (рециркуляция)</span>
