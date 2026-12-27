@@ -18,6 +18,23 @@ body{
   font-family:var(--sans); font-size:16px; line-height:1.55;
 }
 .page{max-width:1000px; margin:0 auto; padding:48px 28px 64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.layout{max-width:1268px; margin:0 auto; padding:48px 16px 0; display:grid; grid-template-columns:200px minmax(0,1000px); gap:20px; align-items:start}
+.layout .page{max-width:none; margin:0; padding:0 0 64px; min-width:0}
+.toc{position:sticky; top:20px; max-height:calc(100vh - 40px); overflow-y:auto; background:#fff; border:1px solid var(--line); border-radius:4px; padding:12px 8px; font-size:12.5px; line-height:1.35}
+.toc-title{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:0 6px 8px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{margin:0}
+.toc a{display:flex; gap:6px; align-items:baseline; padding:5px 6px; color:var(--ink); text-decoration:none; border-left:2px solid transparent; border-radius:2px}
+.toc a:hover{background:var(--bg); border-left-color:var(--accent)}
+.toc a.active{background:var(--bg); border-left-color:var(--accent); font-weight:600}
+.toc-num{font-family:var(--mono); font-size:10px; color:var(--accent); flex:0 0 auto}
+.sec{scroll-margin-top:20px}
+@media (max-width:1260px){
+  .layout{display:block; max-width:none; padding:0}
+  .layout .page{max-width:1000px; margin:0 auto; padding:48px 28px 64px}
+  .toc{display:none}
+}
 header.top{margin-bottom:36px; animation:rise .45s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){header.top{animation:none}}
@@ -63,7 +80,7 @@ h2{
 .sec-body{margin-left:36px}
 .deck{color:var(--muted); font-size:14.5px; margin:0 0 16px; max-width:68ch}
 @media (max-width:700px){
-  .page{padding:32px 16px 48px}
+  .page,.layout .page{padding:32px 16px 48px}
   h1{font-size:29px}
   .figures{grid-template-columns:repeat(2,1fr)}
   .figure{border-bottom:1px solid var(--line)}
@@ -203,7 +220,9 @@ footer{
 footer p{margin:0 0 6px}
 @media print{
   body{background:#fff; font-size:11pt}
-  .page{max-width:none; padding:0}
+  .layout{display:block; max-width:none; padding:0}
+  .page,.layout .page{max-width:none; padding:0}
+  .toc{display:none}
   header.top{animation:none}
   .sec{margin-top:22px}
   tbody tr:hover{background:transparent}
@@ -214,6 +233,11 @@ footer p{margin:0 0 6px}
 </style>
 </head>
 <body>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Оглавление страницы">
+  <div class="toc-title">Оглавление</div>
+  <ol id="toc-list"></ol>
+</nav>
 <div class="page">
 
 <header class="top">
@@ -607,8 +631,8 @@ footer p{margin:0 0 6px}
           <rect x="100" y="168" width="12" height="10" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
           <polygon points="88,293 112,293 112,326 143,326 143,356 88,356" fill="#f0eee8" stroke="var(--ink)" stroke-width="2.5"/>
           <rect x="98" y="293" width="14" height="8" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-          <line x1="106" y1="176" x2="54" y2="272" stroke="var(--ink)" stroke-width="3.5"/>
-          <path d="M0 176 A106 106 0 0 1 106 282" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="106" y1="176" x2="56" y2="270" stroke="var(--ink)" stroke-width="3.5"/>
+          <path d="M106 282 A106 106 0 0 1 0 176" fill="none" stroke="var(--line)" stroke-width="1.5"/>
           <rect x="143" y="322" width="355" height="34" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
           <rect x="466" y="322" width="34" height="922" fill="url(#wall-hatch)" stroke="var(--ink)" stroke-width="3"/>
 
@@ -853,5 +877,48 @@ footer p{margin:0 0 6px}
 </footer>
 
 </div>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('toc-list');
+  if(!list) return;
+  var links=[];
+  var sections=document.querySelectorAll('.page section.sec');
+  sections.forEach(function(sec,i){
+    var h=sec.querySelector('h2');
+    if(!h) return;
+    if(!sec.id) sec.id='sec-'+String(i+1).padStart(2,'0');
+    var num=sec.querySelector('.sec-num');
+    var a=document.createElement('a');
+    a.href='#'+sec.id;
+    if(num){
+      var s=document.createElement('span');
+      s.className='toc-num';
+      s.textContent=num.textContent.trim();
+      a.appendChild(s);
+    }
+    a.appendChild(document.createTextNode(h.textContent));
+    var li=document.createElement('li');
+    li.appendChild(a);
+    list.appendChild(li);
+    links.push({a:a,sec:sec});
+  });
+  function update(){
+    if(!links.length) return;
+    var pos=window.scrollY+140;
+    var current=links[0];
+    links.forEach(function(item){
+      if(item.sec.offsetTop<=pos) current=item;
+    });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+      current=links[links.length-1];
+    }
+    links.forEach(function(item){item.a.classList.toggle('active',item===current);});
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
 </body>
 </html>
