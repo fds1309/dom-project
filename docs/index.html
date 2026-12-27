@@ -30,6 +30,7 @@ ul.files{list-style:none;margin:0;padding:0}
 ul.files li{border-top:1px solid #EDF1F5;padding:8px 0;display:flex;gap:12px;align-items:baseline}
 ul.files li:first-child{border-top:none}
 .ext{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--accent);border:1px solid var(--line);border-radius:2px;padding:1px 4px;flex:0 0 auto}
+.sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:1px 4px;flex:0 0 auto}
 .fname{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .fname a{color:var(--ink);text-decoration:none}
 .fname a:hover{text-decoration:underline}
@@ -79,7 +80,7 @@ footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <script>
 const CATS = [
-  {id:'pasporta', title:'Паспорта и инструкции', hint:'Техника, котёл, вентиляция, смесители, кухня.'},
+  {id:'pasporta', title:'Паспорта и инструкции', hint:'Папки по разделам: electro, water, hvac, smart-home, heating.'},
   {id:'shemy', title:'Схемы и планы', hint:'Электрика, вода, потолки, слаботочка, расположение точек.'},
   {id:'skrytye-raboty', title:'Скрытые работы', hint:'Фото до закрытия: штробы, трубы, гидроизоляция, стяжка.'},
   {id:'dogovory', title:'Договоры и гарантии', hint:'Договор, смета, акты, гарантийные талоны.'}
@@ -118,11 +119,12 @@ function render(filter){
     } else {
       const ul = document.createElement('ul');
       ul.className = 'files';
-      files.sort((a,b) => (b.date || '').localeCompare(a.date || '') || a.name.localeCompare(b.name));
+      files.sort((a,b) => (a.sub || '').localeCompare(b.sub || '') || (b.date || '').localeCompare(a.date || '') || a.name.localeCompare(b.name));
       files.forEach(x => {
         const li = document.createElement('li');
         const href = x.path.split('/').map(encodeURIComponent).join('/');
-        li.innerHTML = '<span class="ext">' + extOf(x.name) + '</span>' +
+        const sub = x.sub ? '<span class="sub">' + esc(x.sub) + '</span>' : '';
+        li.innerHTML = '<span class="ext">' + extOf(x.name) + '</span>' + sub +
           '<span class="fname"><a href="' + href + '" target="_blank" rel="noopener">' + esc(x.name) + '</a></span>' +
           '<span class="meta">' + fmtSize(x.size) + (x.date ? ' · ' + esc(x.date) : '') + '</span>';
         ul.appendChild(li);
@@ -145,15 +147,17 @@ q.addEventListener('input', () => render(q.value));
 </script>
 <nav class="site-links" aria-label="Страницы проекта">
   <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
   <a href="../index.html">Главная</a>
   <a href="../plan-remonta-kvartiry.html" class="main">Общий план</a>
   <a href="../gantt-remonta.html">График</a>
   <a href="../smeta.html">Смета</a>
+  <div class="site-group">Разделы</div>
   <a href="../electro-plan.html">Электроснабжение</a>
+  <a href="../water-plan.html">Водоснабжение</a>
+  <a href="../hvac-plan.html">Кондиционирование</a>
   <a href="../smart-home/index.html">Умный дом</a>
-  <a href="../smart-home/plan.html">План умного дома</a>
-  <a href="../smart-home/obzor.html">Обзор Ujin</a>
-  <a href="../smart-home/anketa.html">Анкета</a>
+  <div class="site-group">Материалы</div>
   <a href="index.html">Документы</a>
   <a href="../perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
   <a href="../ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>

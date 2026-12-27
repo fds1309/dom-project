@@ -217,13 +217,71 @@ tr.total td{font-weight:650;border-top:2px solid var(--accent);background:#F8FAF
     </div>
   </section>
 
+  <section class="sec" id="scheme">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Однолинейная схема щита ЩК-1.9</h2></div>
+    <div class="note warn">Условная схема по тексту исходных данных. Перед сборкой сверить с проектной схемой ЩК-1: номиналы ввода и УЗО, селективность и число модулей.</div>
+    <div style="padding:14px 18px 18px;overflow-x:auto;">
+      <svg viewBox="0 0 980 430" role="img" aria-label="Однолинейная схема щита ЩК-1.9" style="display:block;width:100%;min-width:760px;height:auto">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1E3A5F"/></marker>
+        </defs>
+        <g font-family="-apple-system,'Segoe UI',Arial,sans-serif" font-size="13" fill="#2C3E50">
+          <rect x="18" y="165" width="132" height="58" rx="5" fill="#FDF2F2" stroke="#B3261E" stroke-width="2"/>
+          <text x="84" y="188" text-anchor="middle" font-weight="650">Ввод 3P · 63 А</text>
+          <text x="84" y="206" text-anchor="middle" font-size="11" fill="#66727C">380/220 В</text>
+          <line x1="150" y1="194" x2="212" y2="194" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr)"/>
+
+          <rect x="214" y="165" width="132" height="58" rx="5" fill="#FDF2F2" stroke="#B3261E" stroke-width="2"/>
+          <text x="280" y="188" text-anchor="middle" font-weight="650">УЗО 32 А</text>
+          <text x="280" y="206" text-anchor="middle" font-size="11" fill="#66727C">проверить селективность</text>
+          <line x1="346" y1="194" x2="408" y2="194" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr)"/>
+
+          <rect x="410" y="132" width="150" height="124" rx="5" fill="#EAF1F7" stroke="#1E3A5F" stroke-width="2"/>
+          <text x="485" y="153" text-anchor="middle" font-weight="650">ЩК-1.9 · 36 модулей</text>
+          <text x="425" y="176" font-size="12">L1 · L2 · L3</text>
+          <text x="425" y="194" font-size="12">N — отдельная шина</text>
+          <text x="425" y="212" font-size="12">PE — отдельная шина</text>
+          <text x="425" y="236" font-size="11" fill="#66727C">Wi-Fi реле · 2 розетки 16 А</text>
+
+          <line x1="560" y1="150" x2="640" y2="70" stroke="#1E3A5F" stroke-width="1.8"/>
+          <line x1="560" y1="180" x2="640" y2="160" stroke="#1E3A5F" stroke-width="1.8"/>
+          <line x1="560" y1="210" x2="640" y2="250" stroke="#1E3A5F" stroke-width="1.8"/>
+          <line x1="560" y1="240" x2="640" y2="340" stroke="#1E3A5F" stroke-width="1.8"/>
+
+          <rect x="642" y="40" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
+          <text x="656" y="63" font-weight="650">С16 — освещение, розетки, маломощные</text>
+          <text x="656" y="82" font-size="11.5" fill="#66727C">4,5 кА · группы Гр.1, Гр.5–Гр.11</text>
+
+          <rect x="642" y="130" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
+          <text x="656" y="153" font-weight="650">С10 — диммер, домофон, полотенцесушитель</text>
+          <text x="656" y="172" font-size="11.5" fill="#66727C">4,5 кА · группы Гр.2, Гр.9</text>
+
+          <rect x="642" y="220" width="310" height="58" rx="5" fill="#fff" stroke="#B9C8D6"/>
+          <text x="656" y="243" font-weight="650">В10 — специфичные нагрузки</text>
+          <text x="656" y="262" font-size="11.5" fill="#66727C">4,5 кА · уточнить по проекту</text>
+
+          <rect x="642" y="310" width="310" height="58" rx="5" fill="#EAF1F7" stroke="#1E3A5F"/>
+          <text x="656" y="333" font-weight="650">Щит СС Nova 24+4</text>
+          <text x="656" y="352" font-size="11.5" fill="#66727C">UTP Cat 5e ZH нг(А)-HF · двойные RJ45</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">3</span><h2>Как читать план</h2></div>
+    <div class="sec-head"><span class="sec-num">4</span><h2>Как читать план</h2></div>
     <div class="note">
       ЩК-1.9 стоит в холле 9.8; от него идут групповые линии. Группы 1 и 2 завязаны на освещение и умный дом, группы 3–8 — на кухню, 9 и 11 — на санузлы, 10 — на розетки комнат. Точные высоты, привязки и количество точек смотри в таблицах раздела 4.3 и в приложенных планах.
     </div>
     <div class="note warn">
       В исходном тексте указаны вводной автомат 63 А, 3P и УЗО 32 А. Это разные номиналы; перед закупкой и сборкой щита проверить схему ЩК-1 и селективность защиты. Также проверить, что 36 модулей хватает с учётом Wi-Fi реле, двух розеток и 6 модулей Connect-DIN.
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Документы раздела</h2></div>
+    <div class="note">
+      Паспорта и инструкции по электрике — в <a href="docs/index.html">библиотеке документов</a>, папка <code>docs/pasporta/electro/</code>. Схемы и фото скрытых работ — в <code>docs/shemy</code> и <code>docs/skrytye-raboty</code>. Исходные планы — в <a href="plan-remonta-kvartiry.html">общем плане</a>.
     </div>
   </section>
 
@@ -234,15 +292,17 @@ tr.total td{font-weight:650;border-top:2px solid var(--accent);background:#F8FAF
 </div>
 <nav class="site-links" aria-label="Страницы проекта">
   <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
   <a href="index.html">Главная</a>
   <a href="plan-remonta-kvartiry.html" class="main">Общий план</a>
   <a href="gantt-remonta.html">График</a>
   <a href="smeta.html">Смета</a>
+  <div class="site-group">Разделы</div>
   <a href="electro-plan.html">Электроснабжение</a>
+  <a href="water-plan.html">Водоснабжение</a>
+  <a href="hvac-plan.html">Кондиционирование</a>
   <a href="smart-home/index.html">Умный дом</a>
-  <a href="smart-home/plan.html">План умного дома</a>
-  <a href="smart-home/obzor.html">Обзор Ujin</a>
-  <a href="smart-home/anketa.html">Анкета</a>
+  <div class="site-group">Материалы</div>
   <a href="docs/index.html">Документы</a>
   <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
   <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>

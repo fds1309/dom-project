@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Водоснабжение — Hiterm, фильтры, УВП, извлечение труб</title>
+<style>
+:root{--bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;--line:#D1D9E0;--alarm:#B3261E;--soft:#F4F7FA;--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.page{max-width:1040px;margin:0 auto;padding:42px 24px 60px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:78ch;margin:0 0 20px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 18px;overflow:hidden}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
+.sec-head h2{font-size:18px;margin:0;font-weight:650}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:2px 6px}
+.sec-body{padding:14px 18px 18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600}
+.note{margin:14px 0 0;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
+.note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:#8A4B08}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:7px 0;border-bottom:1px solid #EDF1F5}
+ul.check li:last-child{border-bottom:none}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.flow span{background:#EAF1F7;border:1px solid #B9C8D6;border-radius:4px;padding:7px 9px;font-size:13px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.page{padding:28px 14px 48px}h1{font-size:27px}}
+@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links{display:none}.note,tr{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Раздел 4.2 · водоснабжение · обновлено 27.12.2026</div>
+  <h1>Водоснабжение</h1>
+  <p class="lede">Коллектор Hiterm 4 ГВС + 4 ХВС с отводом УВП, фильтры на входе, трубы PEX в полу. Первый этап — до электрики и штукатурки; всё, что можно проверить, проверяется до закрытия.</p>
+  <p><a href="plan-remonta-kvartiry.html">← Общий план</a> · <a href="perenos-kollektora-vodosnabzheniya.html">Инструкция по переносу коллектора</a> · <a href="docs/index.html">Документы</a></p>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Схема узла</h2></div>
+    <div class="sec-body">
+      <div class="flow">
+        <span>Ввод</span><i>→</i><span>Кран</span><i>→</i><span>Грязевик 100–500 мкм</span><i>→</i><span>Редуктор с манометром</span><i>→</i><span>Geyser Premier</span><i>→</i><span>Hiterm 4+4+УВП</span>
+      </div>
+      <p class="note">Фильтры и редуктор — до коллектора, в доступном шкафчике. Запорные краны до/после фильтра, байпас — по месту. УВП не отключать и не терять при переносе.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Коллектор Hiterm и УВП</h2></div>
+    <div class="sec-body">
+      <table>
+        <thead><tr><th>Позиция</th><th>Данные</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>Коллектор ГВС</td><td>Hiterm 4 отвода ГВС 3.LM.20</td><td>Подписать каждый контур</td></tr>
+          <tr><td>Коллектор ХВС</td><td>Hiterm 4 отвода ХВС 4.LM.20</td><td>Один отвод — на УВП</td></tr>
+          <tr><td>УВП</td><td>Устройство внутриквартирного пожаротушения; отвод в коллекторе</td><td>Не отключать; проверить доступ к устройству</td></tr>
+          <tr><td>Размещение</td><td>Туалет над инсталляцией, шкафчик с люком</td><td>Доступ к арматуре, водомерам и УВП</td></tr>
+          <tr><td>Трубы</td><td>PEX в полу, в изоляции</td><td>Без соединений в стяжке; только цельный участок</td></tr>
+          <tr><td>Опрессовка</td><td>ХВС и ГВС до закрытия</td><td>Записать давление и время; фото манометра</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Перенос коллектора в туалет: см. <a href="perenos-kollektora-vodosnabzheniya.html">отдельную инструкцию</a>. Точная схема — в приложенных планах и в разделе 3 общего плана.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Фильтры на входе</h2></div>
+    <div class="sec-body">
+      <table>
+        <thead><tr><th>Модель</th><th>Когда выбирать</th><th>Комплект</th></tr></thead>
+        <tbody>
+          <tr><td><b>Geyser Premier 10SL 3/4"</b></td><td>Ввод 3/4"</td><td>Нержавеющая колба, картридж PP 5 мкм</td></tr>
+          <tr><td><b>Geyser Premier 10BB 1"</b></td><td>Ввод 1", нужен больший ресурс</td><td>Нержавеющая колба, картридж PP 5 мкм</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Редуктор с манометром обязателен, если входное давление выше 4–5 бар. Угольный картридж — только при запахе/хлоре; на надёжность системы он не влияет. Запорные краны до/после и байпас — по месту.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Извлечение труб из стяжки</h2></div>
+    <div class="sec-body">
+      <h3 style="font-size:17px;margin:0 0 8px;">Что купить</h3>
+      <table>
+        <thead><tr><th>Что купить</th><th>Зачем</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>Перфоратор или отбойный молоток: пика и лопатка</td><td>Вскрыть стяжку вокруг труб</td><td>Если нет — аренда на 1–2 дня</td></tr>
+          <tr><td>Штроборез или болгарка с алмазным диском</td><td>Резка стяжки и труб</td><td>Работать с пылесосом; не бить наугад по скрытым линиям</td></tr>
+          <tr><td>Зубило, молоток, лом, гвоздодёр</td><td>Выборка и извлечение труб</td><td>Проверить, что есть у бригады</td></tr>
+          <tr><td>Труборез или ножовка по металлу, кусачки</td><td>Резка труб</td><td>Кромки не оставлять острыми</td></tr>
+          <tr><td>Строительный пылесос, мешки, плёнка, скотч</td><td>Пыль и защита отделки</td><td>Пылесос с фильтром; мешки плотные</td></tr>
+          <tr><td>Очки или щиток, респиратор P2, перчатки, наушники</td><td>Защита при резке и демонтаже</td><td>Обязательно для всех на участке</td></tr>
+          <tr><td>Ремонтная смесь или стяжка, грунтовка, сетка, демпферная лента</td><td>Заделать борозды после извлечения</td><td>Объём — по факту; смесь по толщине слоя</td></tr>
+          <tr><td>Заглушки или пробки на открытые концы</td><td>Безопасно оставить трубы до подключения</td><td>Под диаметр труб</td></tr>
+        </tbody>
+      </table>
+      <ul class="check" style="margin-top:14px;">
+        <li><label><input type="checkbox"><span>Отключить воду и отопление, убедиться, что давления нет.</span></label></li>
+        <li><label><input type="checkbox"><span>Найти трассы труб, сфотографировать до вскрытия, согласовать границы работ.</span></label></li>
+        <li><label><input type="checkbox"><span>Закрыть пол плёнкой, убрать пыль пылесосом, работать в защите.</span></label></li>
+        <li><label><input type="checkbox"><span>Извлечь трубы, не повредить PEX, гидроизоляцию и скрытые линии; открытые концы заглушить.</span></label></li>
+        <li><label><input type="checkbox"><span>Заделать борозды, сфотографировать до и после, проверить опрессовку.</span></label></li>
+      </ul>
+      <div class="note warn">Не резать наугад: сначала проверить, что за трубы и куда идут; не повредить PEX, гидроизоляцию и существующие линии.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Документы раздела</h2></div>
+    <div class="sec-body">
+      <p>Паспорта и инструкции по сантехнике и фильтрам — в <a href="docs/index.html">библиотеке документов</a>, папка <code>docs/pasporta/water/</code>. Схемы и фото скрытых работ — в <code>docs/schemy</code> и <code>docs/skrytye-raboty</code>.</p>
+    </div>
+  </section>
+
+  <div class="foot">Источники: решения пользователя; модели Geyser и Hiterm; инструкция по переносу коллектора.</div>
+</div>
+
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
+  <a href="index.html">Главная</a>
+  <a href="plan-remonta-kvartiry.html" class="main">Общий план</a>
+  <a href="gantt-remonta.html">График</a>
+  <a href="smeta.html">Смета</a>
+  <div class="site-group">Разделы</div>
+  <a href="electro-plan.html">Электроснабжение</a>
+  <a href="water-plan.html">Водоснабжение</a>
+  <a href="hvac-plan.html">Кондиционирование</a>
+  <a href="smart-home/index.html">Умный дом</a>
+  <div class="site-group">Материалы</div>
+  <a href="docs/index.html">Документы</a>
+  <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
+  <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
+</body>
+</html>
