@@ -1,6 +1,22 @@
 {
-    "generated":  "2026-12-27T19:01:04",
+    "generated":  "2026-12-27T19:02:41",
     "files":  [
+                  {
+                      "cat":  "pasporta",
+                      "sub":  "heating",
+                      "name":  "2026-12-27_ntherm_300.110_manual.pdf",
+                      "path":  "pasporta/heating/2026-12-27_ntherm_300.110_manual.pdf",
+                      "size":  2215743,
+                      "date":  "2026-12-27"
+                  },
+                  {
+                      "cat":  "pasporta",
+                      "sub":  "heating",
+                      "name":  "2026-12-27_ntherm_300.110_passport.pdf",
+                      "path":  "pasporta/heating/2026-12-27_ntherm_300.110_passport.pdf",
+                      "size":  204090,
+                      "date":  "2026-12-27"
+                  },
                   {
                       "cat":  "pasporta",
                       "sub":  "hvac",
@@ -32,6 +48,22 @@
                       "path":  "pasporta/smart-home/2026-12-27_ujin_rukovodstvo.pdf",
                       "size":  5071970,
                       "date":  "2026-11-25"
+                  },
+                  {
+                      "cat":  "pasporta",
+                      "sub":  "water",
+                      "name":  "2026-12-27_geyser_premier_instruction.pdf",
+                      "path":  "pasporta/water/2026-12-27_geyser_premier_instruction.pdf",
+                      "size":  4922739,
+                      "date":  "2026-12-27"
+                  },
+                  {
+                      "cat":  "pasporta",
+                      "sub":  "water",
+                      "name":  "2026-12-27_hiterm_hitermbox_brochure.pdf",
+                      "path":  "pasporta/water/2026-12-27_hiterm_hitermbox_brochure.pdf",
+                      "size":  8623443,
+                      "date":  "2026-12-27"
                   },
                   {
                       "cat":  "shemy",
