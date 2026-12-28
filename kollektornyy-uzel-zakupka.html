@@ -47,7 +47,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 - коллектор ставится в туалете над инсталляцией, в нише со шкафом и люком.</p>
 <p><strong>Примечание про Hiterm.</strong> В проекте указаны коллекторы Hiterm 3.LM.20 / 4.LM.20 — это заводские изделия HITERMBOX компании «Элита» (сайт <a href="https://hiterm.ru/hitermbox">hiterm.ru</a>), они изготавливаются под заказ и в рознице с артикулом не продаются. В спецификации ниже — розничный аналог <strong>STOUT SMB-6850-343404</strong> (регулируемый, 3/4", 4 отвода 3/4" «евроконус», цена и наличие на складе). Если принципиально Hiterm — запрашивайте КП у «Элиты» по модели 3.LM.20/4.LM.20.</p>
 <h2>2. Схема узла (по потоку, на каждой линии ХВС и ГВС)</h2>
-<p><code>стояк → кран шаровой → Нептун (кран с электроприводом) → счётчик воды → обратный клапан → редуктор Valtec VT.082.N.05 (фильтр 300 мкм + редуктор давления 2–5 бар + манометр) → Гейзер Премьер 10SL (PP 5 мкм) → коллектор (4 отвода) → евроконусы PEX 16/20 → точки; один отвод ХВС — на УВП</code></p>
+<p><code>стояк → кран шаровой → Нептун (кран с электроприводом) → счётчик воды → обратный клапан → редуктор Valtec VT.082.N.05 (фильтр 300 мкм + редуктор давления 2–5 бар + манометр) → промывной фильтр Honeywell FF06 (100 мкм) → Гейзер Премьер 10SL (PP 5 мкм) → коллектор (4 отвода) → евроконусы PEX 16/20 → точки; один отвод ХВС — на УВП</code></p>
 <p>Проточный водонагреватель подключается от узла ХВС (кран/фильтр — от линии после Гейзера) и выдаёт горячую воду на ГВС-коллектор или отдельную линию; точную схему подключения согласовать с монтажником по месту. В примере на фото водонагреватель стоит вертикально в шкафу.</p>
 <h2>3. Основная спецификация (артикулы, цены, суммы)</h2>
 <div class="tbl-wrap"><table>
@@ -83,7 +83,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 </tr>
 <tr>
 <td>3</td>
-<td>Редуктор давления Valtec VT.082.N.05, 3/4", поршневой, 2–5 бар, <strong>со встроенным фильтром 300 мкм и манометром</strong></td>
+<td>Редуктор давления Valtec VT.082.N.05, 3/4", поршневой, 2–5 бар, <strong>со встроенным фильтром 300 мкм и манометром</strong> (1-я ступень — 300 мкм)</td>
 <td>VT.082.N.05</td>
 <td>2</td>
 <td>4 342</td>
@@ -92,6 +92,24 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 </tr>
 <tr>
 <td>4</td>
+<td>Промывной фильтр Honeywell FF06-3/4AA, 3/4", 100 мкм, прямая промывка, <strong>для холодной воды</strong> (2-я ступень — ХВС)</td>
+<td>FF06-3/4AA</td>
+<td>1</td>
+<td>6 500</td>
+<td>6 500</td>
+<td><a href="https://santekhpro.ru/catalog/santekhnika-inzhenernaya/zaporno-reguliruyushchaya-armatura/filtra/promyvnye-filtra/honeywell/filtr-tonkoy-ochistki-promyvnoy-ff06-3-4-aa-honeywell-braukmann-ff06-3-4aa-khonivel">SantekhPro</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Промывной фильтр Honeywell FF06-3/4AAM, 3/4", 100 мкм, прямая промывка, <strong>для горячей воды</strong> (2-я ступень — ГВС)</td>
+<td>FF06-3/4AAM</td>
+<td>1</td>
+<td>9 500</td>
+<td>9 500</td>
+<td><a href="https://santehmoskva.ru/filtr-dlya-vody-honeywell-ff-06-34-aam-30164.html">СантехМосква</a></td>
+</tr>
+<tr>
+<td>6</td>
 <td>Счётчик холодной воды Бетар СХВ-15Д, Ду15, импульсный выход</td>
 <td>СХВ-15Д</td>
 <td>1</td>
@@ -100,7 +118,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://shopbetar.ru/catalog/bytovye_schetchiki_vody/530">ШопБетар</a></td>
 </tr>
 <tr>
-<td>5</td>
+<td>7</td>
 <td>Счётчик горячей воды Бетар СГВ-15Д, Ду15, импульсный выход</td>
 <td>СГВ-15Д</td>
 <td>1</td>
@@ -109,7 +127,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://betar-spb.ru/schetchiki-vodi-bitovie-sgv-15-d-s-fmp---shv-15-d-s-fmp.html">Бетар СПб</a></td>
 </tr>
 <tr>
-<td>6</td>
+<td>8</td>
 <td>Клапан обратный Valtec 3/4", латунный золотник</td>
 <td>VT.151.N.05</td>
 <td>2</td>
@@ -118,8 +136,8 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-3-4-latunnyj-zolotnik-valtec-vt-151-n-05-826371">ВсеИнструменты</a></td>
 </tr>
 <tr>
-<td>7</td>
-<td>Корпус фильтра Гейзер Премьер 10SL 3/4", нерж. сталь 304L, для хол./гор. воды</td>
+<td>9</td>
+<td>Корпус фильтра Гейзер Премьер 10SL 3/4", нерж. сталь 304L, для хол./гор. воды (3-я ступень — 5 мкм)</td>
 <td>50753</td>
 <td>2</td>
 <td>7 200</td>
@@ -127,7 +145,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://santehmoskva.ru/korpus-filtra-gejzer-premer-10sl-34.html">СантехМосква</a></td>
 </tr>
 <tr>
-<td>8</td>
+<td>10</td>
 <td>Картридж Гейзер PP 5 — 10SL, 5 мкм (1 в корпус + 1 запас)</td>
 <td>28010</td>
 <td>4</td>
@@ -136,7 +154,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://filterosmos.ru/catalog/products/30046">FilterOsmos</a></td>
 </tr>
 <tr>
-<td>9</td>
+<td>11</td>
 <td>Коллектор регулирующий STOUT 3/4" ВР × 4 выхода 3/4" ЕК</td>
 <td>SMB-6850-343404</td>
 <td>2</td>
@@ -145,7 +163,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://teplohome.ru/catalog/kollektory/raspredelitelnye_kollektory/smb-6850-343404_stout_kollektor_reguliruyuschij_3-4_4_otvoda_3-4_ek_1007931">Теплохоум</a></td>
 </tr>
 <tr>
-<td>10</td>
+<td>12</td>
 <td>Евроконус Valtec для PEX 16×2,0 × 3/4"</td>
 <td>VT.4410.NVE.16</td>
 <td>4</td>
@@ -154,7 +172,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://petrovich.ru/product/614835">Петрович</a></td>
 </tr>
 <tr>
-<td>11</td>
+<td>13</td>
 <td>Евроконус Valtec для PEX 20×2,0 × 3/4"</td>
 <td>VT.4410.NVE.20</td>
 <td>4</td>
@@ -163,7 +181,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://petrovich.ru/product/614836">Петрович</a></td>
 </tr>
 <tr>
-<td>12</td>
+<td>14</td>
 <td>Ниппель Valtec 3/4" НР(ш) × 3/4" НР(ш), латунь никель</td>
 <td>VTr.582.N.0005</td>
 <td>6</td>
@@ -172,7 +190,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://moscow.petrovich.ru/product/143426">Петрович</a></td>
 </tr>
 <tr>
-<td>13</td>
+<td>15</td>
 <td>Тройник Valtec 3/4" ВР × ВР × ВР</td>
 <td>VTr.130.N.0005</td>
 <td>2</td>
@@ -181,7 +199,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://moscow.petrovich.ru/product/143389">Петрович</a></td>
 </tr>
 <tr>
-<td>14</td>
+<td>16</td>
 <td>Переходник Valtec 3/4" ВР(г) × 1/2" НР(ш) (подгонка счётчиков Ду15)</td>
 <td>VTr.592.N.0504</td>
 <td>4</td>
@@ -190,7 +208,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://www.vseinstrumenti.ru/product/perehodnik-3-4-h-1-2-vn-nar-valtec-vtr-592-n-0504-827219">ВсеИнструменты</a></td>
 </tr>
 <tr>
-<td>15</td>
+<td>17</td>
 <td>Заглушка латунная 3/4" НР</td>
 <td>VTr.583.N.0005</td>
 <td>2</td>
@@ -199,7 +217,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://www.f58.ru/catalog/fitingi_rezbovye_valtec">Флекси</a></td>
 </tr>
 <tr>
-<td>16</td>
+<td>18</td>
 <td>Шкаф коллекторный встраиваемый STOUT ШРВ-3, 8–10 выходов, 670×125×746 мм</td>
 <td>SCC-0002-000810</td>
 <td>1</td>
@@ -208,7 +226,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://rigaplast.ru/shkaf-raspredelitelnyy-vstroennyy-8-10-vykhoda-shrv-3-stout">RigaPlast</a></td>
 </tr>
 <tr>
-<td>17</td>
+<td>19</td>
 <td>Проточный водонагреватель Stiebel Eltron HDB-E 18/21/24 Trend, 380 В, 3 фазы, 18/21/24 кВт</td>
 <td>204209</td>
 <td>1</td>
@@ -217,7 +235,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://stiebel-eltron.ru/product/hdb-e-18-21-24">stiebel-eltron.ru</a></td>
 </tr>
 <tr>
-<td>18</td>
+<td>20</td>
 <td>Кабель ППГнг(А)-HF 5×6 (отдельная линия к водонагревателю; длина ориентировочно)</td>
 <td>по метражу</td>
 <td>15 м</td>
@@ -226,7 +244,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td><a href="https://xcabel.ru/products/cable-ppgng-a-hf-5x6">xcabel</a></td>
 </tr>
 <tr>
-<td>19</td>
+<td>21</td>
 <td>Автомат Schneider Electric Acti9 iC60N 3P 32A C, 6 кА</td>
 <td>A9F79332</td>
 <td>1</td>
@@ -236,12 +254,12 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 </tr>
 </tbody>
 </table></div>
-<p><strong>Итоги:</strong>
-- сантехническая часть узла (поз. 1–16): <strong>64 814 ₽</strong>;
-- водонагреватель с отдельной электрической линией (поз. 17–19): <strong>79 943 ₽</strong>;
-- <strong>всего: 144 757 ₽</strong>;
-- если существующий «Нептун» остаётся (поз. 2 не покупать): <strong>129 257 ₽</strong>.</p>
-<p>Расчёт: в основной состав вместо трёх позиций (косой фильтр VT.192.N.05 1 562 ₽ + редуктор Honeywell D04FM 11 440 ₽ + манометр M38K-A10 3 900 ₽ = 16 902 ₽) включён один Valtec VT.082.N.05 × 2 = 8 684 ₽ — экономия <strong>8 218 ₽</strong>. Прежний итог 152 975 ₽ → <strong>144 757 ₽</strong>.</p>
+<p><strong>Итоги (фильтры: 300 мкм → промывной 100 мкм → Гейзер Премьер 5 мкм):</strong>
+- сантехническая часть узла (поз. 1–18): <strong>80 814 ₽</strong> (в т. ч. редуктор с фильтром 300 мкм — 8 684 ₽; промывные 100 мкм — 16 000 ₽; Гейзер + картриджи — 14 876 ₽);
+- водонагреватель с отдельной электрической линией (поз. 19–21): <strong>79 943 ₽</strong>;
+- <strong>всего: 160 757 ₽</strong> (было 144 757 ₽; +16 000 ₽ за два промывных фильтра 100 мкм);
+- если существующий «Нептун» остаётся (поз. 2 не покупать): <strong>145 257 ₽</strong>.</p>
+<p>Базовый состав: Valtec VT.082.N.05 (300 мкм + редуктор + манометр) → Honeywell FF06-3/4AA / FF06-3/4AAM (100 мкм, промывные) → Гейзер Премьер 10SL 3/4" (5 мкм). Лишние варианты фильтров (промывной Valtec VT.389, FK06, автопромывка F76S/Z11S-A/DDS76) из спецификации убраны.</p>
 <h2>4. Альтернативы и замены</h2>
 <div class="tbl-wrap"><table>
 <thead>
@@ -257,7 +275,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td>Редуктор Valtec VT.082.N.05 (поз. 3, со встроенным фильтром 300 мкм и манометром)</td>
 <td>Honeywell/Resideo D04FM-3/4A (мембранный, 1,5–6 бар, порт под манометр) + манометр M38K-A10 + отдельный косой фильтр Valtec VT.192.N.05</td>
 <td>5 720 + 1 950 + 781 = 8 451 ₽/линия; 16 902 ₽ на 2 линии</td>
-<td><a href="https://honeywell-home.ru/reduktory-davleniya">Honeywell-home: D04FM-3/4A</a>, <a href="https://honeywell-home.ru/manometr-resideo-braukmann-honeywell-m38k-a10">M38K-A10</a>, <a href="https://moscow.petrovich.ru/product/143461">VT.192.N.05, Петрович</a>. Вместо 8 684 ₽ — <strong>удорожание 8 218 ₽</strong>, итог <strong>152 975 ₽</strong> (или <strong>137 475 ₽</strong> без «Нептуна»). Мембранный Honeywell точнее и ремонтопригоднее, но занимает больше места и требует отдельного грязевика</td>
+<td><a href="https://honeywell-home.ru/reduktory-davleniya">Honeywell-home: D04FM-3/4A</a>, <a href="https://honeywell-home.ru/manometr-resideo-braukmann-honeywell-m38k-a10">M38K-A10</a>, <a href="https://moscow.petrovich.ru/product/143461">VT.192.N.05, Петрович</a>. Вместо 8 684 ₽ — <strong>удорожание 8 218 ₽</strong>, итог <strong>168 975 ₽</strong> (или <strong>153 475 ₽</strong> без «Нептуна»). Мембранный Honeywell точнее и ремонтопригоднее, но занимает больше места и требует отдельного грязевика</td>
 </tr>
 <tr>
 <td>Водонагреватель HDB-E 18/21/24 Trend</td>
@@ -277,32 +295,29 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td>по КП «Элиты»</td>
 <td>Заказное изделие HITERMBOX, розничного артикула нет; запрос через <a href="https://hiterm.ru/hitermbox">hiterm.ru</a></td>
 </tr>
-<tr>
-<td>Базовая фильтрация 300 мкм внутри VT.082.N.05</td>
-<td>Дополнительная промывная ступень перед редуктором: Valtec VT.389.N.05 (1000/250 мкм, с манометром) или Honeywell FF06-3/4AA (100 мкм)</td>
-<td>2 842 ₽/шт или 6 500 ₽/шт</td>
-<td><a href="https://moscow.petrovich.ru/product/614820">VT.389.N.05, Петрович</a>; <a href="https://santekhpro.ru/catalog/santekhnika-inzhenernaya/zaporno-reguliruyushchaya-armatura/filtra/promyvnye-filtra/honeywell/filtr-tonkoy-ochistki-promyvnoy-ff06-3-4-aa-honeywell-braukmann-ff06-3-4aa-khonivel">FF06-3/4AA, SantekhPro</a>. На 2 линии +5 684 ₽ или +13 000 ₽; см. раздел 8</td>
-</tr>
 </tbody>
 </table></div>
 <h2>5. Важные замечания перед закупкой</h2>
 <ol>
 <li><strong>Электрика для водонагревателя.</strong> HDB-E 18/21/24 Trend: 380 В, 3/PE, кабель 6 мм², аппараты 32/32/35 А (по паспорту на сайте Stiebel Eltron). Существующая Гр.9 (2,7 кВт, 3×2,5, C16) не подходит. Нужна отдельная трёхфазная линия от щита, автомат 3P и УЗО 30 мА (УЗО в список не включено — подбирает электрик по схеме щита, там уже есть дифавтоматы 30 мА). Ввод квартиры — 63 А 3P, запас должен оценить электрик: при одновременной работе варочной панели, духовки и водонагревателя нагрузка суммируется.</li>
-<li><strong>Счётчики.</strong> Бетар Ду15 — импульсные; для ввода 3/4" добавлены переходники (поз. 14). Пломбировку и ввод в учёт согласовать с УК. Комплект штуцеров/гаек заказать вместе со счётчиками.</li>
+<li><strong>Счётчики.</strong> Бетар Ду15 — импульсные; для ввода 3/4" добавлены переходники (поз. 16). Пломбировку и ввод в учёт согласовать с УК. Комплект штуцеров/гаек заказать вместе со счётчиками.</li>
 <li><strong>«Нептун».</strong> В квартире уже установлена автономная защита; заказывать комплект Neptun Bugatti Base нужно только если хотите заменить на краны Bugatti Pro или существующий комплект неполный. Не дублировать краны другими приводами.</li>
-<li><strong>Коллекторы и УВП.</strong> Один из 4 выходов ХВС-коллектора отводится на УВП; на него предусмотрен кран (поз. 1). Если диаметр трубы УВП 1/2" — поставить переходник 3/4"×1/2" (из поз. 14 или докупить).
-4а. <strong>Редуктор Valtec VT.082.N.05</strong> — поршневой, настройка 2–5 бар, в корпусе уже есть фильтр 300 мкм и манометр. Ставится после счётчика/обратного клапана и до Гейзера; при входном давлении выше 5–6 бар проверить, хватает ли диапазона настройки (уточнить у продавца/по паспорту), иначе брать мембранный Honeywell D04FM (вариант из раздела 4).</li>
+<li><strong>Коллекторы и УВП.</strong> Один из 4 выходов ХВС-коллектора отводится на УВП; на него предусмотрен кран (поз. 1). Если диаметр трубы УВП 1/2" — поставить переходник 3/4"×1/2" (из поз. 16 или докупить).
+4а. <strong>Редуктор Valtec VT.082.N.05</strong> — поршневой, настройка 2–5 бар, в корпусе уже есть фильтр 300 мкм и манометр. Ставится после счётчика/обратного клапана, далее промывной Honeywell FF06 (100 мкм) и Гейзер Премьер (5 мкм); при входном давлении выше 5–6 бар проверить, хватает ли диапазона настройки (уточнить у продавца/по паспорту), иначе брать мембранный Honeywell D04FM (вариант из раздела 4).
+4б. <strong>Промывные фильтры Honeywell FF06.</strong> FF06-3/4AA — для холодной воды (прозрачная чаша, до +40 °C, поз. 4), FF06-3/4AAM — для горячей воды (поз. 5); оба 100 мкм, прямая промывка поворотом ручки без разборки. При промывке нужен слив: рядом с узлом предусмотреть гибкий шланг/воронку в канализацию или съёмную ёмкость. Не перепутать исполнения при заказе (AA — ХВС, AAM — ГВС).</li>
 <li><strong>Евроконусы.</strong> В списке 4 шт 16 мм и 4 шт 20 мм — под фактические диаметры трасс (по проекту ответвления DN16 и DN20). Пересчитать по факту перед заказом.</li>
 <li><strong>Гейзер Премьер.</strong> Температура воды 4–95 °C, давление до 8 бар, производительность 10–15 л/мин. Картридж PP 5 мкм (28010) — расходник, взят с запасом.</li>
 <li><strong>Шкаф.</strong> ШРВ-3 встраиваемый 670×125×746 мм рассчитан на 8–10 выходов. Проверьте размеры ниши над инсталляцией и люк; если 746 мм по высоте не влезает — брать ШРВ-2 (6–7 выходов) или компоновать в нише по месту. В шкафу также разместить водонагреватель (габарит HDB-E 470×225×117 мм) — проверить глубину/высоту; при нехватке места водонагреватель ставят рядом или над инсталляцией.</li>
 <li><strong>Не входят в смету:</strong> трубы PEX и фитинги для перекладки трасс (используются существующие), вскрытие стяжки и перенос коллектора, опрессовка, монтаж, паста/лента/крепёж шкафа (ориентир 1 000–2 000 ₽), УЗО для водонагревателя, доставка.</li>
-<li><strong>Цены и наличие</strong> проверены 28.12.2026 по указанным страницам; в разных магазинах разброс: Geyser 50753 — от 7 200 до 11 490 ₽; STOUT SMB-6850-343404 — от 3 536 до 5 499 ₽; Valtec VT.082.N.05 — от 2 350 до 4 342 ₽ (Honeywell D04FM-3/4A — от 2 876 до 6 839 ₽). Берите там, где есть в наличии и дешевле.</li>
+<li><strong>Цены и наличие</strong> проверены 28.12.2026 по указанным страницам; в разных магазинах разброс: Geyser 50753 — от 7 200 до 11 490 ₽; STOUT SMB-6850-343404 — от 3 536 до 5 499 ₽; Valtec VT.082.N.05 — от 2 350 до 4 342 ₽; Honeywell FF06-3/4AA — 6 500–9 400 ₽; FF06-3/4AAM — 6 120–27 808 ₽ (сильный разброс, проверять наличие); Honeywell D04FM-3/4A — от 2 876 до 6 839 ₽. Берите там, где есть в наличии и дешевле.</li>
 </ol>
 <h2>6. Быстрый чек-лист закупки</h2>
 <ul>
 <li class="chk"><label><input type="checkbox"> <span>Кран шаровой Bugatti Oregon 3/4" со сгоном (03220032) — 3 шт</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>Neptun Bugatti Base 3/4" (100035530800) — 1 компл. (если не оставляете существующий)</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>Редуктор Valtec VT.082.N.05, 3/4", 2–5 бар, со встроенным фильтром 300 мкм и манометром — 2 шт</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>Промывной фильтр Honeywell FF06-3/4AA, 100 мкм (ХВС) — 1 шт</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>Промывной фильтр Honeywell FF06-3/4AAM, 100 мкм (ГВС) — 1 шт</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>Счётчик Бетар СХВ-15Д — 1 шт; СГВ-15Д — 1 шт</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>Обратный клапан Valtec 3/4" (VT.151.N.05) — 2 шт</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>Гейзер Премьер 10SL 3/4" (50753) — 2 шт; картридж PP 5 10SL (28010) — 4 шт</span></label></li>
@@ -335,10 +350,10 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 </tr>
 <tr>
 <td><strong>Фильтры</strong></td>
-<td>Фильтр 300 мкм встроен в редуктор <strong>Valtec VT.082.N.05</strong> + Гейзер Премьер 10SL 3/4" (50753, 7 200 ₽) + PP 5 мкм (28010, 119 ₽)</td>
-<td>Дополнительная промывная ступень перед VT.082.N.05: Valtec VT.389.N.05 (3/4", 1000/250 мкм, с манометром, 2 842 ₽) или Honeywell FF06-3/4AA (100 мкм, 6 500 ₽)</td>
-<td>Автопромывка: Honeywell F76S-3/4AA (обратная промывка) + привод Z11S-A (+ реле DDS76-1/2) — см. раздел 8</td>
-<td>Нужна ли промывка без разборки, есть ли слив в канализацию, качество воды (песок/ржавчина), число ступеней, обслуживание, цена</td>
+<td><strong>Каскад 300 → 100 → 5 мкм:</strong> 300 мкм встроен в редуктор <strong>Valtec VT.082.N.05</strong> → промывной <strong>Honeywell FF06-3/4AA</strong> (ХВС, 100 мкм, 6 500 ₽) / <strong>FF06-3/4AAM</strong> (ГВС, 100 мкм, 9 500 ₽) → <strong>Гейзер Премьер 10SL 3/4"</strong> (50753, 7 200 ₽) + PP 5 мкм (28010, 119 ₽)</td>
+<td>Альтернативы фильтров убраны из спецификации по решению заказчика</td>
+<td>—</td>
+<td>Промывка FF06 вручную поворотом ручки, нужен слив/ёмкость; FF06-3/4AA — только ХВС (до +40 °C), FF06-3/4AAM — ГВС; под колбами Гейзер оставить ≥1/3 высоты колбы для замены картриджа</td>
 </tr>
 <tr>
 <td><strong>Редуктор давления</strong></td>
@@ -384,71 +399,59 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 </tr>
 </tbody>
 </table></div>
-<h2>8. Фильтры: каскад и варианты, включая автопромывку</h2>
-<p>Логика «максимума фильтров» — три ступени по потоку: <strong>грубая грязь (100–500 мкм) → тонкая механическая (5 мкм PP) → (опционально) сорбция/умягчение только по анализу воды</strong>. В основном составе первая ступень — фильтр 300 мкм, встроенный в редуктор Valtec VT.082.N.05 (там же манометр); вторая ступень — Гейзер Премьер 10SL 3/4" с картриджем PP 5 мкм. Манометры до/после помогают видеть засорение.</p>
+<h2>8. Фильтры: выбранный каскад 300 → 100 → 5 мкм</h2>
+<p>Оставлены три ступени по потоку; лишние варианты (Valtec VT.389, Honeywell FK06, автопромывка F76S/Z11S-A/DDS76) убраны.</p>
 <div class="tbl-wrap"><table>
 <thead>
 <tr>
-<th>Вариант</th>
-<th>Состав на одну линию</th>
-<th>Цена за 1 линию</th>
-<th>На 2 линии (ХВС+ГВС)</th>
-<th>Комментарий</th>
+<th>Ступень</th>
+<th>Что стоит</th>
+<th>Артикул</th>
+<th>Цена, ₽</th>
+<th>На 2 линии, ₽</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Базовый (в спецификации)</strong></td>
-<td>Valtec VT.082.N.05 (фильтр 300 мкм + редуктор 2–5 бар + манометр) + Гейзер Премьер 10SL 3/4" (50753) + картридж PP 5 — 10SL (28010)</td>
-<td>4 342 + 7 200 + 119 = 11 661 ₽</td>
-<td><strong>23 322 ₽</strong> (без запасных картриджей; +238 ₽ за 2 шт запаса)</td>
-<td>Компактно: фильтр, редуктор и манометр в одном корпусе; фильтр 300 мкм чистится вручную, без разборки корпуса редуктора — промывка через сливную пробку/снятие колбы (уточнить у продавца регламент)</td>
+<td>1. Грубая очистка 300 мкм</td>
+<td>Встроенный фильтр редуктора Valtec VT.082.N.05 (3/4", 2–5 бар, с манометром)</td>
+<td>VT.082.N.05</td>
+<td>4 342 × 2</td>
+<td>8 684</td>
 </tr>
 <tr>
-<td><strong>+ промывная ступень Valtec</strong></td>
-<td>Valtec VT.389.N.05 (3/4", каскад 1000/250 мкм, с манометром, промывка без разборки) <strong>перед</strong> VT.082.N.05 + Гейзер 50753 + PP 5</td>
-<td>2 842 + 11 661 = 14 503 ₽</td>
-<td><strong>29 006 ₽</strong></td>
-<td>«Самоочищающийся» промывной: повернул кран — слил грязь; встроенный фильтр 300 мкм в редукторе остаётся второй ступенью. Подходит для ХВС и ГВС</td>
+<td>2. Промывной 100 мкм, ХВС</td>
+<td>Honeywell FF06-3/4AA, 3/4", прямая промывка, холодная вода (до +40 °C)</td>
+<td>FF06-3/4AA</td>
+<td>6 500 × 1</td>
+<td>6 500</td>
 </tr>
 <tr>
-<td><strong>+ промывная ступень Honeywell</strong></td>
-<td>Honeywell FF06-3/4AA (ХВС, 100 мкм, прямая промывка) / FF06-3/4AAM (ГВС, горячая вода — цену уточнить) <strong>перед</strong> VT.082.N.05 + Гейзер 50753 + PP 5</td>
-<td>6 500 + 11 661 = 18 161 ₽</td>
-<td><strong>36 322 ₽</strong> (если AAM дороже — пересчитать)</td>
-<td>Немецкое качество, сетка 100 мкм; для ГВС нужна версия AAM</td>
+<td>2. Промывной 100 мкм, ГВС</td>
+<td>Honeywell FF06-3/4AAM, 3/4", прямая промывка, горячая вода</td>
+<td>FF06-3/4AAM</td>
+<td>9 500 × 1</td>
+<td>9 500</td>
 </tr>
 <tr>
-<td><strong>Замена VT.082.N.05 на Honeywell FK06</strong></td>
-<td>FK06-3/4AA (ХВС, 9 500 ₽) + FK06-3/4AAM (ГВС, 10 536 ₽) + 2 манометра M07M-A10 (3 841 ₽/шт) + Гейзер 2×(50753 + PP 5)</td>
-<td>ХВС: 9 500 + 3 841 + 7 319 = 20 660 ₽; ГВС: 10 536 + 3 841 + 7 319 = 21 696 ₽</td>
-<td><strong>42 356 ₽</strong></td>
-<td>Промывной фильтр 100 мкм + редуктор в одном корпусе; у FK06 нет манометра в базовой комплектации — нужен M07M-A10. Дороже базового на 19 034 ₽</td>
+<td>3. Магистральный 5 мкм</td>
+<td>Гейзер Премьер 10SL 3/4", нерж. сталь 304L</td>
+<td>50753</td>
+<td>7 200 × 2</td>
+<td>14 400</td>
 </tr>
 <tr>
-<td><strong>Автопромывка (обратная промывка), только ХВС</strong></td>
-<td>ХВС: Honeywell F76S-3/4AA (18 087 ₽) + привод Z11S-A (28 900 ₽) + реле DDS76-1/2 (45 468 ₽) + VT.082.N.05 + Гейзер 50753 + PP 5; ГВС — базовый состав</td>
-<td>ХВС: 18 087 + 28 900 + 45 468 + 4 342 + 7 200 + 119 = 104 116 ₽; ГВС: 11 661 ₽</td>
-<td><strong>115 777 ₽</strong> (ХВС с автопромывкой, ГВС базовый)</td>
-<td>Полный автомат по перепаду давления; нужен слив в канализацию и 230 В. F76S-3/4AA — только холодная вода; версия для ГВС F76S-3/4AAM стоит ~111 785 ₽ — на ГВС нецелесообразно</td>
-</tr>
-<tr>
-<td><strong>Тонкая очистка (входит в базовый)</strong></td>
-<td>Гейзер Премьер 10SL 3/4" (50753) + картридж PP 5 — 10SL (28010)</td>
-<td>7 319 ₽</td>
-<td>14 638 ₽</td>
-<td>Нерж. колба 304L, 4–95 °C, до 8 бар, 10–15 л/мин; картридж — расходник, брать с запасом 2–4 шт</td>
-</tr>
-<tr>
-<td><strong>Опционально (по анализу воды)</strong></td>
-<td>Угольный картридж (запах/хлор) или умягчающий (жёсткость) в колбу 10SL</td>
-<td>300–1 500 ₽</td>
-<td>600–3 000 ₽</td>
-<td>Надёжность системы не повышает; ставить только при реальной проблеме</td>
+<td>3. Картриджи</td>
+<td>Гейзер PP 5 — 10SL, 5 мкм (1 в корпус + 1 запас)</td>
+<td>28010</td>
+<td>119 × 4</td>
+<td>476</td>
 </tr>
 </tbody>
 </table></div>
-<p>Итог по фильтрам: базовый каскад — <strong>23 322 ₽</strong> на две линии (фильтр 300 мкм в составе VT.082.N.05 + PP 5 мкм). «Максимум без переплаты» — добавить промывной <strong>Valtec VT.389.N.05</strong> перед редуктором: <strong>29 006 ₽</strong> (+5 684 ₽). Промывная ступень Honeywell FF06 — <strong>36 322 ₽</strong> (+13 000 ₽). Автопромывка F76S + Z11S-A + DDS76 только на ХВС — <strong>115 777 ₽</strong> (+92 455 ₽ к базе); на ГВС дорогую F76S-3/4AAM обычно не ставят. Для автопромывки обязательно предусмотреть слив в канализацию рядом с узлом.</p>
+<p><strong>Итого по фильтрам и редукции:</strong> 8 684 + 6 500 + 9 500 + 14 400 + 476 = <strong>39 560 ₽</strong> на две линии.
+Без редуктора (только фильтры): 6 500 + 9 500 + 14 400 + 476 = <strong>30 876 ₽</strong>.</p>
+<p>Порядок по потоку: редуктор Valtec VT.082.N.05 (300 мкм + редуктор + манометр) → Honeywell FF06 (100 мкм) → Гейзер Премьер 10SL (5 мкм) → коллектор. При промывке FF06 нужен слив: предусмотреть гибкий шланг/воронку в канализацию или съёмную ёмкость. FF06-3/4AA — только ХВС (прозрачная чаша, до +40 °C), FF06-3/4AAM — ГВС; не перепутать при заказе. Под колбами Гейзер оставить ≥12–13 см снизу для замены картриджа.</p>
 <h2>9. Трубы, гофра и изоляция: сколько потребуется</h2>
 <div class="tbl-wrap"><table>
 <thead>
@@ -569,7 +572,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <p><strong>По площади и высоте — да, но компоновка плотная; главный ограничитель — глубина, а не размер люка.</strong></p>
 <ul>
 <li>Люк 600×1200 мм (Ш×В), полезный проём примерно 540×1140 мм. Плитка 60×120 см (керамогранит 9–12 мм) весит ~12–20 кг; вместе с рамой и клеем дверца потянет 30–45 кг — выбирать люк с запасом по нагрузке (у моделей заявлено от 30 до 300 кг) и с петлями под такой вес.</li>
-<li>Оборудование по площади: водонагреватель 225×470 мм, два фильтра Гейзер по Ø140×360 мм, два редуктора, два коллектора 194×61 мм, счётчики, краны и «Нептун» — суммарно ~0,33 м² при площади проёма 0,61 м². Примерная компоновка: в верхней зоне водонагреватель (225×470) слева, два фильтра рядом справа (2×140 = 280 мм по ширине, 360 мм по высоте), ниже — редукторы, счётчики, «Нептун», в нижней зоне — коллекторы; под фильтрами оставить свободными ≥1/3 высоты колбы (~12–13 см) для замены картриджа. Проверить эскиз в масштабе до заказа.</li>
+<li>Оборудование по площади: водонагреватель 225×470 мм, два фильтра Гейзер по Ø140×360 мм, два промывных Honeywell FF06 (110×180×80 мм каждый), два редуктора Valtec VT.082.N.05, два коллектора 194×61 мм, счётчики, краны и «Нептун» — суммарно ~0,35 м² при площади проёма 0,61 м². Примерная компоновка: в верхней зоне водонагреватель (225×470) слева, два фильтра Гейзер рядом справа (2×140 = 280 мм по ширине, 360 мм по высоте), ниже — промывные FF06, редукторы, счётчики, «Нептун», в нижней зоне — коллекторы; под колбами Гейзер оставить свободными ≥1/3 высоты колбы (~12–13 см) для замены картриджа. Рядом с промывными FF06 предусмотреть доступ для слива (гибкий шланг в канализацию или съёмная ёмкость). Проверить эскиз в масштабе до заказа.</li>
 <li><strong>60×120 — это проём под одну крупную плитку; у большинства бюджетных люков дверца меньше посадочного размера</strong> (например, Хаммер Стил 600×1200 — дверца 545×1145 мм), поэтому плитку на дверцу подрезают, а по контуру люка ложится шов. Если хочется цельную плитку 600×1200 без подрезки — брать модель «под плитку 600×1200» с проёмом ~610×1235 мм (например, Shagma 600×1200, 35 800 ₽). При раскладке швы плитки должны совпадать с контуром люка.</li>
 <li>Конфликт с инсталляцией: рама Grohe Rapid SL высотой 1130 мм, кнопка смыва на уровне ~100–110 см. Люк 120 см по высоте логично ставить <strong>выше кнопки</strong> (например, от 115 до 235 см — при потолке 2,5–2,7 м помещается) либо сбоку; если люк 120×60 (горизонтально) — проверить, не перекрывает ли он кнопку и унитаз.</li>
 <li>Открывание: дверца распашная/нажимная — предусмотреть, куда она откроется (не в унитаз и не в потолок), иначе обслуживать будет неудобно.</li>
@@ -603,6 +606,11 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <td>Гейзер Премьер 10SL 3/4" (50753)</td>
 <td>Ø140 × H 360–375; с подводками ~165–180</td>
 <td><strong>Самый глубокий элемент</strong> — важнее водонагревателя</td>
+</tr>
+<tr>
+<td>Промывные Honeywell FF06-3/4AA / AAM</td>
+<td>80–90 (габарит ~110×180–215×80–90)</td>
+<td>Компактнее Гейзера; при промывке нужен слив/ёмкость</td>
 </tr>
 <tr>
 <td>Stiebel Eltron HDB-E 18/21/24 Trend</td>
@@ -694,8 +702,7 @@ li.chk input{width:16px;height:16px;margin-top:3px;flex:0 0 auto;accent-color:#0
 <li><a href="https://santoros.ru/kran-sharovyj-so-sgonom-babochka-34-bugatti">Кран Bugatti Oregon 03220032, Santoros</a></li>
 <li><a href="https://lidertepla.ru/catalog/filtri/reduktory_davleniya/reduktory-davleniya-valtec/valtec-vt-082-n-05">Редуктор Valtec VT.082.N.05, Лидер Тепла</a></li>
 <li><a href="https://xcabel.ru/products/cable-ppgng-a-hf-5x6">Кабель ППГнг(А)-HF 5×6, xcabel</a>; <a href="https://www.mir-elektriki.ru/catalog/avtomatika/avtomaticheskie_vyklyuchateli/modulnye/avtomaticheskiy_vyklyuchatel_schneider_electric_acti_9_ic60n_3p_32a_c_6ka">автомат A9F79332, Мир электрики</a></li>
-<li><a href="https://moscow.petrovich.ru/product/614820">Valtec VT.389.N.05 (промывной фильтр), Петрович</a>; <a href="https://santekhpro.ru/catalog/santekhnika-inzhenernaya/zaporno-reguliruyushchaya-armatura/filtra/promyvnye-filtra/honeywell/filtr-tonkoy-ochistki-promyvnoy-ff06-3-4-aa-honeywell-braukmann-ff06-3-4aa-khonivel">Honeywell FF06-3/4AA, SantekhPro</a></li>
-<li><a href="https://santehmoskva.ru/filtr-dlya-vody-honeywell-s-reduktorom-fk-06-34-aa-30169.html">Honeywell FK06-3/4AA, СантехМосква</a>; <a href="https://shsl.ru/setchatyy-filtr-honeywell-f76s-3-4-aa">Honeywell F76S-3/4AA, shsl.ru</a>; <a href="https://rigaplast.ru/avtomat-promyva-z11s-a-honeywell">Honeywell Z11S-A, RigaPlast</a>; <a href="https://lunda.ru/catalog/category/c13328/product/rele-rt262a-danfoss_35576.html">реле DDS76-1/2, Lunda</a></li>
+<li><a href="https://santekhpro.ru/catalog/santekhnika-inzhenernaya/zaporno-reguliruyushchaya-armatura/filtra/promyvnye-filtra/honeywell/filtr-tonkoy-ochistki-promyvnoy-ff06-3-4-aa-honeywell-braukmann-ff06-3-4aa-khonivel">Honeywell FF06-3/4AA (ХВС, 100 мкм), SantekhPro</a>; <a href="https://santehmoskva.ru/filtr-dlya-vody-honeywell-ff-06-34-aam-30164.html">Honeywell FF06-3/4AAM (ГВС, 100 мкм), СантехМосква</a></li>
 <li><a href="https://www.vseinstrumenti.ru/product/kollektor-s-otsekayuschimi-kranami-valtec-1h3-vyhoda-evrokonus-3-4-vtc-580-ne-0603-1254984">Valtec VTc.580.NE.0603, ВсеИнструменты</a>; <a href="https://moscow.petrovich.ru/catalog/9833/valtec">Valtec VTc.560.N.0504, Петрович</a></li>
 <li><a href="https://www.etm.ru/cat/nn/6457665">Труба Valtec PEX-b 16×2,0 VP1620.3.100, ЭТМ</a>; <a href="https://www.etm.ru/catalog/G1101510_truby_iz_sshitogo_polietilena_pex-1596_valtec">PEX-b 20×2,0 VP2020.3.100, ЭТМ</a>; <a href="https://market.yandex.ru/search?text=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D1%82%D1%80%D1%83%D0%B1%D1%83%20%D0%B2%D0%B0%D0%BB%D1%82%D0%B5%D0%BA%20%D1%81%D1%88%D0%B8%D1%82%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B8%D1%8D%D1%82%D0%B8%D0%BB%D0%B5%D0%BD%2025">PEX-a 25×3,5 VA2535.3.C.050, ВсеИнструменты/Яндекс Маркет</a></li>
 <li><a href="https://lunda.ru/catalog/category/c1286/product/izolyaciya-energoflex-super_1839/item/1167718.html">Теплоизоляция Energoflex Super 25/20, Lunda</a>; <a href="https://master-water.ru/katalog/zashchita-trub/stout/gofra-zashchitnaya-dlya-trub/truba-gofrirovannaya-krasnaya-stout-25-mm-dlya-trub-diametrom-20-mm-50-m-buhta">гофра Stout 25 мм, Master Water</a>; <a href="https://www.etm.ru/catalog?searchValue=%D0%B3%D0%BE%D1%84%D1%80%D0%B0%2025">гофра 32 мм MVI, ЭТМ</a></li>
