@@ -42,9 +42,9 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
 </head>
 <body>
 <div class="page">
-  <div class="eyebrow">Покупки · ремонт 65 м² · обновлено 27.12.2026</div>
+  <div class="eyebrow">Покупки · ремонт 65 м² · обновлено 28.12.2026</div>
   <h1>Покупки и материалы</h1>
-  <p class="lede">Всё, что нужно купить, собрано в одном месте: электрика, вода, вентиляция, умный дом, отделка, кухня и мебель. Отмечайте купленное и вводите стоимость; итог автоматически попадает в бюджет на листе «Общий план».</p>
+  <p class="lede">Всё, что нужно купить, собрано в одном месте: базовый инструмент и СИЗ, электрика, вода, вентиляция, умный дом, отделка, кухня и мебель. Отмечайте купленное и вводите стоимость; итог автоматически попадает в бюджет на листе «Общий план».</p>
 
   <div class="tabs">
     <a class="tab" href="smeta.html">← Смета работ</a>
@@ -57,6 +57,39 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
     <div class="card"><span class="k">Куплено / отмечено</span><span class="v" id="buy-checked">0</span></div>
     <div class="card"><span class="k">Итого покупки</span><span class="v" id="buy-total">0 ₽</span></div>
   </div>
+
+  <section class="sec" data-section="tools">
+    <div class="sec-head"><span class="sec-num">0</span><h2>Базовый инструмент, СИЗ и уборка</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>✓</th><th>Что купить</th><th>Кол-во</th><th class="num">Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" data-check="t-gloves" checked></td><td>Рабочие перчатки (уже куплено)</td><td>2–3 пары</td><td class="num"><input class="cost buy-cost" data-buy="t-gloves" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-saw-lam" checked></td><td>Пила обушковая с мелким зубом для ламината (уже куплена)</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-saw-lam" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-respirator"></td><td>Респиратор P2/P3 с клапаном выдоха и запасными фильтрами</td><td>1 шт + фильтры</td><td class="num"><input class="cost buy-cost" data-buy="t-respirator" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-vacuum"></td><td>Строительный пылесос с фильтром HEPA (сухая уборка)</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-vacuum" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-vacuum-spares"></td><td>Мешки и сменные фильтры для строительного пылесоса (запас)</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-vacuum-spares" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-goggles"></td><td>Защитные очки (закрытые, с боковой защитой)</td><td>1–2 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-goggles" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-earpro"></td><td>Наушники или беруши для шумных работ</td><td>1 компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-earpro" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-measure"></td><td>Рулетка 5–8 м, угольник, карандаш, маркер</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-measure" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-level"></td><td>Уровень пузырьковый 60–80 см</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-level" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-laser"></td><td>Лазерный нивелир/дальномер (покупка или аренда)</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-laser" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-drill"></td><td>Шуруповёрт-дрель с набором бит и свёрел</td><td>1 компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-drill" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-handtools"></td><td>Ручной инструмент: молоток, отвёртки, пассатижи, нож, шестигранники</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-handtools" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-spatulas"></td><td>Шпатели, правило, кельма/тёрка</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-spatulas" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-rollers"></td><td>Валики, кисти, малярный лоток</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-rollers" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-cord"></td><td>Удлинитель/переноска 30–50 м с УЗО</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-cord" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-light"></td><td>Рабочий светильник или фонарь</td><td>1–2 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-light" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-ladder"></td><td>Стремянка (под потолки 2,5–2,7 м и шторы)</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-ladder" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-cleaning"></td><td>Уборочный инвентарь: ведро, совок, щётка, тряпки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="t-cleaning" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-knee"></td><td>Наколенники (для ламината, плитки и уборки)</td><td>1 пара</td><td class="num"><input class="cost buy-cost" data-buy="t-knee" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="t-firstaid"></td><td>Аптечка первой помощи</td><td>1 шт</td><td class="num"><input class="cost buy-cost" data-buy="t-firstaid" type="number" min="0" step="100" placeholder="—"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Перчатки и пила для ламината уже куплены — отмечено. Тяжёлый инструмент для вскрытия стяжки (перфоратор, штроборез) вынесен в раздел 2 как аренда/покупка; уточните, что уже есть у бригады, чтобы не покупать дубли. Строительный пылесос и СИЗ относятся к обязательным позициям.</div>
+    </div>
+    <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
+  </section>
 
   <section class="sec" data-section="electro">
     <div class="sec-head"><span class="sec-num">1</span><h2>Электрика и слаботочка</h2></div>
@@ -94,7 +127,7 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
           <tr><td><input type="checkbox" data-check="w-strainer"></td><td>Грязевик 100–500 мкм, редуктор с манометром, запорные краны/байпас</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-strainer" type="number" min="0" step="100" placeholder="—"></td></tr>
           <tr><td><input type="checkbox" data-check="w-pex"></td><td>Труба PEX в изоляции, фитинги, коллекторные шкафчики с люком</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-pex" type="number" min="0" step="100" placeholder="—"></td></tr>
           <tr><td><input type="checkbox" data-check="w-tools"></td><td>Инструмент/расходники для извлечения труб: перфоратор с пикой и лопаткой, штроборез/алмазный диск, лом, зубило, труборез</td><td>аренда/покупка</td><td class="num"><input class="cost buy-cost" data-buy="w-tools" type="number" min="0" step="100" placeholder="—"></td></tr>
-          <tr><td><input type="checkbox" data-check="w-dust"></td><td>Пылесос, мешки, плёнка, скотч, СИЗ (очки, респиратор P2, перчатки, наушники)</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-dust" type="number" min="0" step="100" placeholder="—"></td></tr>
+          <tr><td><input type="checkbox" data-check="w-dust"></td><td>Плёнка защитная, малярный скотч, мешки для мусора, одноразовые покрытия</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-dust" type="number" min="0" step="100" placeholder="—"></td></tr>
           <tr><td><input type="checkbox" data-check="w-repair"></td><td>Ремонтная смесь/стяжка, грунтовка, сетка, демпферная лента, заглушки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="w-repair" type="number" min="0" step="100" placeholder="—"></td></tr>
         </tbody>
       </table></div>
@@ -183,7 +216,7 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
     </div>
   </section>
 
-  <div class="foot"><span>Покупки и материалы · ремонт 65 м² · 27.12.2026</span><span>Смета работ — <a href="smeta.html">smeta.html</a></span></div>
+  <div class="foot"><span>Покупки и материалы · ремонт 65 м² · 28.12.2026</span><span>Смета работ — <a href="smeta.html">smeta.html</a></span></div>
 </div>
 
 <nav class="site-links" aria-label="Страницы проекта">
