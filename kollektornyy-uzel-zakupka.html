@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коллекторный узел ГВС/ХВС — спецификация закупки с артикулами</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#1f2937;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px}
+.hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:16px;padding:28px 28px 22px;margin-bottom:28px;box-shadow:0 8px 24px rgba(15,118,110,.22)}
+.hero h1{margin:0 0 8px;font-size:27px;line-height:1.25;font-weight:700}
+.hero p{margin:4px 0;opacity:.92;font-size:14.5px}
+h2{margin:38px 0 14px;font-size:22px;color:#0f172a;border-bottom:2px solid #d1e7e4;padding-bottom:8px}
+h3{margin:26px 0 10px;font-size:17.5px;color:#115e59}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+th{background:#e6f2f0;text-align:left;padding:9px 10px;font-weight:600;color:#0f3f3b;border-bottom:2px solid #b9dbd6}
+td{padding:8px 10px;border-bottom:1px solid #eef1f3;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+blockquote{margin:16px 0;padding:14px 18px;background:#fff7ed;border-left:4px solid #f59e0b}
+code{background:#eef2f5;padding:1px 6px;font:13px/1.4 "Cascadia Code",Consolas,monospace;color:#b91c1c}
+hr{border:0;border-top:1px solid #e0e6ea;margin:34px 0}
+strong{color:#0f172a}
+a{color:#0f766e;word-break:break-word}
+.tbl-wrap{overflow-x:auto}
+@media print{body{background:#fff}.wrap{max-width:none}.hero{box-shadow:none}h2{page-break-after:avoid}table{page-break-inside:auto;font-size:10px}tr{page-break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body><div class="wrap">
+<div class="hero"><h1>Коллекторный узел ГВС/ХВС — закупка по артикулам</h1><p>Hiterm / STOUT 4+4 · Гейзер Премьер 10SL · Honeywell D04FM · Нептун · Stiebel Eltron HDB-E</p><p>Цены проверены 28.12.2026 · Москва</p></div>
+<h1>Коллекторный узел ГВС/ХВС — спецификация закупки с артикулами</h1>
+<p><strong>Дата сбора цен:</strong> 28.12.2026. Цены — с открытых страниц магазинов и производителей; наличие и стоимость проверять при заказе (могут отличаться).</p>
+<h2>1. Что собрано и под какие условия</h2>
+<p>Узел — аналог примера на фото: две линии ввода (ХВС и ГВС), запорная арматура, защита от протечек, фильтры, счётчики, редукторы давления с манометрами, распределительные коллекторы с регулировкой, шкаф и проточный водонагреватель.</p>
+<p>Учтены условия вашего проекта:
+- коллекторы 4+4 отвода, один отвод ХВС — на УВП (устройство внутриквартирного пожаротушения);
+- фильтры тонкой очистки <strong>Гейзер Премьер 10SL 3/4"</strong> (нерж. колба 304L, картридж PP 5 мкм);
+- защита от протечек <strong>Нептун</strong> (в квартире уже есть; строка включена в список — если существующий комплект исправен и укомплектован, её не заказывать);
+- ввод в квартиру 380/220 В, 63 А, 3P (по электрощиту ЩК-1.9); существующая Гр.9 с бойлером — всего 2,7 кВт и кабель 3×2,5, поэтому проточный водонагреватель требует <strong>отдельной трёхфазной линии</strong>;
+- коллектор ставится в туалете над инсталляцией, в нише со шкафом и люком.</p>
+<p><strong>Примечание про Hiterm.</strong> В проекте указаны коллекторы Hiterm 3.LM.20 / 4.LM.20 — это заводские изделия HITERMBOX компании «Элита» (сайт <a href="https://hiterm.ru/hitermbox">hiterm.ru</a>), они изготавливаются под заказ и в рознице с артикулом не продаются. В спецификации ниже — розничный аналог <strong>STOUT SMB-6850-343404</strong> (регулируемый, 3/4", 4 отвода 3/4" «евроконус», цена и наличие на складе). Если принципиально Hiterm — запрашивайте КП у «Элиты» по модели 3.LM.20/4.LM.20.</p>
+<h2>2. Схема узла (по потоку, на каждой линии ХВС и ГВС)</h2>
+<p><code>стояк → кран шаровой → Нептун (кран с электроприводом) → фильтр грубой очистки (косой) → счётчик воды → обратный клапан → Гейзер Премьер 10SL (PP 5 мкм) → редуктор давления с манометром → коллектор (4 отвода) → евроконусы PEX 16/20 → точки; один отвод ХВС — на УВП</code></p>
+<p>Проточный водонагреватель подключается от узла ХВС (кран/фильтр — от линии после Гейзера) и выдаёт горячую воду на ГВС-коллектор или отдельную линию; точную схему подключения согласовать с монтажником по месту. В примере на фото водонагреватель стоит вертикально в шкафу.</p>
+<h2>3. Основная спецификация (артикулы, цены, суммы)</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Позиция</th>
+<th>Артикул</th>
+<th>Кол-во</th>
+<th>Цена, ₽</th>
+<th>Сумма, ₽</th>
+<th>Где купить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Кран шаровой Bugatti Oregon 3/4" со сгоном, ручка-бабочка (2 ввода + 1 УВП)</td>
+<td>03220032</td>
+<td>3</td>
+<td>850</td>
+<td>2 550</td>
+<td><a href="https://santoros.ru/kran-sharovyj-so-sgonom-babochka-34-bugatti">Santoros</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Система защиты от протечек Neptun Bugatti Base 3/4", 220 В (модуль + 2 крана Bugatti Pro + 3 датчика SW005)</td>
+<td>100035530800</td>
+<td>1</td>
+<td>15 500</td>
+<td>15 500</td>
+<td><a href="https://santehmoskva.ru/neptun-bugatti-base-34-220v-sistema-zaschity-ot-protechek-vody.html">СантехМосква</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Фильтр косой Valtec 3/4" ВР(г) × 3/4" ВР(г)</td>
+<td>VT.192.N.05</td>
+<td>2</td>
+<td>781</td>
+<td>1 562</td>
+<td><a href="https://moscow.petrovich.ru/product/143461">Петрович</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Счётчик холодной воды Бетар СХВ-15Д, Ду15, импульсный выход</td>
+<td>СХВ-15Д</td>
+<td>1</td>
+<td>1 390</td>
+<td>1 390</td>
+<td><a href="https://shopbetar.ru/catalog/bytovye_schetchiki_vody/530">ШопБетар</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Счётчик горячей воды Бетар СГВ-15Д, Ду15, импульсный выход</td>
+<td>СГВ-15Д</td>
+<td>1</td>
+<td>1 386</td>
+<td>1 386</td>
+<td><a href="https://betar-spb.ru/schetchiki-vodi-bitovie-sgv-15-d-s-fmp---shv-15-d-s-fmp.html">Бетар СПб</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Клапан обратный Valtec 3/4", латунный золотник</td>
+<td>VT.151.N.05</td>
+<td>2</td>
+<td>830</td>
+<td>1 660</td>
+<td><a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-3-4-latunnyj-zolotnik-valtec-vt-151-n-05-826371">ВсеИнструменты</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Корпус фильтра Гейзер Премьер 10SL 3/4", нерж. сталь 304L, для хол./гор. воды</td>
+<td>50753</td>
+<td>2</td>
+<td>7 200</td>
+<td>14 400</td>
+<td><a href="https://santehmoskva.ru/korpus-filtra-gejzer-premer-10sl-34.html">СантехМосква</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Картридж Гейзер PP 5 — 10SL, 5 мкм (1 в корпус + 1 запас)</td>
+<td>28010</td>
+<td>4</td>
+<td>119</td>
+<td>476</td>
+<td><a href="https://filterosmos.ru/catalog/products/30046">FilterOsmos</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Редуктор давления Honeywell/Resideo Braukmann D04FM-3/4A, 1,5–6 бар, с портом под манометр</td>
+<td>D04FM-3/4A</td>
+<td>2</td>
+<td>5 720</td>
+<td>11 440</td>
+<td><a href="https://honeywell-home.ru/reduktory-davleniya">Honeywell-home</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Манометр радиальный Honeywell M38K-A10, 0–10 бар, G1/4</td>
+<td>M38K-A10</td>
+<td>2</td>
+<td>1 950</td>
+<td>3 900</td>
+<td><a href="https://honeywell-home.ru/manometr-resideo-braukmann-honeywell-m38k-a10">Honeywell-home</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Коллектор регулирующий STOUT 3/4" ВР × 4 выхода 3/4" ЕК</td>
+<td>SMB-6850-343404</td>
+<td>2</td>
+<td>3 814</td>
+<td>7 628</td>
+<td><a href="https://teplohome.ru/catalog/kollektory/raspredelitelnye_kollektory/smb-6850-343404_stout_kollektor_reguliruyuschij_3-4_4_otvoda_3-4_ek_1007931">Теплохоум</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Евроконус Valtec для PEX 16×2,0 × 3/4"</td>
+<td>VT.4410.NVE.16</td>
+<td>4</td>
+<td>251</td>
+<td>1 004</td>
+<td><a href="https://petrovich.ru/product/614835">Петрович</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Евроконус Valtec для PEX 20×2,0 × 3/4"</td>
+<td>VT.4410.NVE.20</td>
+<td>4</td>
+<td>276</td>
+<td>1 104</td>
+<td><a href="https://petrovich.ru/product/614836">Петрович</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Ниппель Valtec 3/4" НР(ш) × 3/4" НР(ш), латунь никель</td>
+<td>VTr.582.N.0005</td>
+<td>6</td>
+<td>172</td>
+<td>1 032</td>
+<td><a href="https://moscow.petrovich.ru/product/143426">Петрович</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Тройник Valtec 3/4" ВР × ВР × ВР</td>
+<td>VTr.130.N.0005</td>
+<td>2</td>
+<td>526</td>
+<td>1 052</td>
+<td><a href="https://moscow.petrovich.ru/product/143389">Петрович</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Переходник Valtec 3/4" ВР(г) × 1/2" НР(ш) (подгонка счётчиков Ду15)</td>
+<td>VTr.592.N.0504</td>
+<td>4</td>
+<td>245</td>
+<td>980</td>
+<td><a href="https://www.vseinstrumenti.ru/product/perehodnik-3-4-h-1-2-vn-nar-valtec-vtr-592-n-0504-827219">ВсеИнструменты</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Заглушка латунная 3/4" НР</td>
+<td>VTr.583.N.0005</td>
+<td>2</td>
+<td>165</td>
+<td>330</td>
+<td><a href="https://www.f58.ru/catalog/fitingi_rezbovye_valtec">Флекси</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Шкаф коллекторный встраиваемый STOUT ШРВ-3, 8–10 выходов, 670×125×746 мм</td>
+<td>SCC-0002-000810</td>
+<td>1</td>
+<td>5 638</td>
+<td>5 638</td>
+<td><a href="https://rigaplast.ru/shkaf-raspredelitelnyy-vstroennyy-8-10-vykhoda-shrv-3-stout">RigaPlast</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Проточный водонагреватель Stiebel Eltron HDB-E 18/21/24 Trend, 380 В, 3 фазы, 18/21/24 кВт</td>
+<td>204209</td>
+<td>1</td>
+<td>71 100</td>
+<td>71 100</td>
+<td><a href="https://stiebel-eltron.ru/product/hdb-e-18-21-24">stiebel-eltron.ru</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Кабель ППГнг(А)-HF 5×6 (отдельная линия к водонагревателю; длина ориентировочно)</td>
+<td>по метражу</td>
+<td>15 м</td>
+<td>360</td>
+<td>5 400</td>
+<td><a href="https://xcabel.ru/products/cable-ppgng-a-hf-5x6">xcabel</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Автомат Schneider Electric Acti9 iC60N 3P 32A C, 6 кА</td>
+<td>A9F79332</td>
+<td>1</td>
+<td>3 443</td>
+<td>3 443</td>
+<td><a href="https://www.mir-elektriki.ru/catalog/avtomatika/avtomaticheskie_vyklyuchateli/modulnye/avtomaticheskiy_vyklyuchatel_schneider_electric_acti_9_ic60n_3p_32a_c_6ka">Мир электрики</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Итоги:</strong>
+- сантехническая часть узла (поз. 1–18): <strong>73 032 ₽</strong>;
+- водонагреватель с отдельной электрической линией (поз. 19–21): <strong>79 943 ₽</strong>;
+- <strong>всего: 152 975 ₽</strong>;
+- если существующий «Нептун» остаётся (поз. 2 не покупать): <strong>137 475 ₽</strong>.</p>
+<h2>4. Альтернативы и замены</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Что заменить</th>
+<th>Чем</th>
+<th>Цена</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Редуктор D04FM + манометр M38K + косой фильтр VT.192 (поз. 3, 9, 10)</td>
+<td>Редуктор Valtec VT.082.N.05, 3/4", 2–5 бар, поршневой, <strong>с фильтром 300 мкм и манометром</strong></td>
+<td>4 342 ₽/шт × 2 = 8 684 ₽</td>
+<td><a href="https://lidertepla.ru/catalog/filtri/reduktory_davleniya/reduktory-davleniya-valtec/valtec-vt-082-n-05">Лидер Тепла</a>. Вместо 16 902 ₽ — экономия <strong>8 218 ₽</strong>, итог <strong>144 757 ₽</strong> (или <strong>129 257 ₽</strong> без «Нептуна»). Уровень ниже Honeywell, но с манометром и фильтром в одном корпусе</td>
+</tr>
+<tr>
+<td>Водонагреватель HDB-E 18/21/24 Trend</td>
+<td>Stiebel Eltron <strong>DHE 18/21/24 SLi</strong> (арт. 227493), LCD, электронное управление, 380 В</td>
+<td>ориентир 69 850–89 000 ₽</td>
+<td><a href="https://shop-sanequip.ru/products/vodonagrevatel-stiebel-eltron-dhe-182124-sli.html">Shop-SanEquip</a>. Точнее держит температуру, но дороже и требует наличия</td>
+</tr>
+<tr>
+<td>Водонагреватель, если не выделить 32–40 А</td>
+<td>Stiebel Eltron <strong>DCE 11/13 H</strong> (380 В, 12,1 кВт)</td>
+<td>39 000 ₽</td>
+<td><a href="https://stiebel-eltron.ru/category/trjohfaznye_protochnye_vodonagrevateli">stiebel-eltron.ru</a>. Меньше горячей воды, только одна точка одновременно</td>
+</tr>
+<tr>
+<td>Коллекторы STOUT</td>
+<td>Hiterm 3.LM.20 / 4.LM.20 (проект)</td>
+<td>по КП «Элиты»</td>
+<td>Заказное изделие HITERMBOX, розничного артикула нет; запрос через <a href="https://hiterm.ru/hitermbox">hiterm.ru</a></td>
+</tr>
+<tr>
+<td>Фильтр косой VT.192</td>
+<td>Honeywell FF06-3/4AA промывной, 100 мкм</td>
+<td>6 500 ₽/шт</td>
+<td><a href="https://santekhpro.ru/catalog/santekhnika-inzhenernaya/zaporno-reguliruyushchaya-armatura/filtra/promyvnye-filtra/honeywell/filtr-tonkoy-ochistki-promyvnoy-ff06-3-4-aa-honeywell-braukmann-ff06-3-4aa-khonivel">SantekhPro</a>. Премиум-вариант грязевика</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Важные замечания перед закупкой</h2>
+<ol>
+<li><strong>Электрика для водонагревателя.</strong> HDB-E 18/21/24 Trend: 380 В, 3/PE, кабель 6 мм², аппараты 32/32/35 А (по паспорту на сайте Stiebel Eltron). Существующая Гр.9 (2,7 кВт, 3×2,5, C16) не подходит. Нужна отдельная трёхфазная линия от щита, автомат 3P и УЗО 30 мА (УЗО в список не включено — подбирает электрик по схеме щита, там уже есть дифавтоматы 30 мА). Ввод квартиры — 63 А 3P, запас должен оценить электрик: при одновременной работе варочной панели, духовки и водонагревателя нагрузка суммируется.</li>
+<li><strong>Счётчики.</strong> Бетар Ду15 — импульсные; для ввода 3/4" добавлены переходники (поз. 16). Пломбировку и ввод в учёт согласовать с УК. Комплект штуцеров/гаек заказать вместе со счётчиками.</li>
+<li><strong>«Нептун».</strong> В квартире уже установлена автономная защита; заказывать комплект Neptun Bugatti Base нужно только если хотите заменить на краны Bugatti Pro или существующий комплект неполный. Не дублировать краны другими приводами.</li>
+<li><strong>Коллекторы и УВП.</strong> Один из 4 выходов ХВС-коллектора отводится на УВП; на него предусмотрен кран (поз. 1). Если диаметр трубы УВП 1/2" — поставить переходник 3/4"×1/2" (из поз. 16 или докупить).</li>
+<li><strong>Евроконусы.</strong> В списке 4 шт 16 мм и 4 шт 20 мм — под фактические диаметры трасс (по проекту ответвления DN16 и DN20). Пересчитать по факту перед заказом.</li>
+<li><strong>Гейзер Премьер.</strong> Температура воды 4–95 °C, давление до 8 бар, производительность 10–15 л/мин. Картридж PP 5 мкм (28010) — расходник, взят с запасом.</li>
+<li><strong>Шкаф.</strong> ШРВ-3 встраиваемый 670×125×746 мм рассчитан на 8–10 выходов. Проверьте размеры ниши над инсталляцией и люк; если 746 мм по высоте не влезает — брать ШРВ-2 (6–7 выходов) или компоновать в нише по месту. В шкафу также разместить водонагреватель (габарит HDB-E 470×225×117 мм) — проверить глубину/высоту; при нехватке места водонагреватель ставят рядом или над инсталляцией.</li>
+<li><strong>Не входят в смету:</strong> трубы PEX и фитинги для перекладки трасс (используются существующие), вскрытие стяжки и перенос коллектора, опрессовка, монтаж, паста/лента/крепёж шкафа (ориентир 1 000–2 000 ₽), УЗО для водонагревателя, доставка.</li>
+<li><strong>Цены и наличие</strong> проверены 28.12.2026 по указанным страницам; в разных магазинах разброс: Geyser 50753 — от 7 200 до 11 490 ₽; STOUT SMB-6850-343404 — от 3 536 до 5 499 ₽; D04FM-3/4A — от 2 876 до 6 839 ₽. Берите там, где есть в наличии и дешевле.</li>
+</ol>
+<h2>6. Быстрый чек-лист закупки</h2>
+<ul>
+<li>[ ] Кран шаровой Bugatti Oregon 3/4" со сгоном (03220032) — 3 шт</li>
+<li>[ ] Neptun Bugatti Base 3/4" (100035530800) — 1 компл. (если не оставляете существующий)</li>
+<li>[ ] Фильтр косой Valtec 3/4" (VT.192.N.05) — 2 шт</li>
+<li>[ ] Счётчик Бетар СХВ-15Д — 1 шт; СГВ-15Д — 1 шт</li>
+<li>[ ] Обратный клапан Valtec 3/4" (VT.151.N.05) — 2 шт</li>
+<li>[ ] Гейзер Премьер 10SL 3/4" (50753) — 2 шт; картридж PP 5 10SL (28010) — 4 шт</li>
+<li>[ ] Редуктор Honeywell D04FM-3/4A — 2 шт; манометр M38K-A10 — 2 шт</li>
+<li>[ ] Коллектор STOUT SMB-6850-343404 — 2 шт</li>
+<li>[ ] Евроконусы Valtec VT.4410.NVE.16 — 4 шт; VT.4410.NVE.20 — 4 шт</li>
+<li>[ ] Ниппели VTr.582.N.0005 — 6 шт; тройники VTr.130.N.0005 — 2 шт; переходники VTr.592.N.0504 — 4 шт; заглушки VTr.583.N.0005 — 2 шт</li>
+<li>[ ] Шкаф STOUT ШРВ-3 (SCC-0002-000810) — 1 шт</li>
+<li>[ ] Водонагреватель Stiebel Eltron HDB-E 18/21/24 Trend (204209) — 1 шт</li>
+<li>[ ] Кабель ППГнг(А)-HF 5×6 — ~15 м; автомат Schneider Electric A9F79332 — 1 шт</li>
+<li>[ ] УЗО 30 мА, крепёж, уплотнения, монтажный комплект счётчиков — по месту</li>
+</ul>
+<h2>Источники (основные)</h2>
+<ul>
+<li><a href="https://hiterm.ru/hitermbox">Hiterm — коллекторные узлы HITERMBOX</a>, <a href="https://hiterm.ru/hitermbox-docs/brochure.pdf">брошюра HITERMBOX (PDF)</a></li>
+<li><a href="https://santehmoskva.ru/korpus-filtra-gejzer-premer-10sl-34.html">Гейзер Премьер 10SL 3/4" (50753), СантехМосква</a>, <a href="https://filterosmos.ru/catalog/products/30046">картридж 28010, FilterOsmos</a></li>
+<li><a href="https://honeywell-home.ru/reduktory-davleniya">Honeywell D04FM-3/4A, Honeywell-home</a>, <a href="https://honeywell-home.ru/manometr-resideo-braukmann-honeywell-m38k-a10">манометр M38K-A10</a></li>
+<li><a href="https://teplohome.ru/catalog/kollektory/raspredelitelnye_kollektory/smb-6850-343404_stout_kollektor_reguliruyuschij_3-4_4_otvoda_3-4_ek_1007931">STOUT SMB-6850-343404, Теплохоум</a></li>
+<li><a href="https://stiebel-eltron.ru/product/hdb-e-18-21-24">Stiebel Eltron HDB-E 18/21/24 Trend (арт. 204209)</a></li>
+<li><a href="https://santehmoskva.ru/neptun-bugatti-base-34-220v-sistema-zaschity-ot-protechek-vody.html">Neptun Bugatti Base 3/4", СантехМосква</a></li>
+<li><a href="https://shopbetar.ru/catalog/bytovye_schetchiki_vody/530">Счётчик Бетар СХВ-15Д, ShopBetar</a>, <a href="https://betar-spb.ru/schetchiki-vodi-bitovie-sgv-15-d-s-fmp---shv-15-d-s-fmp.html">СГВ-15Д, Бетар СПб</a></li>
+<li><a href="https://rigaplast.ru/shkaf-raspredelitelnyy-vstroennyy-8-10-vykhoda-shrv-3-stout">Коллекторный шкаф STOUT ШРВ-3 (SCC-0002-000810), RigaPlast</a></li>
+<li><a href="https://moscow.petrovich.ru/product/143461">Valtec VT.192.N.05, Петрович</a>; <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-3-4-latunnyj-zolotnik-valtec-vt-151-n-05-826371">VT.151.N.05, ВсеИнструменты</a></li>
+<li><a href="https://petrovich.ru/product/614835">Valtec VT.4410.NVE.16, Петрович</a>; <a href="https://petrovich.ru/product/614836">VT.4410.NVE.20, Петрович</a></li>
+<li><a href="https://moscow.petrovich.ru/product/143426">Ниппель VTr.582.N.0005, Петрович</a>; <a href="https://moscow.petrovich.ru/product/143389">тройник VTr.130.N.0005, Петрович</a>; <a href="https://www.vseinstrumenti.ru/product/perehodnik-3-4-h-1-2-vn-nar-valtec-vtr-592-n-0504-827219">переходник VTr.592.N.0504, ВсеИнструменты</a></li>
+<li><a href="https://santoros.ru/kran-sharovyj-so-sgonom-babochka-34-bugatti">Кран Bugatti Oregon 03220032, Santoros</a></li>
+<li><a href="https://lidertepla.ru/catalog/filtri/reduktory_davleniya/reduktory-davleniya-valtec/valtec-vt-082-n-05">Редуктор Valtec VT.082.N.05, Лидер Тепла</a></li>
+<li><a href="https://xcabel.ru/products/cable-ppgng-a-hf-5x6">Кабель ППГнг(А)-HF 5×6, xcabel</a>; <a href="https://www.mir-elektriki.ru/catalog/avtomatika/avtomaticheskie_vyklyuchateli/modulnye/avtomaticheskiy_vyklyuchatel_schneider_electric_acti_9_ic60n_3p_32a_c_6ka">автомат A9F79332, Мир электрики</a></li>
+</ul>
+</div>
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
+  <a href="index.html">Главная</a>
+  <a href="plan-remonta-kvartiry.html">Общий план</a>
+  <a href="gantt-remonta.html">График</a>
+  <a href="smeta.html">Смета</a>
+  <a href="purchases.html">Покупки</a>
+  <div class="site-group">Разделы</div>
+  <a href="electro-plan.html">Электроснабжение</a>
+  <a href="water-plan.html">Водоснабжение</a>
+  <a href="hvac-plan.html">Кондиционирование</a>
+  <a href="smart-home/index.html">Умный дом</a>
+  <div class="site-group">Материалы</div>
+  <a href="docs/index.html">Документы</a>
+  <a href="kollektornyy-uzel-zakupka.html" class="main">Закупка коллекторного узла</a>
+  <a href="perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
+  <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
+</body>
+</html>
