@@ -5,25 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кондиционирование — закупка воздуховодов и приточного узла</title>
 <style>
-:root{--bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;--line:#D1D9E0;--alarm:#B3261E;--soft:#F4F7FA;--ok:#0F766E;--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+:root{--bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;--line:#D1D9E0;--alarm:#B3261E;--soft:#F4F7FA;--ok:#0F766E;--warn:#8A4B08;--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
-.page{max-width:1120px;margin:0 auto;padding:42px 24px 60px}
+.page{max-width:1180px;margin:0 auto;padding:42px 24px 60px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 h1{font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.015em;margin:0 0 10px}
 h2{font-size:18px;margin:0;font-weight:650}
 h3{font-size:16px;margin:16px 0 8px;font-weight:650}
-.lede{color:var(--muted);max-width:82ch;margin:0 0 16px}
+.lede{color:var(--muted);max-width:86ch;margin:0 0 16px}
 .sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 18px;overflow:hidden}
 .sec-head{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
 .sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:2px 6px}
 .sec-body{padding:14px 18px 18px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);font-weight:600;white-space:nowrap}
 td.num,th.num{text-align:right;white-space:nowrap}
 tfoot td{font-weight:650;background:#F8FAFC}
+.chk{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
+.price{width:92px;padding:5px 6px;border:1px solid var(--line);border-radius:3px;font:13px var(--mono);text-align:right;background:#fff;color:var(--ink)}
+.price:focus{outline:2px solid #9FB6CC;outline-offset:1px}
+.sum{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.where a{font-size:12px}
+.totalbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;background:#0F766E;color:#fff;border-radius:6px;padding:14px 18px;margin:0 0 18px}
+.totalbar .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;font-family:var(--mono)}
+.totalbar b{font-size:22px;line-height:1.1}
+.totalbar .small{color:#DFF3EF;font-size:12px;max-width:46ch}
+.totalbar button{margin-left:auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:6px 10px;font:12px var(--sans);cursor:pointer}
+.totalbar button:hover{background:rgba(255,255,255,.12)}
 .note{margin:14px 0 0;padding:11px 13px;background:#F8FAFC;border-left:3px solid #B9C8D6;color:#4A5A68;font-size:13px}
 .note.warn{border-left-color:#D08A2E;background:#FFF8EE;color:#8A4B08}
 .note.ok{border-left-color:#0F766E;background:#F0FBF8;color:#115E59}
@@ -41,18 +52,26 @@ ul.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);
 .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 a{color:var(--accent)}
 @media(max-width:700px){.page{padding:28px 14px 48px}h1{font-size:26px}}
-@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links{display:none}.note,tr{break-inside:avoid}}
+@media print{body{background:#fff;font-size:10.5px}.page{max-width:none;padding:0}.site-links,.totalbar button{display:none}.note,tr{break-inside:avoid}input.price{border:none;width:70px}}
 </style>
 <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <div class="page">
-  <div class="eyebrow">Раздел 4.1.1 · кондиционирование · закупка · обновлено 28.12.2026</div>
+  <div class="eyebrow">Раздел 4.1.1 · кондиционирование · закупка · обновлено 29.12.2026</div>
   <h1>Закупка воздуховодов и приточного узла</h1>
-  <p class="lede">Спецификация по плану разводки из <a href="hvac-plan.html">раздела «Кондиционирование и вентиляция»</a>: прямоугольные воздуховоды высотой 125 мм для AVE-15HJFDL и AVE-09HJFDL, крепления, диффузоры/решётки, материалы пленум-бокса и трасса свежего воздуха к патрубкам Ø65. Длины — по масштабу плана (117,7 px/м), с округлением и запасом на резку; горизонтальные участки без опусков к потолку и гибких вставок.</p>
+  <p class="lede">Спецификация по плану разводки из <a href="hvac-plan.html">раздела «Кондиционирование и вентиляция»</a>: прямоугольные воздуховоды высотой 125 мм для AVE-15HJFDL и AVE-09HJFDL, крепления, диффузоры/решётки, материалы пленум-бокса и трасса свежего воздуха к патрубкам Ø65. Длины — по масштабу плана (117,7 px/м), с округлением и запасом; горизонтальные участки без опусков к потолку и гибких вставок.</p>
   <p><a href="hvac-plan.html">← Кондиционирование и вентиляция</a> · <a href="plan-remonta-kvartiry.html">Общий план</a> · <a href="docs/index.html">Документы</a></p>
 
-  <div class="note warn"><b>Цены не указаны.</b> Без счетов поставщиков любые суммы были бы выдуманными; здесь только состав, сечения и количество. Перед заказом замерить трассы и запотолочное пространство по месту: план условный, длины округлены, часть материалов пленум-бокса зависит от его фактических габаритов.</div>
+  <div class="totalbar">
+    <div><div class="k">Основная закупка — ориентир</div><b id="hvac-total">— ₽</b></div>
+    <div><div class="k">Опции (не в итоге)</div><b id="hvac-opt-total" style="font-size:17px">0 ₽</b></div>
+    <div><div class="k">Отмечено куплено</div><b><span id="hvac-checked">0</span> / <span id="hvac-count">0</span></b></div>
+    <div class="small">Цены ориентировочные (открытые каталоги, 29.12.2026), не оферта. Итог автоматически записывается в общий бюджет («Покупки», ключ hvac-procurement).</div>
+    <button type="button" id="hvac-reset">Сбросить цены и отметки</button>
+  </div>
+
+  <div class="note warn"><b>Как пользоваться.</b> Отмечайте купленное галочками; цены можно менять в поле «Цена за ед.» — суммы по строкам, разделам и итог пересчитываются сразу и сохраняются в браузере. Ссылки «Где купить» ведут в каталоги/поиск магазинов для ориентира; наличие и артикул проверять при заказе. Длины и материалы пленум-бокса уточнить после замеров по месту.</div>
 
   <section class="sec">
     <div class="sec-head"><span class="sec-num">1</span><h2>Расчётные длины по плану</h2></div>
@@ -63,20 +82,19 @@ a{color:var(--accent)}
         <tbody>
           <tr><td>AVE-15 — подача</td><td>300×125</td><td class="num">3,7</td><td class="num">—</td><td>От лицевой грани блока до диффузора 400×150 в зоне 9.7/9.4</td></tr>
           <tr><td>AVE-15 — обратка</td><td>300×125</td><td class="num">5,9</td><td class="num">—</td><td>Из холла 9.8 / коридора 9.3 в заднюю грань блока</td></tr>
-          <tr><td><b>Итого 300×125</b></td><td>300×125</td><td class="num"><b>9,6</b></td><td class="num"><b>10,5–11,0</b></td><td>Можно заказывать секциями по 1,25–2,0 м</td></tr>
-          <tr><td>AVE-09 — подача 9.2 (к окну №8)</td><td>160×125</td><td class="num">5,9</td><td class="num">—</td><td>Трасса по верху, вниз у окна №8; без пересечения бетонной колонны</td></tr>
+          <tr><td><b>Итого 300×125</b></td><td>300×125</td><td class="num"><b>9,6</b></td><td class="num"><b>10,5–11,0</b></td><td>Секции по 1,25–2,0 м</td></tr>
+          <tr><td>AVE-09 — подача 9.2 (к окну №8)</td><td>160×125</td><td class="num">5,9</td><td class="num">—</td><td>Трасса по верху, вниз у окна №8; обходит бетонную колонну</td></tr>
           <tr><td>AVE-09 — обратка 9.2 (в глубине комнаты)</td><td>160×125</td><td class="num">2,3</td><td class="num">—</td><td>От блока до решётки в 9.2</td></tr>
           <tr><td><b>Итого 160×125</b></td><td>160×125</td><td class="num"><b>8,2</b></td><td class="num"><b>9,0–9,5</b></td><td></td></tr>
           <tr><td>AVE-09 — подача 9.1 (к окнам №9/№10)</td><td>125×125</td><td class="num">4,9</td><td class="num">—</td><td>В приоконную зону, между окнами, ~1 м от остекления</td></tr>
           <tr><td>AVE-09 — обратка 9.1 (в глубине комнаты)</td><td>125×125</td><td class="num">1,0</td><td class="num">—</td><td>Короткая ветвь от блока</td></tr>
           <tr><td><b>Итого 125×125</b></td><td>125×125</td><td class="num"><b>5,9</b></td><td class="num"><b>6,5–6,8</b></td><td></td></tr>
-          <tr><td>Опционально: 2-й приточный диффузор в коридор 9.3 / холл 9.8</td><td>200×125</td><td class="num">~3,0</td><td class="num">~3,5</td><td><span class="tag opt">опция</span> В основной заказ не включено; решать после проверки перетока</td></tr>
           <tr><td>Свежий воздух: пленум-бокс → патрубки Ø65 блоков</td><td>100×150</td><td class="num">~5,0–6,0</td><td class="num">7,0</td><td>Трасса на плане не прорисована; ориентир 2×2,5–3,0 м. Замерить до заказа</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="3">Прямые воздуховоды кондиционеров (без опции и притока)</td><td class="num">≈ 23,7 м</td><td>С запасом — ориентировочно 26–28 м</td></tr></tfoot>
+        <tfoot><tr><td colspan="3">Прямые воздуховоды кондиционеров</td><td class="num">≈ 23,7 м</td><td>С запасом — ориентировочно 26–28 м</td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Длины даны по осевой линии плана, без опусков к поточным диффузорам/решёткам и без гибких вставок. Отдельно учтены переходы/отводы ниже. Если изменится положение пленум-бокса или решёток, пересчитать до заказа.</p>
+      <p class="note">Длины даны по осевой линии плана, без опусков к потолочным диффузорам/решёткам и без гибких вставок. Отдельно учтены переходы/отводы ниже.</p>
     </div>
   </section>
 
@@ -84,31 +102,30 @@ a{color:var(--accent)}
     <div class="sec-head"><span class="sec-num">2</span><h2>Воздуховоды и фитинги</h2></div>
     <div class="sec-body">
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Позиция</th><th>Размер / сечение</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Позиция</th><th>Размер / сечение</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Воздуховод прямоугольный оцинкованный</td><td>300×125 мм</td><td class="num">10,5–11 м</td><td>Оцинкованная сталь, герметичные фланцы/ниппель; секции по месту</td></tr>
-          <tr><td>2</td><td>Воздуховод прямоугольный оцинкованный</td><td>160×125 мм</td><td class="num">9,0–9,5 м</td><td>То же</td></tr>
-          <tr><td>3</td><td>Воздуховод прямоугольный оцинкованный</td><td>125×125 мм</td><td class="num">6,5–6,8 м</td><td>То же</td></tr>
-          <tr><td>4</td><td>Воздуховод прямоугольный оцинкованный для притока</td><td>100×150 мм</td><td class="num">7 м</td><td>От пленум-бокса к двум блокам; утеплить</td></tr>
-          <tr><td>5</td><td>Воздуховод приточный фасадный</td><td>60×100 мм</td><td class="num">1–2 м</td><td>Если приток идёт через фасадный канал застройщика; уточнить наличие/длину</td></tr>
-          <tr><td>6</td><td>Отвод 90° прямоугольный</td><td>300×125 мм</td><td class="num">4 шт</td><td>По 2 поворота на подаче и обратке AVE-15</td></tr>
-          <tr><td>7</td><td>Отвод 90° прямоугольный</td><td>160×125 мм</td><td class="num">3 шт</td><td>2 на подаче 9.2, 1 на обратке 9.2</td></tr>
-          <tr><td>8</td><td>Отвод 90° прямоугольный</td><td>125×125 мм</td><td class="num">4 шт</td><td>4 поворота на подаче 9.1; обратка 9.1 прямая</td></tr>
-          <tr><td>9</td><td>Отвод 90° прямоугольный</td><td>100×150 мм</td><td class="num">3–4 шт</td><td>Ориентир; уточнить после разметки трассы притока</td></tr>
-          <tr><td>10</td><td>Переход с выхода AVE-15 (подача)</td><td>752×132 → 300×125 мм</td><td class="num">1 шт</td><td>По заводскому проёму 751,6×131,5 мм</td></tr>
-          <tr><td>11</td><td>Переход со входа AVE-15 (обратка)</td><td>784×158 → 300×125 мм</td><td class="num">1 шт</td><td>По проёму 784,4×158,4 мм; вход низ/зад</td></tr>
-          <tr><td>12</td><td>Переходник-разветвитель на выходе AVE-09 (подача)</td><td>541×132 → 125×125 + 160×125 мм</td><td class="num">1 шт</td><td>Две отдельные ветви от одного проёма 540,6×131,5 мм</td></tr>
-          <tr><td>13</td><td>Переходник-разветвитель на входе AVE-09 (обратка)</td><td>573×158 → 125×125 + 160×125 мм</td><td class="num">1 шт</td><td>Две ветви от проёма 573,4×158,4 мм</td></tr>
-          <tr><td>14</td><td>Гибкая вставка (полотняная/вибровставка) к блоку</td><td>По фланцу блока</td><td class="num">4 компл.</td><td>По одному на подачу/обратку каждого блока; для 09 — с учётом разветвителя</td></tr>
-          <tr><td>15</td><td>Патрубок/гибкая вставка под шейку диффузора/решётки</td><td>По шейке диффузора</td><td class="num">6 шт</td><td>5 основных точек + 1 опциональная; размер после выбора решёток</td></tr>
-          <tr><td>16</td><td>Переходник на патрубок свежего воздуха</td><td>100×150 → Ø65 мм</td><td class="num">2 шт</td><td>По одному на AVE-09 и AVE-15</td></tr>
-          <tr><td>17</td><td>Заглушка торцевая (временная, для продувки/проверки)</td><td>300×125, 160×125, 125×125</td><td class="num">по 1 шт</td><td>Не для постоянной работы; можно сделать из обрезков</td></tr>
-          <tr><td>18</td><td>Тройники/крестовины</td><td>—</td><td class="num">0</td><td>В текущей схеме разветвление только через переходники у блоков, классические тройники не нужны</td></tr>
+          <tr data-row data-id="d1" data-qty="11"><td><input type="checkbox" class="chk" data-id="d1"></td><td>1</td><td>Воздуховод прямоугольный оцинкованный</td><td>300×125 мм</td><td class="num">10,5–11 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d2" data-qty="9.5"><td><input type="checkbox" class="chk" data-id="d2"></td><td>2</td><td>Воздуховод прямоугольный оцинкованный</td><td>160×125 мм</td><td class="num">9,0–9,5 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="850" data-default="850"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d3" data-qty="6.8"><td><input type="checkbox" class="chk" data-id="d3"></td><td>3</td><td>Воздуховод прямоугольный оцинкованный</td><td>125×125 мм</td><td class="num">6,5–6,8 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="700" data-default="700"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d4" data-qty="7"><td><input type="checkbox" class="chk" data-id="d4"></td><td>4</td><td>Воздуховод оцинкованный для притока</td><td>100×150 мм</td><td class="num">7 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="650" data-default="650"></td><td class="num sum"></td><td class="where"><a href="https://petrovich.ru/catalog/19509" target="_blank" rel="noopener">Петрович</a></td></tr>
+          <tr data-row data-id="d5" data-qty="1.5"><td><input type="checkbox" class="chk" data-id="d5"></td><td>5</td><td>Воздуховод фасадного канала</td><td>60×100 мм</td><td class="num">1–2 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="450" data-default="450"></td><td class="num sum"></td><td class="where"><a href="https://petrovich.ru/catalog/19509" target="_blank" rel="noopener">Петрович</a></td></tr>
+          <tr data-row data-id="d6" data-qty="4"><td><input type="checkbox" class="chk" data-id="d6"></td><td>6</td><td>Отвод 90° прямоугольный</td><td>300×125 мм</td><td class="num">4 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="1500" data-default="1500"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d7" data-qty="3"><td><input type="checkbox" class="chk" data-id="d7"></td><td>7</td><td>Отвод 90° прямоугольный</td><td>160×125 мм</td><td class="num">3 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="900" data-default="900"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d8" data-qty="4"><td><input type="checkbox" class="chk" data-id="d8"></td><td>8</td><td>Отвод 90° прямоугольный</td><td>125×125 мм</td><td class="num">4 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="700" data-default="700"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d9" data-qty="4"><td><input type="checkbox" class="chk" data-id="d9"></td><td>9</td><td>Отвод 90° прямоугольный</td><td>100×150 мм</td><td class="num">3–4 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="700" data-default="700"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="d10" data-qty="1"><td><input type="checkbox" class="chk" data-id="d10"></td><td>10</td><td>Переход с выхода AVE-15 (подача)</td><td>752×132 → 300×125 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="2500" data-default="2500"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша (фасонка)</a></td></tr>
+          <tr data-row data-id="d11" data-qty="1"><td><input type="checkbox" class="chk" data-id="d11"></td><td>11</td><td>Переход со входа AVE-15 (обратка)</td><td>784×158 → 300×125 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="2700" data-default="2700"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша (фасонка)</a></td></tr>
+          <tr data-row data-id="d12" data-qty="1"><td><input type="checkbox" class="chk" data-id="d12"></td><td>12</td><td>Переходник-разветвитель на выходе AVE-09 (подача)</td><td>541×132 → 125×125 + 160×125 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="4500" data-default="4500"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша (фасонка)</a></td></tr>
+          <tr data-row data-id="d13" data-qty="1"><td><input type="checkbox" class="chk" data-id="d13"></td><td>13</td><td>Переходник-разветвитель на входе AVE-09 (обратка)</td><td>573×158 → 125×125 + 160×125 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="4500" data-default="4500"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша (фасонка)</a></td></tr>
+          <tr data-row data-id="d14" data-qty="4"><td><input type="checkbox" class="chk" data-id="d14"></td><td>14</td><td>Гибкая вставка (полотняная/вибровставка) к блоку</td><td>По фланцу блока</td><td class="num">4 компл.</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=гибкая%20вставка%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="d15" data-qty="6"><td><input type="checkbox" class="chk" data-id="d15"></td><td>15</td><td>Патрубок/гибкая вставка под шейку диффузора/решётки</td><td>По шейке диффузора</td><td class="num">6 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="600" data-default="600"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=гибкий%20патрубок%20для%20диффузора" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="d16" data-qty="3"><td><input type="checkbox" class="chk" data-id="d16"></td><td>16</td><td>Заглушка торцевая временная (продувка/проверка)</td><td>300×125, 160×125, 125×125</td><td class="num">по 1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="400" data-default="400"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Толщину оцинкованной стали и тип соединений (фланец/ниппель) уточнить у изготовителя под диаметры/сечения; для высоты 125 мм обычно 0,5–0,7 мм. Все стыки — с герметиком/алюминиевой лентой.</p>
+      <p class="note">Толщину оцинкованной стали и тип соединений (фланец/ниппель) уточнить у изготовителя. Переходник на патрубок свежего воздуха Ø65 учтён в разделе 7.</p>
     </div>
   </section>
 
@@ -116,18 +133,18 @@ a{color:var(--accent)}
     <div class="sec-head"><span class="sec-num">3</span><h2>Диффузоры и решётки</h2></div>
     <div class="sec-body">
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Позиция</th><th>Размер</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Позиция</th><th>Размер</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Диффузор приточный потолочный/щелевой с регулируемой заслонкой</td><td>400×150 мм</td><td class="num">1 шт</td><td>AVE-15, зона 9.7/9.4</td></tr>
-          <tr><td>2</td><td>Диффузор приточный потолочный/щелевой с регулируемой заслонкой</td><td>300×150 мм</td><td class="num">2 шт</td><td>AVE-09: 9.1 (к окнам №9/№10) и 9.2 (к окну №8)</td></tr>
-          <tr><td>3</td><td>Диффузор приточный (опционально)</td><td>300×150 мм</td><td class="num">1 шт</td><td><span class="tag opt">опция</span> 2-й диффузор в коридор 9.3 / холл 9.8</td></tr>
-          <tr><td>4</td><td>Решётка обратная с регулируемой заслонкой</td><td>400×150 мм</td><td class="num">1 шт</td><td>AVE-15, холл 9.8 / коридор 9.3</td></tr>
-          <tr><td>5</td><td>Решётка обратная с регулируемой заслонкой</td><td>350×150 мм</td><td class="num">2 шт</td><td>AVE-09, в глубине комнат 9.1 и 9.2</td></tr>
+          <tr data-row data-id="e1" data-qty="1"><td><input type="checkbox" class="chk" data-id="e1"></td><td>1</td><td>Диффузор приточный потолочный/щелевой с регулируемой заслонкой</td><td>400×150 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="2160" data-default="2160"></td><td class="num sum"></td><td class="where"><a href="https://www.texsfera.ru/product/ventilyatsionnaya-reshetka-amn-400h150" target="_blank" rel="noopener">Техносфера</a></td></tr>
+          <tr data-row data-id="e2" data-qty="2"><td><input type="checkbox" class="chk" data-id="e2"></td><td>2</td><td>Диффузор приточный потолочный/щелевой с регулируемой заслонкой</td><td>300×150 мм</td><td class="num">2 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="800" data-default="800"></td><td class="num sum"></td><td class="where"><a href="https://xn--80aumghe.xn--p1acf/product/reshetki-s-povorotnymi-zhalyuzi-amn-300x150" target="_blank" rel="noopener">Арктос</a></td></tr>
+          <tr data-row data-id="e3" data-qty="1"><td><input type="checkbox" class="chk" data-id="e3"></td><td>3</td><td>Решётка обратная с регулируемой заслонкой</td><td>400×150 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="2160" data-default="2160"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/rag-reshetki-ventilyatsionnye-s-gorizontalnymi-zhalyuzi/product/rag-400h150-reshetka-s-gorizontalnymi-zhalyuzi" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="e4" data-qty="2"><td><input type="checkbox" class="chk" data-id="e4"></td><td>4</td><td>Решётка обратная с регулируемой заслонкой</td><td>350×150 мм</td><td class="num">2 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="1700" data-default="1700"></td><td class="num sum"></td><td class="where"><a href="https://moscow.petrovich.ru/catalog/1421" target="_blank" rel="noopener">Петрович</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Тип (пластик/алюминий, вихревой/щелевой/жалюзийный) выбрать по потолку и дизайну; проверить живое сечение и уровень шума (ориентир 2–3 м/с, в спальнях тише). Для обратных решёток 9.1/9.2 предусмотреть доступ и съёмную рамку; при желании — фильтр грубой очистки в решётке, тогда обслуживание проще.</p>
+      <p class="note">Тип (пластик/алюминий, вихревой/щелевой/жалюзийный) выбрать по потолку и дизайну; проверить живое сечение и шум (ориентир 2–3 м/с, в спальнях тише). Опциональный 2-й диффузор вынесен в раздел «Опции».</p>
     </div>
   </section>
 
@@ -135,69 +152,69 @@ a{color:var(--accent)}
     <div class="sec-head"><span class="sec-num">4</span><h2>Крепление внутренних блоков</h2></div>
     <div class="sec-body">
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Шпилька резьбовая (подвес блоков)</td><td>M10 или W3/8</td><td class="num">8 шт</td><td>По 4 на блок (руководство: 4-M10/W3/8); длина по месту с учётом опуска и зазора ~50 мм над корпусом</td></tr>
-          <tr><td>2</td><td>Гайка M10</td><td>M10</td><td class="num">16 шт</td><td>По 8 на блок по руководству</td></tr>
-          <tr><td>3</td><td>Шайба M10</td><td>M10</td><td class="num">16 шт</td><td>По 8 на блок; лучше увеличенные/вибростойкие</td></tr>
-          <tr><td>4</td><td>Анкер для крепления шпильки к перекрытию</td><td>M10</td><td class="num">8 шт</td><td>Тип по основанию (бетон); запас 1–2 шт</td></tr>
-          <tr><td>5</td><td>Виброизолирующая прокладка/шайба под опору</td><td>По шпильке</td><td class="num">8–16 шт</td><td>Рекомендуется для снижения вибрации и шума</td></tr>
+          <tr data-row data-id="f1" data-qty="8"><td><input type="checkbox" class="chk" data-id="f1"></td><td>1</td><td>Шпилька резьбовая (подвес блоков)</td><td>M10 или W3/8</td><td class="num">8 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="300" data-default="300"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=шпилька%20резьбовая%20м10" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="f2" data-qty="16"><td><input type="checkbox" class="chk" data-id="f2"></td><td>2</td><td>Гайка M10</td><td>M10</td><td class="num">16 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="20" data-default="20"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=гайка%20м10" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="f3" data-qty="16"><td><input type="checkbox" class="chk" data-id="f3"></td><td>3</td><td>Шайба M10</td><td>M10</td><td class="num">16 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="10" data-default="10"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=шайба%20м10" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="f4" data-qty="8"><td><input type="checkbox" class="chk" data-id="f4"></td><td>4</td><td>Анкер для крепления шпильки к перекрытию</td><td>M10</td><td class="num">8 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="100" data-default="100"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=анкер%20м10%20бетон" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="f5" data-qty="16"><td><input type="checkbox" class="chk" data-id="f5"></td><td>5</td><td>Виброизолирующая прокладка/шайба под опору</td><td>По шпильке</td><td class="num">8–16 шт</td><td class="num"><input class="price" type="number" min="0" step="5" value="50" data-default="50"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=виброизолятор%20для%20шпильки" target="_blank" rel="noopener">Ozon</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Блоки подвешиваются на 4 шпильки каждый. Верхний зазор от корпуса до потолка — ориентировочно 50 мм (по Fig. 4.6 руководства); точную длину шпилек определить после замера опуска потолка.</p>
+      <p class="note">Блоки подвешиваются на 4 шпильки каждый. Верхний зазор от корпуса до потолка — ориентировочно 50 мм (Fig. 4.6 руководства); длину шпилек уточнить после замера опуска потолка.</p>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-head"><span class="sec-num">5</span><h2>Крепление воздуховодов</h2></div>
     <div class="sec-body">
-      <p class="small">Ориентир: подвесы через 1,0–1,5 м по длине; всего прямых участков с притоком ≈ 31 м, плюс повороты. При шаге ~1,2 м получается около 26–30 точек подвеса; на каждую точку — 2 шпильки/анкера и перекладина.</p>
+      <p class="small">Ориентир: подвесы через 1,0–1,5 м; всего с притоком ≈ 31 м, плюс повороты — около 26–30 точек подвеса. В расчёте принято 30 точек.</p>
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во (ориентир)</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Шпилька резьбовая для подвеса воздуховодов</td><td>M8 (или M10)</td><td class="num">60 шт</td><td>30 точек × 2 шпильки; длина по месту (ориентир 300–500 мм)</td></tr>
-          <tr><td>2</td><td>Анкер/дюбель для крепления подвесов</td><td>M8</td><td class="num">60 шт</td><td>По основанию перекрытия; запас 10 %</td></tr>
-          <tr><td>3</td><td>Траверса/монтажный профиль/планка под короб</td><td>По ширине 125 мм + запас</td><td class="num">30 шт</td><td>Или две перфополосы/уголка на точку; уточнить по месту</td></tr>
-          <tr><td>4</td><td>Гайки M8</td><td>M8</td><td class="num">120 шт</td><td>2 на каждую шпильку; запас 10 %</td></tr>
-          <tr><td>5</td><td>Шайбы M8</td><td>M8</td><td class="num">120 шт</td><td>То же</td></tr>
-          <tr><td>6</td><td>Хомуты/саморезы для крепления короба к траверсе</td><td>—</td><td class="num">60–90 шт</td><td>Или перфолента/стяжки по месту</td></tr>
-          <tr><td>7</td><td>Уголок/подвес для решёток и диффузоров</td><td>—</td><td class="num">6 компл.</td><td>По 1 на каждый основной диффузор/решётку; крепёж обычно в комплекте</td></tr>
+          <tr data-row data-id="g1" data-qty="60"><td><input type="checkbox" class="chk" data-id="g1"></td><td>1</td><td>Шпилька резьбовая для подвеса воздуховодов</td><td>M8 (или M10)</td><td class="num">60 шт</td><td class="num"><input class="price" type="number" min="0" step="5" value="150" data-default="150"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=шпилька%20резьбовая%20м8" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g2" data-qty="60"><td><input type="checkbox" class="chk" data-id="g2"></td><td>2</td><td>Анкер/дюбель для крепления подвесов</td><td>M8</td><td class="num">60 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="35" data-default="35"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=анкер%20м8" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g3" data-qty="30"><td><input type="checkbox" class="chk" data-id="g3"></td><td>3</td><td>Траверса/монтажный профиль/планка под короб</td><td>По ширине 125 мм + запас</td><td class="num">30 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="200" data-default="200"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=монтажный%20профиль%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g4" data-qty="120"><td><input type="checkbox" class="chk" data-id="g4"></td><td>4</td><td>Гайки M8</td><td>M8</td><td class="num">120 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="10" data-default="10"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=гайка%20м8" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g5" data-qty="120"><td><input type="checkbox" class="chk" data-id="g5"></td><td>5</td><td>Шайбы M8</td><td>M8</td><td class="num">120 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="5" data-default="5"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=шайба%20м8" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g6" data-qty="90"><td><input type="checkbox" class="chk" data-id="g6"></td><td>6</td><td>Хомуты/саморезы для крепления короба к траверсе</td><td>—</td><td class="num">60–90 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="15" data-default="15"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=саморезы%20по%20металлу%20с%20прессшайбой" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="g7" data-qty="6"><td><input type="checkbox" class="chk" data-id="g7"></td><td>7</td><td>Крепёж/уголок для решёток и диффузоров</td><td>—</td><td class="num">6 компл.</td><td class="num"><input class="price" type="number" min="0" step="10" value="300" data-default="300"></td><td class="num sum"></td><td class="where"><a href="https://moscow.petrovich.ru/catalog/1421" target="_blank" rel="noopener">Петрович</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note warn">Количество подвесов уточнить после разметки: у поворотов, переходов и решёток ставят дополнительные точки. Шпильки не должны упираться в изоляцию; короб крепить так, чтобы не сдавливать 125-мм высоту.</p>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-head"><span class="sec-num">6</span><h2>Пленум-бокс притока</h2></div>
     <div class="sec-body">
-      <p class="small">Пленум-бокс — утеплённая камера внутренней разводки притока в углу/пилоне; выполняет собственник. Габариты по месту не зафиксированы — количество материалов ориентировочное, уточнить после замера.</p>
+      <p class="small">Габариты короба по месту не зафиксированы — количество ориентировочное. Внутрь ничего не ставить, если в проекте ОВ нет клапана/фильтра/вентилятора/шумоглушителя.</p>
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Что купить</th><th>Размер / характеристика</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Размер / характеристика</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>ГКЛВ (влагостойкий гипсокартон) для обшивки/зашивки</td><td>12,5 мм, лист 1200×2000/2500</td><td class="num">1–2 листа</td><td>Ориентир 2–3 м² обшивки; размеры короба уточнить</td></tr>
-          <tr><td>2</td><td>Профиль направляющий/стоечный для каркаса и усиленной рамки</td><td>50 или 75 мм</td><td class="num">6–8 шт</td><td>Плюс перфорированный уголок/пластина для углов</td></tr>
-          <tr><td>3</td><td>Саморезы по металлу/ГКЛ</td><td>3,5×25/3,5×35 мм</td><td class="num">1 упак. (200 шт)</td><td>Для каркаса и обшивки</td></tr>
-          <tr><td>4</td><td>Дюбель/анкер для крепления каркаса</td><td>6×40 мм</td><td class="num">15–20 шт</td><td>По основанию стен/потолка</td></tr>
-          <tr><td>5</td><td>Каменная вата в пароизоляции</td><td>30–50 мм, плиты</td><td class="num">1–2 м²</td><td>Торцевая заглушка/стенки; уплотнение прохода воздуховода</td></tr>
-          <tr><td>6</td><td>Теплоизоляция фольгированная (K-Flex/аналог)</td><td>10–20 мм</td><td class="num">1–2 м²</td><td>Внутренняя/наружная изоляция короба и примыканий</td></tr>
-          <tr><td>7</td><td>Ревизионный люк/дверца</td><td>300×300 или 400×400 мм</td><td class="num">1 шт</td><td>На гайках-барашках/магнитах; доступ к внутренним элементам, если появятся</td></tr>
-          <tr><td>8</td><td>Фланец/патрубок подключения фасадного канала</td><td>60×100 мм</td><td class="num">1 шт</td><td>С уплотнением; по месту</td></tr>
-          <tr><td>9</td><td>Фасадная решётка с москитной сеткой</td><td>60×100 мм</td><td class="num">1 шт</td><td>Если приток с улицы через фасадный канал застройщика</td></tr>
-          <tr><td>10</td><td>Обратный клапан/заслонка на притоке</td><td>По сечению 60×100/100×150</td><td class="num">1 шт</td><td>Защита от обратной тяги и холодного воздуха зимой; тип уточнить по проекту</td></tr>
-          <tr><td>11</td><td>Фильтр грубой очистки G4</td><td>Под сечение ввода/канала</td><td class="num">1 шт</td><td>Если фильтр не входит в состав ПВУ/фасадного узла; предусмотреть доступ</td></tr>
-          <tr><td>12</td><td>Алюминиевый армированный скотч</td><td>50 мм</td><td class="num">2 рулона</td><td>Герметизация швов короба, фланцев и изоляции</td></tr>
-          <tr><td>13</td><td>Герметик для вентиляции / пароизоляционная лента</td><td>—</td><td class="num">2–3 шт</td><td>Стыки пароизоляции и проходы</td></tr>
-          <tr><td>14</td><td>Вентилятор/ПВУ (только при недостатке тяги)</td><td>Под расход 50–70 м³/ч на блок / общий приток</td><td class="num"><span class="tag opt">опция</span></td><td>Не покупать без проверки естественного притока и проекта ОВ</td></tr>
+          <tr data-row data-id="h1" data-qty="2"><td><input type="checkbox" class="chk" data-id="h1"></td><td>1</td><td>ГКЛВ (влагостойкий гипсокартон)</td><td>12,5 мм, лист</td><td class="num">1–2 листа</td><td class="num"><input class="price" type="number" min="0" step="10" value="650" data-default="650"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=ГКЛВ%2012.5%20мм" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h2" data-qty="8"><td><input type="checkbox" class="chk" data-id="h2"></td><td>2</td><td>Профиль направляющий/стоечный для каркаса</td><td>50 или 75 мм</td><td class="num">6–8 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="200" data-default="200"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=профиль%2050%20для%20гипсокартона" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h3" data-qty="1"><td><input type="checkbox" class="chk" data-id="h3"></td><td>3</td><td>Саморезы по металлу/ГКЛ</td><td>3,5×25/3,5×35 мм</td><td class="num">1 упак. (200 шт)</td><td class="num"><input class="price" type="number" min="0" step="10" value="450" data-default="450"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=саморезы%20для%20гкл%203.5" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h4" data-qty="20"><td><input type="checkbox" class="chk" data-id="h4"></td><td>4</td><td>Дюбель/анкер для каркаса</td><td>6×40 мм</td><td class="num">15–20 шт</td><td class="num"><input class="price" type="number" min="0" step="1" value="20" data-default="20"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=дюбель%20гвоздь%206х40" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h5" data-qty="2"><td><input type="checkbox" class="chk" data-id="h5"></td><td>5</td><td>Каменная вата в пароизоляции</td><td>30–50 мм, плиты</td><td class="num">1–2 м²</td><td class="num"><input class="price" type="number" min="0" step="10" value="350" data-default="350"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=каменная%20вата%20в%20пароизоляции%20плита" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h6" data-qty="2"><td><input type="checkbox" class="chk" data-id="h6"></td><td>6</td><td>Теплоизоляция фольгированная</td><td>10–20 мм</td><td class="num">1–2 м²</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://ventarm.ru/raskhodnye-materialy-dlya-ventilyacii/teploizolyaciya/teploizolyaciya-samokleyushchayasya-k-flex-air-ad-10h1000-20" target="_blank" rel="noopener">VentArm</a></td></tr>
+          <tr data-row data-id="h7" data-qty="1"><td><input type="checkbox" class="chk" data-id="h7"></td><td>7</td><td>Ревизионный люк/дверца</td><td>300×300 или 400×400 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="2993" data-default="2993"></td><td class="num sum"></td><td class="where"><a href="https://moscow.petrovich.ru/product/610718" target="_blank" rel="noopener">Петрович</a></td></tr>
+          <tr data-row data-id="h8" data-qty="1"><td><input type="checkbox" class="chk" data-id="h8"></td><td>8</td><td>Фланец/патрубок подключения фасадного канала</td><td>60×100 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="700" data-default="700"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=фланец%20воздуховода%2060х100" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h9" data-qty="1"><td><input type="checkbox" class="chk" data-id="h9"></td><td>9</td><td>Фасадная решётка с москитной сеткой</td><td>60×100 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="900" data-default="900"></td><td class="num sum"></td><td class="where"><a href="https://moscow.petrovich.ru/catalog/1421" target="_blank" rel="noopener">Петрович</a></td></tr>
+          <tr data-row data-id="h10" data-qty="1"><td><input type="checkbox" class="chk" data-id="h10"></td><td>10</td><td>Обратный клапан/заслонка на притоке</td><td>По сечению 60×100/100×150</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=обратный%20клапан%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h11" data-qty="1"><td><input type="checkbox" class="chk" data-id="h11"></td><td>11</td><td>Фильтр грубой очистки G4</td><td>Под сечение ввода/канала</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="800" data-default="800"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=фильтр%20g4%20для%20вентиляции" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h12" data-qty="2"><td><input type="checkbox" class="chk" data-id="h12"></td><td>12</td><td>Алюминиевый армированный скотч</td><td>50 мм</td><td class="num">2 рулона</td><td class="num"><input class="price" type="number" min="0" step="10" value="600" data-default="600"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=алюминиевый%20скотч%2050%20мм" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="h13" data-qty="3"><td><input type="checkbox" class="chk" data-id="h13"></td><td>13</td><td>Герметик для вентиляции / пароизоляционная лента</td><td>—</td><td class="num">2–3 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="450" data-default="450"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=герметик%20для%20вентиляционных%20воздуховодов" target="_blank" rel="noopener">Ozon</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Внутрь пленум-бокса ничего не ставить, если в проекте ОВ нет клапана, фильтра, вентилятора или шумоглушителя. Обязательно утеплить и герметизировать; люк — для ревизии. Общедомовую вытяжку к боксу не подключать.</p>
     </div>
   </section>
 
@@ -208,20 +225,20 @@ a{color:var(--accent)}
         <span>Пленум-бокс</span><i>→</i><span>100×150</span><i>→</i><span>балансировочная заслонка</span><i>→</i><span>переход 100×150 → Ø65</span><i>→</i><span>патрубок свежего воздуха AVE-09/15</span>
       </div>
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Воздуховод оцинкованный (учтён в разделе 2)</td><td>100×150 мм</td><td class="num">7 м</td><td>Ориентир 2×2,5–3,0 м + запас; замерить по месту</td></tr>
-          <tr><td>2</td><td>Балансировочная заслонка регулируемая</td><td>100×150 мм или круглая под Ø100</td><td class="num">2 шт</td><td>По одной на ветвь к каждому блоку: настроить подмес 50–70 м³/ч</td></tr>
-          <tr><td>3</td><td>Переходник прямоугольный → круглый</td><td>100×150 → Ø65 мм</td><td class="num">2 шт</td><td>К боковому патрубку свежего воздуха блоков</td></tr>
-          <tr><td>4</td><td>Гибкая вставка/патрубок к блоку</td><td>Ø65 мм</td><td class="num">2 шт</td><td>Виброразвязка и удобство монтажа</td></tr>
-          <tr><td>5</td><td>Утепление воздуховодов притока</td><td>Фольгированная изоляция 10–20 мм</td><td class="num">3,5–4 м²</td><td>Обязательно для холодного притока; с запасом</td></tr>
-          <tr><td>6</td><td>Алюминиевый скотч</td><td>50 мм</td><td class="num">1 рулон</td><td>На стыки изоляции и соединения</td></tr>
-          <tr><td>7</td><td>Хомуты/стяжки для Ø65/100×150</td><td>—</td><td class="num">10–12 шт</td><td>Крепление гибких вставок и изоляции</td></tr>
+          <tr data-row data-id="i1" data-qty="2"><td><input type="checkbox" class="chk" data-id="i1"></td><td>1</td><td>Балансировочная заслонка регулируемая</td><td>100×150 мм или круглая под Ø100</td><td class="num">2 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=балансировочная%20заслонка%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="i2" data-qty="2"><td><input type="checkbox" class="chk" data-id="i2"></td><td>2</td><td>Переходник прямоугольный → круглый</td><td>100×150 → Ø65 мм</td><td class="num">2 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="700" data-default="700"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=переходник%20воздуховода%20прямоугольный%20круглый" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="i3" data-qty="2"><td><input type="checkbox" class="chk" data-id="i3"></td><td>3</td><td>Гибкая вставка/патрубок к блоку</td><td>Ø65 мм</td><td class="num">2 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="500" data-default="500"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=патрубок%20гибкий%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="i4" data-qty="4"><td><input type="checkbox" class="chk" data-id="i4"></td><td>4</td><td>Утепление воздуховодов притока</td><td>Фольгированная изоляция 10–20 мм</td><td class="num">3,5–4 м²</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://ventarm.ru/raskhodnye-materialy-dlya-ventilyacii/teploizolyaciya/teploizolyaciya-samokleyushchayasya-k-flex-air-ad-10h1000-20" target="_blank" rel="noopener">VentArm</a></td></tr>
+          <tr data-row data-id="i5" data-qty="1"><td><input type="checkbox" class="chk" data-id="i5"></td><td>5</td><td>Алюминиевый скотч</td><td>50 мм</td><td class="num">1 рулон</td><td class="num"><input class="price" type="number" min="0" step="10" value="600" data-default="600"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=алюминиевый%20скотч%2050%20мм" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="i6" data-qty="12"><td><input type="checkbox" class="chk" data-id="i6"></td><td>6</td><td>Хомуты/стяжки для Ø65 и 100×150</td><td>—</td><td class="num">10–12 шт</td><td class="num"><input class="price" type="number" min="0" step="5" value="30" data-default="30"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=хомут%20для%20гибкого%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
-      <p class="note">Патрубки Ø65 на кондиционерах не заглушать. Допустимый подмес — до ~10 % расхода блока (порядка 50–70 м³/ч); остальной поток от пленум-бокса — на приточные решётки комнат, если они предусмотрены. Проверить, что приток не соединён с общедомовой вытяжкой.</p>
+      <p class="note">Воздуховод 100×150 (7 м) учтён в разделе 2, поз. 4. Патрубки Ø65 на кондиционерах не заглушать; допустимый подмес — до ~10 % расхода блока (50–70 м³/ч), настроить заслонками.</p>
     </div>
   </section>
 
@@ -229,23 +246,42 @@ a{color:var(--accent)}
     <div class="sec-head"><span class="sec-num">8</span><h2>Изоляция, герметизация и расходники</h2></div>
     <div class="sec-body">
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>№</th><th>Что купить</th><th>Характеристика</th><th class="num">Кол-во</th><th>Примечание</th></tr></thead>
+      <table data-table>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Характеристика</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Теплоизоляция фольгированная для воздуховодов</td><td>K-Flex/аналог, 10–20 мм, с фольгой</td><td class="num">14–15 м²</td><td>Подача 300×125, 160×125, 125×125 + приток 100×150; если утеплять и обратку — до 20–22 м²</td></tr>
-          <tr><td>2</td><td>Алюминиевый армированный скотч</td><td>50 мм</td><td class="num">3–4 рулона</td><td>Все стыки изоляции и воздуховодов</td></tr>
-          <tr><td>3</td><td>Герметик для вентиляционных стыков</td><td>—</td><td class="num">2–3 шт</td><td>Фланцы, переходы, проходы</td></tr>
-          <tr><td>4</td><td>Саморезы по металлу/заклёпки</td><td>—</td><td class="num">1 упак.</td><td>Сборка коробов/фланцев</td></tr>
-          <tr><td>5</td><td>Гильза/отрезок трубы для прохода перегородки 9.1/9.2</td><td>По размеру 160×125</td><td class="num">1 шт</td><td>Обратка 9.2 проходит лёгкую перегородку; если бетон — согласовать отдельно</td></tr>
-          <tr><td>6</td><td>Хомуты/крепёж изоляции</td><td>—</td><td class="num">20 шт</td><td>Или бандажная лента</td></tr>
+          <tr data-row data-id="j1" data-qty="15"><td><input type="checkbox" class="chk" data-id="j1"></td><td>1</td><td>Теплоизоляция фольгированная для воздуховодов</td><td>K-Flex/аналог, 10–20 мм, с фольгой</td><td class="num">14–15 м²</td><td class="num"><input class="price" type="number" min="0" step="10" value="1200" data-default="1200"></td><td class="num sum"></td><td class="where"><a href="https://ventarm.ru/raskhodnye-materialy-dlya-ventilyacii/teploizolyaciya/teploizolyaciya-samokleyushchayasya-k-flex-air-ad-10h1000-20" target="_blank" rel="noopener">VentArm</a></td></tr>
+          <tr data-row data-id="j2" data-qty="4"><td><input type="checkbox" class="chk" data-id="j2"></td><td>2</td><td>Алюминиевый армированный скотч</td><td>50 мм</td><td class="num">3–4 рулона</td><td class="num"><input class="price" type="number" min="0" step="10" value="600" data-default="600"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=алюминиевый%20скотч%2050%20мм" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="j3" data-qty="3"><td><input type="checkbox" class="chk" data-id="j3"></td><td>3</td><td>Герметик для вентиляционных стыков</td><td>—</td><td class="num">2–3 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="450" data-default="450"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=герметик%20для%20вентиляционных%20воздуховодов" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="j4" data-qty="1"><td><input type="checkbox" class="chk" data-id="j4"></td><td>4</td><td>Саморезы по металлу/заклёпки</td><td>—</td><td class="num">1 упак.</td><td class="num"><input class="price" type="number" min="0" step="10" value="500" data-default="500"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=заклепки%20для%20воздуховодов" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="j5" data-qty="1"><td><input type="checkbox" class="chk" data-id="j5"></td><td>5</td><td>Гильза/отрезок трубы для прохода перегородки 9.1/9.2</td><td>По размеру 160×125</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="500" data-default="500"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=гильза%20для%20воздуховода" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr data-row data-id="j6" data-qty="20"><td><input type="checkbox" class="chk" data-id="j6"></td><td>6</td><td>Хомуты/крепёж изоляции</td><td>—</td><td class="num">20 шт</td><td class="num"><input class="price" type="number" min="0" step="5" value="20" data-default="20"></td><td class="num sum"></td><td class="where"><a href="https://www.ozon.ru/search/?text=бандажная%20лента%20для%20изоляции" target="_blank" rel="noopener">Ozon</a></td></tr>
         </tbody>
+        <tfoot><tr><td colspan="6">Итого по разделу</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
       </table>
       </div>
     </div>
   </section>
 
+  <section class="sec" data-optional>
+    <div class="sec-head"><span class="sec-num">9</span><h2>Опции (в основной итог и бюджет не входят)</h2></div>
+    <div class="sec-body">
+      <div class="table-wrap">
+      <table data-table data-optional>
+        <thead><tr><th>✓</th><th>№</th><th>Что купить</th><th>Размер</th><th class="num">Кол-во</th><th class="num">Цена за ед., ₽</th><th class="num">Сумма, ₽</th><th>Где купить</th></tr></thead>
+        <tbody>
+          <tr data-row data-id="k1" data-qty="3.5"><td><input type="checkbox" class="chk" data-id="k1"></td><td>1</td><td>2-я приточная ветвь в коридор 9.3 / холл 9.8 — воздуховод</td><td>200×125 мм</td><td class="num">~3,5 м</td><td class="num"><input class="price" type="number" min="0" step="10" value="1050" data-default="1050"></td><td class="num sum"></td><td class="where"><a href="https://ppk-levsha.ru/collection/pryamougolnye-vozduhovody-iz-otsinkovannoy-stali" target="_blank" rel="noopener">Левша</a></td></tr>
+          <tr data-row data-id="k2" data-qty="1"><td><input type="checkbox" class="chk" data-id="k2"></td><td>2</td><td>2-й приточный диффузор (опция)</td><td>300×150 мм</td><td class="num">1 шт</td><td class="num"><input class="price" type="number" min="0" step="10" value="800" data-default="800"></td><td class="num sum"></td><td class="where"><a href="https://xn--80aumghe.xn--p1acf/product/reshetki-s-povorotnymi-zhalyuzi-amn-300x150" target="_blank" rel="noopener">Арктос</a></td></tr>
+          <tr data-row data-id="k3" data-qty="1"><td><input type="checkbox" class="chk" data-id="k3"></td><td>3</td><td>Вентилятор/ПВУ при недостатке тяги</td><td>Под расход 50–70 м³/ч на блок</td><td class="num">1 компл.</td><td class="num"><input class="price" type="number" min="0" step="100" value="0" data-default="0"></td><td class="num sum"></td><td class="where"><a href="https://moscow.petrovich.ru/catalog/1421" target="_blank" rel="noopener">подбор у поставщика</a></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="6">Итого по опциям</td><td class="num sec-total">0 ₽</td><td></td></tr></tfoot>
+      </table>
+      </div>
+      <p class="note">Опции не входят в общий итог и бюджет. Заводить их в основной заказ стоит только после проверки перетока и естественного притока.</p>
+    </div>
+  </section>
+
   <section class="sec">
-    <div class="sec-head"><span class="sec-num">9</span><h2>Перед заказом</h2></div>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Перед заказом</h2></div>
     <div class="sec-body">
       <ul class="check">
         <li><label><input type="checkbox"><span>Замерить фактические длины трасс и опуски к потолку; уточнить привязку решёток и диффузоров после расстановки мебели.</span></label></li>
@@ -255,13 +291,13 @@ a{color:var(--accent)}
         <li><label><input type="checkbox"><span>Подтвердить у застройщика/проекта ОВ: есть ли фасадный канал 60×100 и что такое «СПК»; есть ли внутри пленум-бокса клапан/фильтр/вентилятор; нужен ли фильтр G4 и обратный клапан.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить длины трассы 100×150 от пленум-бокса до блоков в ванной 9.6; при изменении расположения бокса пересчитать закупку.</span></label></li>
         <li><label><input type="checkbox"><span>Выбрать тип диффузоров/решёток по потолку и проверить живое сечение, уровень шума и комплект крепежа.</span></label></li>
-        <li><label><input type="checkbox"><span>Запросить у поставщика цены и наличие по позициям; сравнить изготовителя прямоугольных воздуховодов с фальцепрокатным/листогибочным производством.</span></label></li>
+        <li><label><input type="checkbox"><span>Запросить у поставщика цены и наличие по позициям; заменить ориентировочные цены в таблице на цены счетов.</span></label></li>
       </ul>
       <div class="note ok"><b>Не входит в этот список:</b> наружный VRF-блок, медные трубопроводы хладагента, заправка/вакуумирование, дренажные трубы VP25 и канализация, электрика и автоматика, общедомовая вытяжка (уже выполнена). Работы по хладагенту и подключению к центральной VRF — сертифицированный монтажник.</div>
     </div>
   </section>
 
-  <div class="foot">Источники: <a href="hvac-plan.html">hvac-plan.html</a> (расчёт сечений, план разводки и данные Hisense), <a href="docs/pasporta/hvac/2026-12-27_руководство_Hisense_AVE-HCFRL_EN.pdf">руководство AVE-HCFRL</a>, <a href="docs/pasporta/hvac/2026-12-27_спецификация_Hisense_AVE-HJFDL_EN.xlsx">спецификация AVE-HJFDL</a>; уточнения пользователя по трассам и пленум-боксу. Проверено 28.12.2026; цены не указаны намеренно — уточнять у поставщиков.</div>
+  <div class="foot">Источники: <a href="hvac-plan.html">hvac-plan.html</a> (расчёт сечений, план разводки и данные Hisense), руководство AVE-HCFRL, спецификация AVE-HJFDL; цены — ориентиры по открытым каталогам (Левша, Петрович, Техносфера, Арктос, VentArm, Ozon) на 29.12.2026, не оферта. Итог сохраняется в браузере и записывается в общий бюджет проекта.</div>
 </div>
 
 <nav class="site-links" aria-label="Страницы проекта">
@@ -282,5 +318,84 @@ a{color:var(--accent)}
   <a href="docs/index.html">Документы</a>
   <a href="ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
 </nav>
+
+<script>
+(function(){
+  var KEY='mt:hvac-zakupka:v1';
+  var BKEY='mt:budget:v1';
+  var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){st={};}
+  if(!st.prices) st.prices={};
+  if(!st.checks) st.checks={};
+  var rows=[].slice.call(document.querySelectorAll('tr[data-row]'));
+  var inputs=[].slice.call(document.querySelectorAll('input.price'));
+  function fmt(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function writeBudget(total){
+    try{
+      var b={};try{b=JSON.parse(localStorage.getItem(BKEY)||'{}');}catch(e){b={};}
+      if(!b.purchases) b.purchases={};
+      b.purchases['hvac-procurement']=total;
+      localStorage.setItem(BKEY,JSON.stringify(b));
+    }catch(e){}
+  }
+  function recalc(){
+    var total=0,opt=0,checked=0;
+    [].slice.call(document.querySelectorAll('table[data-table]')).forEach(function(tbl){
+      var sub=0;
+      [].slice.call(tbl.querySelectorAll('tr[data-row]')).forEach(function(tr){
+        var inp=tr.querySelector('.price');
+        var price=Number(inp.value)||0;
+        var qty=parseFloat(tr.getAttribute('data-qty'))||0;
+        var s=price*qty;
+        var cell=tr.querySelector('.sum');
+        if(cell) cell.textContent=fmt(s);
+        sub+=s;
+      });
+      var stEl=tbl.querySelector('.sec-total');
+      if(stEl) stEl.textContent=fmt(sub);
+      if(tbl.hasAttribute('data-optional')) opt+=sub; else total+=sub;
+    });
+    rows.forEach(function(tr){
+      var cb=tr.querySelector('.chk');
+      if(cb && cb.checked) checked++;
+    });
+    document.getElementById('hvac-total').textContent=fmt(total);
+    document.getElementById('hvac-opt-total').textContent=fmt(opt);
+    document.getElementById('hvac-checked').textContent=checked;
+    document.getElementById('hvac-count').textContent=rows.length;
+    writeBudget(total);
+  }
+  inputs.forEach(function(inp){
+    var tr=inp.closest('tr[data-row]');
+    var id=tr.getAttribute('data-id');
+    if(st.prices[id]!=null) inp.value=st.prices[id];
+    inp.addEventListener('input',function(){
+      st.prices[id]=Number(inp.value)||0;
+      save();recalc();
+    });
+  });
+  rows.forEach(function(tr){
+    var cb=tr.querySelector('.chk');
+    var id=tr.getAttribute('data-id');
+    if(cb){
+      if(st.checks[id]) cb.checked=true;
+      cb.addEventListener('change',function(){st.checks[id]=cb.checked;save();recalc();});
+    }
+  });
+  var reset=document.getElementById('hvac-reset');
+  if(reset){
+    reset.addEventListener('click',function(){
+      if(!confirm('Сбросить цены и отметки к ориентирам из таблицы?')) return;
+      st={prices:{},checks:{}};
+      save();
+      inputs.forEach(function(inp){inp.value=inp.getAttribute('data-default');});
+      rows.forEach(function(tr){var cb=tr.querySelector('.chk');if(cb)cb.checked=false;});
+      recalc();
+    });
+  }
+  recalc();
+})();
+</script>
 </body>
 </html>

@@ -151,7 +151,7 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
           <tr><td><input type="checkbox" data-check="h-hatch"></td><td>Люки обслуживания под фильтр, насос, клеммник и заслонки</td><td>компл.</td><td class="num"><input class="cost buy-cost" data-buy="h-hatch" type="number" min="0" step="100" placeholder="—"></td></tr>
         </tbody>
       </table></div>
-      <div class="note">Внутренние блоки Hisense уже установлены. Наружный блок VRF, фреоновая трасса, вакуумирование и заправка — отдельно, по проекту монтажника.</div>
+      <div class="note">Детальная закупка воздуховодов и приточного узла вынесена на <a href="kondicionirovanie-zakupka.html">отдельную страницу</a>; её итог автоматически включён в общий бюджет (строка «hvac-procurement»), поэтому поля ниже по воздуховодам/решёткам/изоляции не дублируйте — оставьте пустыми, если не покупаете что-то отдельно. Внутренние блоки Hisense уже установлены. Наружный блок VRF, фреоновая трасса, вакуумирование и заправка — отдельно, по проекту монтажника.</div>
     </div>
     <div class="tbl-wrap"><table><tbody><tr class="total"><td>Итого по разделу</td><td class="num" data-total></td></tr></tbody></table></div>
   </section>
@@ -259,6 +259,8 @@ tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;b
       if(t) t.textContent=fmt(sum);
       total+=sum;
     });
+    var ext=Number((state.purchases||{})['hvac-procurement'])||0;
+    total+=ext;
     document.getElementById('buy-total').textContent=fmt(total);
     document.getElementById('buy-total-bottom').textContent=fmt(total);
     document.getElementById('buy-count').textContent=costs.length;

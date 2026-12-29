@@ -94,7 +94,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
         <div class="st"><span class="k">Итого</span><span class="v" id="budget-total">0 ₽</span></div>
         <div class="st"><span class="k">Резерв 10–15 %</span><span class="v" id="budget-reserve">0 – 0 ₽</span></div>
       </div>
-      <div class="note">Цифры подтягиваются из вкладок <a href="smeta.html">«Смета работ»</a> и <a href="purchases.html">«Покупки»</a>. Ввод сохраняется в этом браузере; на другом устройстве его нужно повторить.</div>
+      <div class="note">Цифры подтягиваются из вкладок <a href="smeta.html">«Смета работ»</a> и <a href="purchases.html">«Покупки»</a>. В покупки также включена закупка по кондиционированию: <b id="budget-hvac">0 ₽</b> (<a href="kondicionirovanie-zakupka.html">спецификация воздуховодов и приточного узла</a>). Ввод сохраняется в этом браузере; на другом устройстве его нужно повторить.</div>
     </div>
   </section>
 
@@ -475,10 +475,12 @@ table.compact td{padding-top:9px;padding-bottom:9px}
   function sum(obj){var s=0; if(obj){Object.keys(obj).forEach(function(k){s+=Number(obj[k])||0;});} return s;}
   function fmt(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
   var w=sum(state.works), p=sum(state.purchases), total=w+p;
+  var hv=Number((state.purchases||{})['hvac-procurement'])||0;
   document.getElementById('budget-works').textContent=fmt(w);
   document.getElementById('budget-purchases').textContent=fmt(p);
   document.getElementById('budget-total').textContent=fmt(total);
   document.getElementById('budget-reserve').textContent=fmt(total*0.1)+' – '+fmt(total*0.15);
+  var hvEl=document.getElementById('budget-hvac'); if(hvEl) hvEl.textContent=fmt(hv);
 })();
 </script>
 </body>
