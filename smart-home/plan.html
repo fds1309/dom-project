@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Умный дом — подробный план по всем направлениям</title>
+<title>Умный дом — итоговый план: шторы, климат, свет</title>
 <style>
 :root{
   --bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;
@@ -37,11 +37,11 @@ h1{font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-.015em;margin
 .sec-body{padding:14px 18px 18px}
 .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;border:1px solid #B9C8D6;border-radius:3px;padding:1px 5px;color:var(--accent);white-space:nowrap}
-.badge.crit{color:var(--alarm);border-color:#D9A6A2;background:#FDF2F2}
 .badge.muted{color:var(--muted);border-color:var(--line);background:var(--soft)}
-h3{font-size:14.5px;margin:0 0 7px;font-weight:650}
+h3{font-size:15px;margin:18px 0 8px;font-weight:650}
+h3:first-child{margin-top:0}
 p{margin:0 0 10px}
-.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px;max-width:92ch}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px;max-width:94ch}
 ul.tight,ol.tight{margin:0 0 12px;padding:0 0 0 20px;font-size:14px}
 ul.tight li,ol.tight li{margin-bottom:6px}
 ul.tight li::marker,ol.tight li::marker{color:var(--accent)}
@@ -63,21 +63,11 @@ td.mono{font-family:var(--mono);white-space:nowrap;font-size:12px}
 .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .checklist input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
 .checklist .why{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;max-width:96ch}
-.crit-mark{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--alarm);border:1px solid #D9A6A2;border-radius:3px;padding:1px 5px;margin-left:6px;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:2px;background:#fff}
-.fig{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;margin:12px 0}
-.fig .scroll{overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:760px;height:auto}
-.fig figcaption{color:var(--muted);font-size:12.5px;margin-top:8px;max-width:92ch}
 .phase{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
 .phase-num{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid #B9C8D6;border-radius:3px;padding:1px 6px;flex:0 0 auto}
-.phase h2{font-size:19px;margin:0;font-weight:650}
+.phase h2{font-size:18px;margin:0;font-weight:650}
+.sec-body a,.foot a{color:var(--accent)}
 .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5}
-.foot a,.sec-body a{color:var(--accent)}
-.jump{font-size:13.5px;line-height:1.7;margin:0}
-footer.page-foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);max-width:94ch}
 @media (max-width:840px){
   .page{padding:28px 14px 44px}
   h1{font-size:27px}
@@ -97,13 +87,11 @@ footer.page-foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--lin
   body{background:#fff;font-size:9.8pt}
   .page{max-width:none;padding:0}
   .toolbar,.toc,.site-links{display:none}
-  .sec{border:1px solid #bbb;break-inside:auto}
-  .sec-head{background:#eee}
-  th{background:#eee}
-  tr,.note,.fig,.grid2{break-inside:avoid}
+  .sec{border:1px solid #bbb}
+  .sec-head,th{background:#eee}
+  tr,.note,.grid2{break-inside:avoid}
   h2,h3{break-after:avoid}
   .tbl-wrap{overflow:visible}
-  .fig svg{min-width:0}
   table{font-size:8.8pt}
 }
 </style>
@@ -111,13 +99,13 @@ footer.page-foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--lin
 </head>
 <body>
 <div class="page">
-  <div class="eyebrow">Умный дом · Ujin · рабочий план · 27.12.2026</div>
-  <h1>Умный дом: подробный план по всем направлениям</h1>
-  <p class="lede">План собран по принципу максимума: учтены все направления, которые можно сделать в квартире, включая кастомные решения на ESP32/Arduino там, где готовых устройств пока нет. Управляемые розетки исключены по вашему решению; свет, отопление, вентиляция, окна и безопасность разворачиваются настолько полно, насколько это возможно. Неизвестные модели, цены и совместимость помечены как «проверить» — их не додумываем.</p>
+  <div class="eyebrow">Умный дом · Ujin · итоговый план · обновлено 29.12.2026</div>
+  <h1>Умный дом: итоговый план — шторы, климат, свет</h1>
+  <p class="lede">Финальный объём: только управление шторами, климат (отопление и кондиционирование) и настройка уже существующего света Ujin Lume Luxe. Остальные направления исключены. Ниже — решения, варианты стоимости штор, что проверить и в каком порядке делать.</p>
 
   <div class="toolbar">
-    <a class="btn" href="anketa.html">Анкета</a>
-    <a class="btn" href="obzor.html">Шторы: схема</a>
+    <a class="btn" href="obzor.html">Шторы: архивная схема</a>
+    <a class="btn" href="anketa.html">Анкета (архив)</a>
     <a class="btn" href="../electro-plan.html">Электро</a>
     <a class="btn" href="../water-plan.html">Вода</a>
     <a class="btn" href="../hvac-plan.html">Кондиционирование</a>
@@ -126,802 +114,221 @@ footer.page-foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--lin
   </div>
 
   <div class="facts">
-    <div class="fact"><span class="k">Окон и штор</span><span class="v">6</span><span class="s">тюль ручной, шторы автоматические</span></div>
-    <div class="fact"><span class="k">Конвекторов</span><span class="v">6 × Ntherm</span><span class="s">клапаны n=0,5–1, резьба уточняется</span></div>
-    <div class="fact"><span class="k">Connect-DIN</span><span class="v">1 есть + 6 под шторы</span><span class="s">существующий занят выключателями и блоком температуры — уточнить</span></div>
-    <div class="fact"><span class="k">DIN-мест под шторы</span><span class="v">12 новых</span><span class="s">6 новых модулей × 2 места; существующий — ещё 2</span></div>
-    <div class="fact"><span class="k">Бюджет</span><span class="v">—</span><span class="s">цены ещё не собраны</span></div>
+    <div class="fact"><span class="k">Шторы</span><span class="v">6 моторов / 3 группы</span><span class="s">по 1 мотору на окно; 9+10, 5+6, 7+8; по 1 контроллеру на группу</span></div>
+    <div class="fact"><span class="k">Климат</span><span class="v">6 + 2</span><span class="s">6 конвекторов Ntherm; 2 внутренних блока Hisense</span></div>
+    <div class="fact"><span class="k">Свет</span><span class="v">1 Lume Luxe</span><span class="s">существующий диммер в гостиной — только настроить</span></div>
+    <div class="fact"><span class="k">ZigBee</span><span class="v">хаб Ujin</span><span class="s">нужен для термоголовок; проверить, есть ли уже</span></div>
+    <div class="fact"><span class="k">Шторы: бюджет</span><span class="v">4 развилки</span><span class="s">от ≈102 до ≈250 тыс. ₽ — зависит от варианта</span></div>
   </div>
-  <div class="note alarm"><b>Первый блокер — инвентаризация щита.</b> По вашим словам, в квартире один Connect-DIN, на нём пара выключателей и блок управления температурой. Считаем, что существующий модуль занят и под шторы не идёт: в максимуме нужно 6 новых модулей — это 12 новых DIN-мест. При ревизии щита проверить, какие каналы и входы реально заняты, что за блок температуры и можно ли что-то переиспользовать; если да — закупка уменьшится.</div>
 
-  <nav class="toc" aria-label="Содержание плана">
-    <a href="#map">Карта направлений</a>
-    <a href="#architecture">Архитектура и способы подключения</a>
-    <a href="#phases">Порядок работ: фазы 0–3</a>
-    <a href="#directions">Направления подробно</a>
-    <a href="#resources">Закупка и ресурсы</a>
-    <a href="#risks">Риски и запасной ход</a>
-    <a href="#questions">Что уточнить</a>
-    <a href="#sources">Источники и проверка</a>
+  <div class="note"><b>Сбер и Ujin.</b> По официальному сообщению Ujin, платформы умного дома Sber и Ujin интегрированы с 4 июля 2024 года: устройства Ujin можно выводить в приложение «Салют», голосового ассистента Салют, умные колонки и ТВ Sber; в готовых интеграциях Ujin указана умная колонка SberBoom с Салютом. Но собственные устройства SberDevices (хаб, датчики, реле, лампы) в официальном списке совместимых устройств Ujin не значатся — как исполнительные устройства Ujin их не планируем. Ссылки — в разделе «Источники».</div>
+
+  <nav class="toc" aria-label="Содержание итогового плана">
+    <a href="#scope">Объём: что входит и что исключено</a>
+    <a href="#curtains">Шторы: 6 моторов, 3 группы</a>
+    <a href="#climate">Климат: отопление и кондиционеры</a>
+    <a href="#light">Свет: существующий Lume Luxe</a>
+    <a href="#actions">Что делать и в каком порядке</a>
+    <a href="#questions">Открытые вопросы</a>
+    <a href="#sources">Источники и цены</a>
   </nav>
 
-  <section class="sec" id="map">
-    <div class="sec-head"><span class="kicker">Структурный центр плана</span><h2>Карта направлений: что подключаем и когда закладываем</h2></div>
+  <section class="sec" id="scope">
+    <div class="sec-head"><span class="kicker">Итоговый объём</span><h2>Что входит и что исключено</h2></div>
     <div class="sec-body">
-      <p class="sub">Одна таблица на весь умный дом. Читать сверху вниз как очередь работ, а по строкам — как решение по каждому направлению. «Очередь»: <b>0</b> — до электрики и покупок; <b>1</b> — база, первая очередь; <b>2</b> — настройка после монтажа; <b>3</b> — после заселения; <b>4</b> — опция или исследование.</p>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Направление</th><th>Исходная точка</th><th>Как подключается к Ujin</th><th>Что заложить заранее</th><th>Очередь</th></tr></thead>
-          <tbody>
-            <tr><td><b>Шторы, 6 окон</b></td><td>Панорамные окна, тюль ручной, скрытая потолочная ниша</td><td>Connect-DIN: два сухих контакта «открыть / закрыть» на окно; выключатель 3 положения параллельно реле</td><td>5×1,5 от щита к каждому окну, 3×0,75 от выключателя, ниши и люки до натяжки</td><td class="mono">1</td></tr>
-            <tr><td><b>Отопление, 6 Ntherm</b></td><td>Внутрипольные водяные конвекторы, существующий блок управления температурой, клапаны n=0,5–1</td><td>Термоголовки ZigBee на каждый из 6 конвекторов через хаб Ujin; датчики температуры/влажности в комнатах; при нестандартных приводах — ESP32/реле</td><td>Проверить резьбу и модель клапана, версию и протокол блока температуры, кабель 3×1,5 к термостату</td><td class="mono">1–2</td></tr>
-            <tr><td><b>Свет, все группы</b></td><td>Lume Luxe в гостиной, группы освещения Гр.1–11, щит</td><td>Диммеры Ujin Lume / Lume-in / Lume-pro, реле Connect-DIN / Connect-in; для нестандартных светильников — ESP32/Arduino через сухой контакт</td><td>Ноль во всех подрозетниках выключателей, диммируемые лампы, раздельные группы, запас DIN под реле/диммеры; управляемые розетки исключены</td><td class="mono">2–3</td></tr>
-            <tr><td><b>Вода и протечки</b></td><td>Нептун (автономно), Ujin Aqua-Sense, Aqua Lume, Hiterm, УВП</td><td>Нептун остаётся независимым; опционально сухой контакт → вход Connect-DIN или ESP32 для уведомления. Ujin Aqua не дублировать на те же краны</td><td>Проверить модель Нептун и наличие сухого контакта; при интеграции — 2×0,75 до щита</td><td class="mono">0 / опция</td></tr>
-            <tr><td><b>Двери и окна</b></td><td>Есть один геркон, производитель не указан; 6 окон и входная дверь</td><td>Беспроводные датчики Ujin или проводные герконы на входы Connect-DIN; при нехватке входов — ESP32/расширитель</td><td>Если проводные — 2×0,75 от каждого окна и входной двери к щиту до штукатурки</td><td class="mono">3</td></tr>
-            <tr><td><b>Дым, газ, движение, сирена</b></td><td>Подтверждённых датчиков нет</td><td>Ujin-совместимые датчики или сухой контакт; газовый клапан — только сертифицированная система; ESP32 — вспомогательные датчики и уведомления</td><td>Проверить, есть ли газ; кабели к датчикам, сирене, датчикам движения; монтаж газового оборудования — специалист</td><td class="mono">1–2</td></tr>
-            <tr><td><b>Кондиционирование</b></td><td>2 внутренних блока Hisense AVE в VRF-системе, проводной пульт</td><td>Проверить шлюз / Modbus / дискретные входы / совместимость с Ujin; для нестандартного интерфейса — ESP32/Modbus-мост</td><td>До потолков уточнить интерфейс и заложить кабель управления к доступной точке</td><td class="mono">4</td></tr>
-            <tr><td><b>Вентиляция, максимум</b></td><td>Общедомовая вытяжка подключена; приток к пленум-боксу не подключён</td><td>Существующая вытяжка неуправляема; будущая ПВУ, вентиляторы и заслонки — сухой контакт / Modbus / реле Ujin; нестандартные блоки — ESP32/Modbus-шлюз</td><td>Место, питание и кабель управления для ПВУ/заслонок; датчики CO₂/влажности; место под ESP32 в слаботочном щите</td><td class="mono">4</td></tr>
-            <tr><td><b>Сеть и щит</b></td><td>ЩК-1.9 на 36 модулей, слаботочный щит Nova 24+4, роутер 2,4/5 ГГц</td><td>Wi-Fi 2,4 ГГц для Ujin; ZigBee-хаб для головок; при необходимости — точка доступа у щита; Ethernet/MQTT для ESP32</td><td>Проверить 12 новых DIN-мест под 6 Connect-DIN + 2 места существующего и резерв; кабель к AP; UPS на роутер</td><td class="mono">0</td></tr>
-            <tr><td><b>Сценарии</b></td><td>Ручные выключатели и приложение Ujin</td><td>Сценарии Ujin: расписание, рассвет/закат, кнопки, уход/приход, события датчиков; DIY-модули — через сухие контакты/Home Assistant</td><td>Список сценариев и приоритетов до настройки; проверить, какие события поддерживает приложение</td><td class="mono">2</td></tr>
-            <tr><td><b>Голос и панели</b></td><td>Голосовые ассистенты: Алиса, Маруся, Салют</td><td>Навык Ujin; настенные кнопки, пульты, опционально Ujin Touch</td><td>Место и питание панели, если нужна; названия сценариев</td><td class="mono">3</td></tr>
-            <tr><td><b>Доступ и камера</b></td><td>Модели не выбраны</td><td>Ujin Key / совместимый замок; камера или домофон — нативно или отдельным приложением</td><td>UTP и питание у входной двери; проверить требования УК к домофону</td><td class="mono">4</td></tr>
-            <tr><td><b>Мониторинг и API</b></td><td>Облако и приложение Ujin</td><td>Штатные уведомления; опционально Ujin API, Home Assistant и MQTT для своих панелей</td><td>Отдельный сервер/питание/UPS, если это вообще нужно; не для критичной безопасности</td><td class="mono">4+</td></tr>
-            <tr><td><b>DIY: ESP32 / Arduino</b></td><td>Готовых интеграций нет или нужны нестандартные датчики/реле</td><td>ESP32/Arduino: датчики, реле, сухие контакты, 1-Wire/I²C, Modbus RTU/TCP, MQTT → Home Assistant; связь с Ujin через сухой контакт/вход</td><td>Питание 5/12/24 В, изолированные реле, кабели к точкам, место в слаботочном щите, корпуса и запас</td><td class="mono">4 / исследование</td></tr>
-            <tr><td><b>Энергоучёт</b></td><td>Отдельных датчиков нет</td><td>Счётчики с импульсным выходом или датчики тока; уточнить у УК и по моделям; сбор через ESP32/Ujin</td><td>Проверить существующие счётчики и доступ к ним</td><td class="mono">4+</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Как пользоваться картой.</b> Сначала закрыть очередь 0 — без неё остальное либо не встанет, либо встанет с переделками. Всё, что в очереди 3–4, не должно задерживать электрику и потолки: для него достаточно заранее решить, нужны ли кабели и закладные.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="architecture">
-    <div class="sec-head"><span class="kicker">Связи между подсистемами</span><h2>Архитектура и способы подключения</h2></div>
-    <div class="sec-body">
-      <p class="sub">Целевая схема: Ujin как единый центр управления, проводные и беспроводные устройства вокруг него, отдельные подсистемы подключаются только через проверенный интерфейс. Пунктир на схеме — опция или то, что требует проверки совместимости.</p>
-      <figure class="fig">
-        <div class="scroll">
-          <svg viewBox="0 0 1000 520" role="img" aria-labelledby="archTitle archDesc">
-            <title id="archTitle">Схема интеграции подсистем умного дома через Ujin</title>
-            <desc id="archDesc">Приложение и голосовые помощники связаны с облаком Ujin и роутером 2,4 ГГц. От роутера идут Ujin Connect-DIN с шестью моторами штор, Ujin Lume Luxe с диммером и датчиками, Ujin Heat с термоголовками. Отдельные подсистемы подключаются опционально через сухой контакт, шлюз или API.</desc>
-            <defs>
-              <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1E3A5F"/></marker>
-              <marker id="arrM" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#66727C"/></marker>
-            </defs>
-            <rect x="1" y="1" width="998" height="518" rx="10" fill="#F8FAFC" stroke="#D1D9E0"/>
-            <g font-family="-apple-system,'Segoe UI',Arial,sans-serif" fill="#2C3E50">
-              <rect x="20" y="20" width="220" height="58" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="130" y="43" text-anchor="middle" font-size="12.5" font-weight="650" fill="#1E3A5F">Приложение Ujin</text>
-              <text x="130" y="60" text-anchor="middle" font-size="10.5" fill="#66727C">голос · кнопки · сценарии</text>
-              <line x1="240" y1="49" x2="280" y2="49" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrA)"/>
-
-              <rect x="280" y="20" width="220" height="58" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="390" y="43" text-anchor="middle" font-size="12.5" font-weight="650" fill="#1E3A5F">Облако и сервисы Ujin</text>
-              <text x="390" y="60" text-anchor="middle" font-size="10.5" fill="#66727C">Wi-Fi + интернет · уведомления</text>
-              <line x1="500" y1="49" x2="540" y2="49" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrA)"/>
-
-              <rect x="540" y="20" width="260" height="58" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="670" y="43" text-anchor="middle" font-size="12.5" font-weight="650" fill="#1E3A5F">Роутер + точка доступа 2,4 ГГц</text>
-              <text x="670" y="60" text-anchor="middle" font-size="10.5" fill="#66727C">отдельный SSID · UPS на роутер</text>
-
-              <path d="M670 78 V112" fill="none" stroke="#1E3A5F" stroke-width="2"/>
-              <path d="M170 112 H770" fill="none" stroke="#1E3A5F" stroke-width="2"/>
-              <path d="M170 112 V140" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrA)"/>
-              <path d="M450 112 V140" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrA)"/>
-              <path d="M770 112 V140" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrA)"/>
-              <text x="500" y="106" font-size="10" fill="#66727C">Wi-Fi 2,4 ГГц</text>
-
-              <rect x="20" y="140" width="300" height="136" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="34" y="164" font-size="12.5" font-weight="650" fill="#1E3A5F">Ujin Connect-DIN ×6</text>
-              <text x="34" y="181" font-size="10.5" fill="#66727C">2 реле 16 А · 2 входа датчиков · 2 DIN</text>
-              <text x="34" y="202" font-size="11" font-weight="650">Шторы: 6 моторов</text>
-              <text x="34" y="218" font-size="10.5" fill="#66727C">открыть / закрыть · выключатель 3 положения</text>
-              <text x="34" y="239" font-size="10.5" fill="#66727C">12 входов датчиков — проверить сценарии</text>
-              <text x="34" y="256" font-size="10.5" fill="#66727C">LED-нагрузка не более 1 А на канал</text>
-
-              <rect x="340" y="140" width="220" height="136" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="354" y="164" font-size="12.5" font-weight="650" fill="#1E3A5F">Lume Luxe / Pulse</text>
-              <text x="354" y="181" font-size="10.5" fill="#66727C">диммер + датчики в гостиной</text>
-              <text x="354" y="202" font-size="11" font-weight="650">Свет гостиной</text>
-              <text x="354" y="218" font-size="10.5" fill="#66727C">диммирование · сценарии</text>
-              <text x="354" y="239" font-size="10.5" fill="#66727C">движение, освещённость, температура,</text>
-              <text x="354" y="254" font-size="10.5" fill="#66727C">влажность; CO₂ — проверить модель</text>
-
-              <rect x="580" y="140" width="320" height="136" rx="6" fill="#fff" stroke="#1E3A5F" stroke-width="1.8"/>
-              <text x="594" y="164" font-size="12.5" font-weight="650" fill="#1E3A5F">Ujin Heat + ZigBee-хаб</text>
-              <text x="594" y="181" font-size="10.5" fill="#66727C">только если версия Heat поддерживает ZigBee</text>
-              <text x="594" y="202" font-size="11" font-weight="650">6 термоголовок → 6 Ntherm</text>
-              <text x="594" y="218" font-size="10.5" fill="#66727C">проверить резьбу M30×1,5 / адаптер</text>
-              <text x="594" y="239" font-size="10.5" fill="#66727C">Ujin Pulse с ZigBee тоже может быть хабом</text>
-              <text x="594" y="256" font-size="10.5" fill="#66727C">сценарии: ночь, ушли, окно открыто</text>
-
-              <rect x="20" y="330" width="940" height="76" rx="6" fill="#fff" stroke="#66727C" stroke-width="1.5" stroke-dasharray="6 5"/>
-              <text x="34" y="354" font-size="11.5" font-weight="650" fill="#1E3A5F">Опционально и только после проверки совместимости</text>
-              <text x="34" y="373" font-size="10.5" fill="#66727C">Нептун → сухой контакт во вход Connect-DIN · Hisense 2 блока → шлюз / Modbus / дискретные входы / приложение</text>
-              <text x="34" y="390" font-size="10.5" fill="#66727C">ПВУ/вентиляция → реле или шлюз · Ujin Key / камера · ESP32/Arduino (датчики, реле, Modbus, MQTT) → Home Assistant / Ujin API</text>
-              <path d="M300 330 V290" fill="none" stroke="#66727C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrM)"/>
-              <text x="310" y="315" font-size="9.5" fill="#66727C">сухой контакт / проводной датчик</text>
-              <text x="760" y="448" font-size="10" fill="#66727C">Wi-Fi 2,4 ГГц, без 5 ГГц; ZigBee — только через хаб Ujin</text>
-            </g>
-          </svg>
+      <div class="grid2">
+        <div>
+          <h3>Входит</h3>
+          <ul class="tight">
+            <li><b>Шторы:</b> 6 моторов — по одному на каждое окно; 3 группы по два окна (9+10, 5+6, 7+8); один управляющий контроллер на группу (всего 3).</li>
+            <li><b>Климат:</b> управление отоплением (6 конвекторов Ntherm, термоголовки) и кондиционерами (2 внутренних блока Hisense AVE).</li>
+            <li><b>Свет:</b> только существующий Ujin Lume Luxe в гостиной — настроить в Ujin, без расширения.</li>
+            <li><b>Голос:</b> Ujin-устройства можно вывести в «Салют» (Sber), если это удобно.</li>
+          </ul>
         </div>
-        <figcaption>Схема показывает основные связи, а не полный монтаж. 230 В и силовые линии на ней не разведены: они определяются электриком по плану щита. Всё пунктирное — не обещание, а вариант, который нужно подтвердить паспортом конкретного устройства.</figcaption>
-      </figure>
-
-      <h3>Способы подключения подсистем</h3>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Способ</th><th>Что подключаем</th><th>Плюсы</th><th>Ограничения и что проверить</th></tr></thead>
-          <tbody>
-            <tr><td><b>Нативная экосистема Ujin</b><br><span class="mono">Wi-Fi / BLE / ZigBee</span></td><td>Устройства Ujin и совместимые устройства из официального списка</td><td>Одно приложение, сценарии, уведомления, голос</td><td>Большинство устройств Ujin работает по Wi-Fi 2,4 ГГц без отдельного хаба; ZigBee-устройствам нужен шлюз (Pulse / Heat / диммер с ZigBee). Чужие устройства — только из списка совместимости.</td></tr>
-            <tr><td><b>Сухой контакт и входы датчиков</b></td><td>Герконы, датчики открытия, сигнал Нептун, дискретные выходы других систем</td><td>Просто, локально, не зависит от протокола производителя</td><td>Только двоичный сигнал «есть / нет»; нужен физический провод до щита; проверить тип контакта и поддержку сценария по входу Connect-DIN.</td></tr>
-            <tr><td><b>Реле и коммутаторы</b></td><td>Свет, вентилятор, заслонка, привод клапана, мотор штор</td><td>Проводное управление, ручной выключатель параллельно</td><td>Connect-DIN не диммер; LED-нагрузка не более 1 А на канал, резистивная — до 16 А; для новых линий нужны дополнительные модули и DIN-места. Управляемые розетки в план не входят.</td></tr>
-            <tr><td><b>Шлюз производителя</b></td><td>Кондиционирование Hisense, приточная установка, сторонние системы</td><td>Доступ к режимам, а не только вкл/выкл</td><td>Зависит от модели: Modbus, сухой контакт, Wi-Fi-модуль, IR. Часто отдельное приложение; проверять до заказа потолков и воздуховодов.</td></tr>
-            <tr><td><b>Ujin API / партнёрская интеграция</b></td><td>Свои панели, отчёты, связка с другим ПО</td><td>Гибко для продвинутых задач</td><td>Не нужно для базового сценария; требует разработчика/интегратора и стабильного сервера. Не использовать для аварийной защиты.</td></tr>
-            <tr><td><b>Home Assistant и другие платформы</b></td><td>Локальные сценарии, сторонние устройства, единая панель</td><td>Больше автоматизаций и локальной логики</td><td>Отдельный сервер, обновления и обслуживание; интеграция с Ujin может быть неофициальной и зависит от облака. Только как надстройка, не вместо Ujin и не вместо Нептун.</td></tr>
-            <tr><td><b>DIY на ESP32 / Arduino</b><br><span class="mono">MQTT · Modbus · I²C · 1-Wire</span></td><td>Датчики, которых нет у Ujin; дополнительные входы/реле; мосты Modbus RTU/RS-485; локальная логика; приборы без готовой интеграции</td><td>Закрывает почти любую задачу, дешёвые комплектующие, локальная работа при отказе облака</td><td>Это не готовый продукт: нужны корпус, сертифицированный блок питания, изоляция, прошивка, watchdog, обслуживание. Не вскрывать Ujin и не паять к его платам — только штатные клеммы и сухие контакты. Не использовать для аварийного перекрытия воды/газа и пожарной сигнализации.</td></tr>
-          </tbody>
-        </table>
+        <div>
+          <h3>Исключено</h3>
+          <ul class="tight">
+            <li>Вода, защита от протечек и УВП — остаются по своим разделам, в умный дом не входят.</li>
+            <li>Вентиляция, CO₂, приточные установки и датчики качества воздуха.</li>
+            <li>Безопасность, доступ, замки, камеры, датчики открытия окон и движения.</li>
+            <li>Управляемые розетки, дополнительные группы света, диммеры, реле, LED-ленты и сценарии освещения сверх существующего Lume Luxe.</li>
+            <li>DIY на ESP32/Arduino, Home Assistant, Ujin API, энергоучёт и прочие интеграции.</li>
+          </ul>
+        </div>
       </div>
-      <div class="note"><b>Что не делать.</b> Не вешать критичную защиту (протечки, газ, дым) только на приложение и Wi-Fi; не ставить две системы перекрытия воды на один и тот же кран; не подключать LED-светильники к каналу Connect-DIN сверх 1 А; не использовать реле как диммер; не прокладывать низковольтные датчики в одной гофре с 230 В; не оставлять неизвестные модели «на потом» — они определяют закупку.</div>
+      <div class="note"><b>Правило объёма.</b> Если задача не про шторы, отопление, кондиционеры или настройку существующего Lume Luxe — она в итоговый план не попадает. Новые направления можно обсуждать отдельно, но в текущую закупку и электрику они не закладываются.</div>
     </div>
   </section>
 
-  <section class="sec" id="phases">
-    <div class="sec-head"><span class="kicker">Зависимости и порядок</span><h2>Порядок работ: фазы 0–3</h2></div>
+  <section class="sec" id="curtains">
+    <div class="sec-head"><span class="kicker">Направление 1</span><h2>Шторы: 6 моторов, 3 группы, 3 контроллера</h2><span class="badge">выбор варианта открыт</span></div>
     <div class="sec-body">
-      <p class="sub">Сначала инвентаризация и решения, затем кабели, потом потолки и чистовые, только потом закупка и настройка. Дата электрики — 25–31.01.2027, натяжных потолков — 22–28.03.2027, заезд — 30.05.2027. Три пункта с пометкой «критично» действительно блокируют остальное.</p>
+      <p class="sub">По основному плану: 9.1 — окна №9 и №10; 9.2 — окна №5 и №6 (правая стена) и №7 и №8 (нижняя). Группы: <b>9+10, 5+6, 7+8</b>; окно №4 в шторы не входит. На каждое из 6 окон — свой мотор; на каждую пару — один групповой контроллер. Длинные кабели от щита к окнам не тянем: питание моторов/контроллеров берётся на месте от существующих розеток; связь с управлением — по Wi-Fi/ZigBee, либо локально без сети.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Вариант</th><th>Состав</th><th>Приложение, расписание</th><th>Ориентир по оборудованию</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. Локальные Connect-DIN у групп</b></td><td>3 Connect-DIN Ujin (по одному на группу, в локальных боксах у окон) + 6 обычных моторов с сухим контактом и 6 карнизов; питание от местных розеток</td><td>Ujin; расписание и сценарии есть</td><td><b>≈ 155–210 тыс. ₽</b>. Если два мотора не удаётся подключить к одному модулю параллельно — ещё до ≈20 тыс. ₽ за 3 дополнительных модуля или согласующие реле</td></tr>
+            <tr><td><b>2. ZigBee-карнизы Ujin</b></td><td>6 ZigBee-карнизов Ujin ECR-Z-3M (до 3 м) + ZigBee-хаб Ujin, если его нет. 6 моторов — 6 ZigBee-устройств, в приложении объединяются в 3 группы</td><td>Ujin; расписание и сценарии есть. ZigBee-моторы общаются с хабом по ZigBee, хаб — с роутером по Wi-Fi 2,4 ГГц</td><td><b>≈ 141–154 тыс. ₽</b> без покупки хаба; <b>≈ 152–165 тыс. ₽</b> с хабом Ujin Pulse ZigBee (11 090 ₽)</td></tr>
+            <tr><td><b>3A. Wi-Fi-карнизы Tuya / Smart Life</b></td><td>6 Wi-Fi-карнизов со встроенными контроллерами (Tuya/Smart Life), один мотор на окно; без хаба</td><td>Одно приложение Smart Life; расписание и сценарии есть. Mi Home тоже возможен, но для ZigBee-моторов нужен хаб Aqara/Xiaomi</td><td><b>≈ 102–185 тыс. ₽</b> у бюджетных/средних Tuya-комплектов; брендовые Onviz Wi-Fi — ≈ 210–250 тыс. ₽</td></tr>
+            <tr><td><b>3B. 6 моторов + 3 Wi-Fi-контроллера</b></td><td>6 обычных моторов с сухим контактом и 6 карнизов + 3 двухканальных Wi-Fi-реле с сухим контактом Tuya/Smart Life — ровно один контроллер на группу</td><td>Одно приложение Smart Life; расписание и сценарии есть</td><td><b>≈ 135–185 тыс. ₽</b> (реле ≈ 1,5–2,5 тыс. ₽/шт). Проверить сертификацию, сухой контакт и параллельное подключение двух моторов</td></tr>
+            <tr><td><b>4. Локально, без Ujin и приложения</b></td><td>6 моторов с сухим контактом и 6 карнизов + 3 местных пульта/3-позиционных выключателя на группу</td><td>Приложения и расписания нет; управление только с пультов/выключателей</td><td><b>≈ 130–182 тыс. ₽</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Что входит в ориентир по цене.</b> 6 приводов и 6 карнизов/треков ориентировочно до 3 м, управляющие модули/хаб. Не включены: монтаж, электрика, замер, доставка, ткань и пошив штор. Цены — открытые предложения на 29.12.2026; акции и наличие меняются. Точные длины карнизов — после замера; версия Ujin ECR-Z-3M 4 м и версия с пультом могут быть дороже.</div>
+      <div class="note"><b>Что проверить по вариантам.</b> Для варианта 1 и 3B: допускает ли выбранный мотор параллельное подключение двух приводов к одному сухому контакту; если нет — потребуются согласующие реле или отдельные контроллеры. Для варианта 2: есть ли у установленных Ujin Pulse / Lume Luxe / Heat ZigBee-модуль; в официальном списке Ujin электрокарнизы — это готовые ZigBee-моторы со встроенным контроллером, а не отдельные 3 ZigBee-контроллера на 6 моторов. Для всех вариантов: Wi-Fi 2,4 ГГц и местные розетки у окон, допустимый вес штор (для тяжёлых блэкаут-штор высотой 2,5–2,7 м проверять нагрузку).</div>
+      <div class="note alarm"><b>Рекомендация для выбора.</b> Если важна экосистема Ujin и минимум монтажа — <b>вариант 2</b> (6 ZigBee-карнизов, группы в Ujin; тот же ZigBee-хаб пригодится для термоголовок отопления). Если Ujin не принципиален и нужно одно приложение с расписанием — <b>3B</b> (ровно 3 контроллера) или <b>3A</b> (проще, но 6 встроенных контроллеров). Вариант 1 — если хочется Ujin на обычных моторах и готовы к локальным боксам. Вариант 4 — только если расписание не нужно.</div>
+    </div>
+  </section>
 
-      <div class="phase"><span class="phase-num">0</span><h2>Инвентаризация и решения — до 25.01.2027</h2></div>
-      <p class="sub">Цель фазы — закрыть неизвестные, от которых зависит закупка, и не заказать лишнее.</p>
+  <section class="sec" id="climate">
+    <div class="sec-head"><span class="kicker">Направление 2</span><h2>Климат: отопление и кондиционирование</h2><span class="badge">в работе</span></div>
+    <div class="sec-body">
+      <h3>Отопление — 6 конвекторов Ntherm</h3>
+      <div class="grid2">
+        <div>
+          <h3>Что делаем</h3>
+          <ul class="tight">
+            <li>Термоголовка на каждый из 6 конвекторов Ntherm (резьба клапана — проверить, предположительно M30×1,5).</li>
+            <li>Один из вариантов головок: Ujin RHT-Z-H367, Aqara SRTS-A01 или Siterwell GS361A-H04 — выбрать один, не суммировать.</li>
+            <li>Сценарии: день / ночь / ушли / отпуск / защита от замерзания; отдельные температурные зоны по комнатам.</li>
+            <li>Ручные термоэлементы остаются как резерв, если автоматика отключена.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Что нужно</h3>
+          <ul class="tight">
+            <li>ZigBee-хаб Ujin: проверить, есть ли ZigBee у существующих Pulse / Lume Luxe / Heat. Если нет — Ujin Pulse с ZigBee (EP-WBZ-T-MNI), 11 090 ₽.</li>
+            <li>Проверить существующий блок управления температурой: модель, где установлен, что коммутирует, есть ли ZigBee.</li>
+            <li>Датчики температуры/влажности: существующий Lume Luxe в гостиной; при необходимости — Ujin Pulse в спальни.</li>
+            <li>Питание термостата 3×1,5 в подрозетник 68 мм — по electro-плану.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Ограничения отопления.</b> Центральный тепловой пункт квартире не подчиняется — регулируются только местные клапаны. Естественная конвекция Ntherm чувствительна к шторам: подол не должен закрывать решётку. Батарейки 2×AA в головках проверять и менять. Не отключать отопление полностью зимой — оставлять защитную температуру по инструкции. Датчики открытия окон в итоговый объём не входят, поэтому сценарий «окно открыто» не планируем.</div>
+
+      <h3>Кондиционирование — 2 внутренних блока Hisense AVE</h3>
+      <div class="grid2">
+        <div>
+          <h3>Что делаем</h3>
+          <ul class="tight">
+            <li>Управление двумя внутренними блоками Hisense AVE-09/15HJFDL центральной VRF-системы.</li>
+            <li>Цель — включение/выключение, режимы, температура, расписание и сценарии в Ujin, если это позволяет штатный интерфейс.</li>
+            <li>Если нативной интеграции нет — управление остаётся на проводном пульте и/или отдельном приложении; в Ujin кондиционеры не попадут.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Что нужно проверить</h3>
+          <ul class="tight">
+            <li>Модель проводного пульта Hisense и наличие интерфейса: сухой контакт, Modbus, сетевой шлюз, Wi-Fi-модуль или совместимость с Ujin.</li>
+            <li>Если интеграция планируется — заложить кабель управления от потолочного блока к доступной сервисной точке до натяжного потолка.</li>
+            <li>Подключение шлюза — только сервисная организация по кондиционированию; фреоновую трассу и запорные вентили не трогать.</li>
+            <li>Люки обслуживания фильтров, дренажа и вентилей — по hvac-плану.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note alarm"><b>Интеграция кондиционеров не подтверждена.</b> Ujin поддерживает сторонние устройства по Wi-Fi, ZigBee и Bluetooth, но конкретный VRF-блок Hisense и его пульт должны быть в списке совместимости или иметь проверяемый шлюз. Не обещать управление кондиционерами из Ujin до проверки паспорта и ответа сервисной организации.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="light">
+    <div class="sec-head"><span class="kicker">Направление 3</span><h2>Свет: существующий Lume Luxe — только настроить</h2><span class="badge muted">без расширения</span></div>
+    <div class="sec-body">
+      <ul class="tight">
+        <li>В работе остаётся только уже установленный <b>Ujin Lume Luxe</b> в гостиной: добавить/проверить в Ujin, выставить яркость, собрать базовые сценарии освещения (утро, вечер, ночь, ушли).</li>
+        <li>Проверить, что лампа/светильник диммируемые, нет мерцания и в подрозетнике есть ноль; иначе диммер работать не будет.</li>
+        <li>Никаких новых диммеров, реле, групп света, LED-лент, управляемых розеток и кабелей к выключателям в итоговый план <b>не закладываем</b>.</li>
+        <li>Свет не требует новых закупок: если Lume Luxe исправен, всё сводится к настройке в приложении Ujin.</li>
+      </ul>
+      <div class="note">Существующие группы освещения и выключатели остаются как есть; Ujin управляет только Lume Luxe в гостиной. Свет в остальных комнатах автоматизировать не планируем.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="actions">
+    <div class="sec-head"><span class="kicker">Порядок работ</span><h2>Что сделать и в каком порядке</h2></div>
+    <div class="sec-body">
+      <div class="phase"><span class="phase-num">0</span><h2>До закупки и электрики</h2></div>
       <ul class="checklist">
-        <li><label><input type="checkbox"><span><b>Переписать все установленные устройства Ujin по паспортам и приложению.</b> Артикул, протокол (Wi-Fi / Bluetooth / ZigBee), помещение, что уже занято, какие каналы и входы свободны.<span class="why">От точной модели зависит, есть ли ZigBee-хаб, сколько докупать головок, датчиков и модулей. В паспорте смешаны Pulse и Lume Luxe — их тоже нужно разделить.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Подтвердить существующий Connect-DIN и его занятость.</b><span class="crit-mark">критично</span><span class="why">По вашим словам, модуль один; с ним связаны пара выключателей и блок управления температурой. Сфотографировать щит и выяснить, какие каналы и входы заняты, что это за блок температуры и какие именно выключатели. Под шторы считаем 6 новых модулей; если существующий можно переиспользовать — скорректировать закупку.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Посчитать DIN-места в ЩК-1.9.</b> Шесть новых Connect-DIN — это 12 новых мест по 36 мм; существующий модуль — ещё 2; плюс автоматы, УЗО, реле. Проверить фактический свободный остаток и заложить 20–30 % резерва.<span class="crit-mark">критично</span><span class="why">Если после сборки щита не останется места, новые реле, диммеры и DIY-модули придётся ставить в отдельный бокс или отказываться от части автоматизации.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Снять маркировку с клапанов Ntherm и проверить существующий блок управления температурой.</b> Подтвердить резьбу M30×1,5 или нужный адаптер; определить модель блока (Ujin Heat?), его модификацию и наличие ZigBee-хаба.<span class="crit-mark">критично</span><span class="why">Автоматизацию отопления делаем полноценно: термоголовка на каждый из 6 конвекторов + датчики в комнатах. Без подходящей резьбы и ZigBee-хаба головки не встанут или не свяжутся.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить модель Нептун и Ujin Aqua-Sense / Aqua Lume.</b> Есть ли у контроллера сухой контакт, к чему подключены датчики, что такое Aqua Lume в паспорте.<span class="why">Нептун остаётся самостоятельной защитой; в Ujin можно завести только сигнал, если это предусмотрено документацией.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить интерфейс управления Hisense.</b> Модель проводного пульта, наличие сухого контакта, Modbus или сетевого шлюза у сервисной организации.<span class="why">Два внутренних блока спрятаны за потолком; после натяжки получить доступ к разъёмам можно только через люк.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Составить карту Wi-Fi 2,4 ГГц.</b> Где стоит роутер, где будет точка доступа у щита, хватает ли покрытия за закрытой металлической дверцей, нужен ли UPS на роутер.<span class="why">Connect-DIN не поддерживает 5 ГГц, а металлический щит сильно гасит сигнал — устройство может «пропасть» после закрытия дверцы.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Зафиксировать максимум-план и рамки DIY.</b> Свет — все группы; отопление — полная автоматизация; вентиляция — максимум управляемых элементов; окна — шторы и датчики открытия; безопасность — все доступные датчики; розетки исключены. Отдельно решить, какие задачи берёт на себя ESP32/Arduino и кто будет их прошивать и обслуживать.<span class="why">Максимум нужен, чтобы ничего не забыть; вычеркнуть лишнее проще, чем добавлять кабель после отделки.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Завести аккаунт Ujin и подготовить телефон.</b> Аккаунт на постоянный номер, телефон в сети 2,4 ГГц, фото серийных номеров, доступ к настройкам роутера.<span class="why">Без этого монтаж и настройка встанут; серийник с корпуса в щите потом фотографировать неудобно.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить точные модели установленных устройств Ujin.</b> Ujin Pulse / Lume Luxe / блок температуры: артикулы, протоколы, есть ли ZigBee-хаб.<span class="why">От этого зависит, нужен ли отдельный ZigBee-хаб для термоголовок и ZigBee-штор.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Выбрать вариант штор: 1, 2, 3A, 3B или 4.</b><span class="why">От выбора зависят закупка модулей/карнизов, наличие локальных боксов и приложение.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Замерить 6 окон и шторы.</b> Ширина, высота 2,5–2,7 м, вес ткани, тип карниза, длина трека; проверить, что подол не перекрывает решётку Ntherm.<span class="why">От ширины и веса зависит цена карниза и допустимая нагрузка мотора.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить существующие розетки у окон и Wi-Fi 2,4 ГГц.</b> Розетка должна быть постоянно под напряжением; сигнал Wi-Fi должен доходить до ниши/бокса.<span class="why">Питание штор берём на месте, без кабелей от щита; слабый Wi-Fi у окна ломает сценарии.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить клапаны Ntherm и блок температуры.</b> Подтвердить резьбу M30×1,5 или адаптер; определить модель блока температуры и наличие ZigBee.<span class="why">Без этого нельзя заказывать 6 термоголовок.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить интерфейс Hisense.</b> Модель пульта, наличие шлюза/Modbus/сухого контакта, возможность интеграции в Ujin.<span class="why">После натяжного потолка доступ к разъёмам только через люк.</span></span></label></li>
+      </ul>
+      <div class="note alarm"><b>Кабели штор от щита не прокладываем.</b> В плане электрики оставить только местное питание от розеток у окон и локальные короткие подключения. Кабели 5×1,5 от ЩК-1.9 к окнам и 6 модулей Connect-DIN в центральном щите — из прежней версии плана и не используются.</div>
+
+      <div class="phase" style="margin-top:22px"><span class="phase-num">1</span><h2>До натяжных потолков</h2></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span><b>Сделать ниши под карнизы и люки доступа к моторам.</b> Размеры — по выбранному карнизу; кабели/питание — по выбранному варианту штор.<span class="why">После натяжки переделка ниши означает переделку потолка.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить подол штор относительно решёток Ntherm.</b><span class="why">Ткань не должна перекрывать естественную конвекцию.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Оставить люки к фильтрам, дренажу и вентилям кондиционеров.</b><span class="why">Обслуживание кондиционеров без люка невозможно.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Если планируется шлюз Hisense — заложить кабель управления до потолка.</b> Только после проверки интерфейса с сервисной организацией.<span class="why">Универсальный кабель без понимания интерфейса не гарантирует интеграцию.</span></span></label></li>
       </ul>
 
-      <div class="phase" style="margin-top:22px"><span class="phase-num">1</span><h2>До электрики — 25–31.01.2027</h2></div>
-      <p class="sub">Закладываются только кабели и закладные; модули и моторы можно покупать позже.</p>
+      <div class="phase" style="margin-top:22px"><span class="phase-num">2</span><h2>После чистовых: монтаж и настройка</h2></div>
       <ul class="checklist">
-        <li><label><input type="checkbox"><span><b>Проложить шесть кабелей 5×1,5 от щита к каждому окну.</b> В бокс у карниза: L, N, PE, «открыть», «закрыть».<span class="crit-mark">критично</span><span class="why">После штукатурки и натяжного потолка трасса закрыта; добавить кабель к окну без вскрытия отделки нельзя.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проложить шесть кабелей 3×0,75 от выключателей у окон к боксам карнизов.</b> Выключатель на три положения: открыть / стоп / закрыть.<span class="why">Ручное управление должно работать без интернета и приложения; это условие из анкеты.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Если нужны проводные датчики открытия — проложить 2×0,75 от каждого окна и входной двери к щиту.</b> Не в одной гофре с 230 В.<span class="why">Проводной геркон дешевле и не требует батареек, но кабель нужен до штукатурки; беспроводной датчик Ujin — запасной вариант.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Подготовить питание термостата, ноль во всех выключателях света и место под диммеры/реле.</b> 3×1,5 к термостату в подрозетник 68 мм; проверить ноль у Lume Luxe и во всех выключателях; если автоматизируем весь свет — разделить группы и заложить питание локальных модулей.<span class="why">Без нуля диммер не заработает; для всего света в щите должно хватить места под реле и диммеры.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Если планируется интеграция Нептун — заложить 2×0,75 от контроллера к щиту.</b> Заранее проверить, что это именно сухой контакт, а не выход под напряжение.<span class="why">Подключать 230 В к низковольтному входу Connect-DIN нельзя; вмешательство в плату Нептун недопустимо.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Заложить кабель питания и UTP/витую пару к месту точки доступа или роутера у щита.</b><span class="why">Точка доступа рядом с металлическим щитом нужна для стабильной связи; кабель по готовой отделке тянуть неудобно.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Заложить место и низковольтное питание под DIY-модули ESP32/Arduino и шлюзы.</b> В слаботочном щите — 5/12/24 В с запасом, место на DIN-рейке или полке, вводы UTP/витой пары и сухих контактов, корпуса с вентиляцией.<span class="why">DIY-модули и шлюзы Modbus/MQTT не появляются сами: без питания, корпуса и свободного места их придётся лепить на скотч поверх готовой отделки.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Если нужна интеграция Hisense или приточной установки — заложить кабель управления до доступной сервисной точки.</b> Только после консультации с монтажниками и проверки интерфейса.<span class="why">После потолка доступ только через люк; универсальный «кабель на всякий случай» без понимания интерфейса не гарантирует подключение.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Сфотографировать и подписать все новые трассы, коробки и выводы.</b> Номера кабелей, назначение, привязка к стене.<span class="why">Через год без подписей не найти нужный кабель; фото скрытых работ пригодятся при приёмке.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Установить и настроить шторы по выбранному варианту.</b> Для локальных контроллеров — боксы, питание, короткие сухие контакты; для ZigBee/Wi-Fi — подключить карнизы и объединить 6 моторов в 3 группы.<span class="why">Проверить ручное управление и ограничители хода; сценарии не должны быть единственным способом открыть шторы.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Завести/проверить ZigBee-хаб и термоголовки отопления.</b> Спарить 6 головок, проверить ход клапанов, задать расписание и защитную температуру.<span class="why">Батарейки и адаптеры проверить до отопительного сезона; один ZigBee-хаб может обслуживать и шторы, и головки.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Настроить существующий Lume Luxe.</b> Проверить диммирование, отсутствие мерцания, собрать базовые сценарии света.<span class="why">Новых светильников и реле не покупаем; задача только настроить то, что уже есть.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Проверить кондиционеры по результату интеграции.</b> Если шлюз/интерфейс найден — добавить в Ujin и проверить команды; если нет — оставить штатный пульт/отдельное приложение.<span class="why">Не закладывать зависимость от неподтверждённой интеграции.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Зафиксировать итог.</b> Названия групп и сценариев, права семьи, фото ниш и щитов, отметка о выбранных моделях.<span class="why">Через год без подписей трудно вспомнить, где какой мотор и контроллер.</span></span></label></li>
       </ul>
-      <div class="note alarm"><b>Не трогать УВП и общедомовую вентиляцию.</b> Отвод УВП в коллекторе сохраняется; вытяжку санузлов и кухни не соединять с приточным пленум-боксом и кондиционерами. Эти решения уже зафиксированы в разделах воды и кондиционирования.</div>
-
-      <div class="phase" style="margin-top:22px"><span class="phase-num">2</span><h2>До натяжных потолков — 22–28.03.2027</h2></div>
-      <p class="sub">Всё, что связано с карнизами, воздуховодами и обслуживанием, должно быть готово до полотна.</p>
-      <ul class="checklist">
-        <li><label><input type="checkbox"><span><b>Сделать шесть ниш под карнизы с закладными.</b> Размеры — по паспорту выбранного карниза и мотора, а не «на глаз».<span class="crit-mark">критично</span><span class="why">Ошибиться с нишей после натяжки — переделывать потолок; трек и мотор крепятся к базовому потолку или закладной, не к полотну.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Обеспечить доступ к моторам и кабелям.</b> Люк или съёмный участок в нише; кабель заведён в бокс.<span class="why">Мотор и концевики придётся обслуживать или менять.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить подол штор относительно решёток Ntherm.</b> Ткань не должна перекрывать естественную конвекцию; поднять подол или вынести трек.<span class="why">Длинная штора оставляет тепло за тканью; датчик температуры будет видеть одно, а комната — другое.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Оставить люки доступа к фильтрам, насосам и заслонкам кондиционеров и вентиляции.</b> Места согласовать с hvac-планом.<span class="why">Без люка фильтр и дренаж не обслужить, а при протечке придётся вскрывать полотно.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Сфотографировать ниши, закладные, кабели и трассы до натяжки полотна.</b><span class="why">Это скрытые работы; после монтажа потолка доказать расположение можно только снимками.</span></span></label></li>
-      </ul>
-
-      <div class="phase" style="margin-top:22px"><span class="phase-num">3</span><h2>После чистовых: монтаж, запуск, расширение</h2></div>
-      <p class="sub">База запускается сразу после отделки; расширение — после заезда, без спешки.</p>
-      <ul class="checklist">
-        <li><label><input type="checkbox"><span><b>Закупить модули, моторы, карнизы, выключатели и термоголовки по подтверждённым моделям.</b><span class="why">Пока резьба, версия Heat и количество Connect-DIN не подтверждены, закупка может оказаться лишней.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Смонтировать Connect-DIN в щите и промаркировать каналы.</b> Проверить, что «открыть» и «закрыть» одного окна не включаются одновременно.<span class="why">Одновременное включение — удар по мотору и реле; без подписи каналов потом не понять, что чем управляет.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Установить и отрегулировать моторы штор, концевики и выключатели 3 положения.</b> Проверить ручное управление без Wi-Fi.<span class="why">Сценарии не должны быть единственным способом открыть шторы.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Настроить приложение Ujin: устройства, помещения, права семьи, прошивки.</b> Названия каналов и сценариев — человеческие.<span class="why">Без внятных имён голосовые команды и сценарии путаются; второго члена семьи нужно добавить в доступ.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Запустить отопление: спарить головки, проверить ход клапанов, задать расписание и защитную температуру.</b><span class="why">Термоголовка должна реально двигать шток; батарейки и адаптеры проверить до отопительного сезона.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить свет: все группы, диммеры, минимальную нагрузку, отсутствие мерцания, логику кнопок.</b><span class="why">Светодиодные лампы могут мигать или не тянуть минимальную нагрузку; это выясняется на месте. Управляемые розетки в план не входят.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить DIY-модули ESP32/Arduino и шлюзы: питание, изоляцию, корпус, связь, watchdog и ручной режим.</b><span class="why">Самодельный модуль не должен быть единственной точкой отказа; при зависании или пропаже сети всё критичное должно продолжать работать вручную.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Собрать и протестировать базовые сценарии и уведомления.</b> Утро, вечер, ночь, ушли, пришли, окно открыто, отпуск; проверить ручной приоритет.<span class="why">Сценарий, который конфликтует с ручным выключателем, будет раздражать и его отключат.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Проверить защиту от протечек и дым/газ по инструкциям производителей.</b> Нептун — отдельно; при интеграции — тест уведомления.<span class="why">Автономная защита должна работать даже при выключенном Wi-Fi и приложении.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>Записать серийные номера, SSID, карту каналов и фото щита; убрать личные данные из публичных файлов.</b><span class="why">Это документация обслуживания; в публичный репозиторий личные данные не попадают.</span></span></label></li>
-      </ul>
-      <div class="note"><b>После заезда — только то, что не требует вскрытия отделки.</b> Новые сценарии, датчики на батарейках, голосовые помощники, панель, замок, камера, шлюз кондиционирования. Если для направления нужен новый кабель в стене или потолке — оно должно было попасть в фазы 1–2; после отделки это отдельный ремонт.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="directions">
-    <div class="sec-head"><span class="kicker">Подробно по каждому направлению</span><h2>Направления: возможности, устройства, ограничения</h2></div>
-    <div class="sec-body">
-      <p class="sub">Ниже — то, что реально можно собрать на Ujin и вокруг него в этой квартире. Сначала базовые направления, затем безопасность, климат, сценарии и расширения. Для каждого направления указано, что подключается к Ujin, что нужно купить или проверить и где ограничения.</p>
-      <p class="jump"><a href="#d-curtains">Шторы</a> · <a href="#d-light">Свет</a> · <a href="#d-heat">Отопление</a> · <a href="#d-water">Вода и протечки</a> · <a href="#d-openings">Двери и окна</a> · <a href="#d-safety">Безопасность</a> · <a href="#d-access">Доступ и камера</a> · <a href="#d-hvac">Кондиционирование</a> · <a href="#d-vent">Вентиляция</a> · <a href="#d-sensors">Датчики</a> · <a href="#d-scenes">Сценарии</a> · <a href="#d-control">Управление и голос</a> · <a href="#d-network">Сеть и щит</a> · <a href="#d-monitoring">Мониторинг и API</a> · <a href="#d-diy">ESP32 / Arduino</a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="d-curtains">
-    <div class="sec-head"><span class="kicker">Направление · база</span><h2>Шторы и солнцезащита</h2><span class="badge">первая очередь</span></div>
-    <div class="sec-body">
-      <p class="sub">Шесть панорамных окон: гостиная-кухня — 2 (широкое и короткое), большая спальня — 3 (два широких и короткое), малая спальня — 1 (широкое). Тюль остаётся ручным, автоматизируем только тёмные шторы: один мотор, один трек и один модуль на окно.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Открытие утром по расписанию или восходу; в будни и выходные — разное время.</li>
-            <li>Закрытие вечером по закату или в заданное время, отдельно по комнатам.</li>
-            <li>Сценарий «уезжаем»: закрыть все шторы и выключить свет.</li>
-            <li>Имитация присутствия в отпуске: разные шторы в разное время.</li>
-            <li>Ручной выключатель у окна в любой момент, даже без интернета.</li>
-            <li>Опция: закрытие от солнца по датчику освещённости в гостиной — только если датчик реально стоит в нужной зоне.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Мотор с входом «сухой контакт» и встроенными концевиками — по одному на окно.</li>
-            <li>Ujin Connect-DIN: два канала на окно — «открыть» и «закрыть»; всего 6 модулей.</li>
-            <li>Выключатель 3 положения у каждого окна: открыть / стоп / закрыть.</li>
-            <li>Скрытая потолочная ниша, закладная и люк доступа к мотору.</li>
-            <li>Кабели: 5×1,5 от щита к боксу (L, N, PE, открыть, закрыть) и 3×0,75 от выключателя.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Ограничения.</b> Connect-DIN не получает положение шторы, если мотор не отдаёт обратную связь: сценарии работают по командам и концевикам, а не «открыть на 37 %». Для широких окон момент мотора подбирается по длине трека и весу ткани. Второй ряд (тюль) потребует ещё один трек и ещё один модуль на окно — в базу не входит. Подол 1–2 см над полом может перекрывать решётку Ntherm: поднять выше решётки или вынести трек.</div>
-      <div class="note alarm"><b>Проверить до закупки:</b> ширину каждого окна и требуемый момент; глубину и ширину ниши по паспорту карниза; фактическое наличие и занятость уже установленного Connect-DIN; цену и поставку моторов/треков.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-light">
-    <div class="sec-head"><span class="kicker">Направление · весь свет</span><h2>Свет</h2><span class="badge">максимум</span></div>
-    <div class="sec-body">
-      <p class="sub">Цель — управлять всем светом, а не только гостиной: люстры, точечные светильники, подсветка, кухня, коридор, санузлы, спальни. Управляемые розетки исключены по вашему решению — обычные розетки остаются обычными. В гостиной уже есть Ujin Lume Luxe: диммер с датчиками, точный набор проверить по модели.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Все группы света в сценариях: утро, вечер, ночь, «ушли», «пришли», отпуск, гости/уборка.</li>
-            <li>Плавное диммирование там, где оно возможно: гостиная, спальни, дежурный свет; LED-ленты — через отдельный диммер.</li>
-            <li>Ночная подсветка по движению в коридоре и санузле; отдельный мягкий ночной сценарий.</li>
-            <li>Централизованное «выключить всё» и управление комнатами с кнопок, панели и голосом.</li>
-            <li>Имитация присутствия в отпуске по расписанию.</li>
-            <li>Нестандартные светильники и группы без Ujin-модуля — через ESP32/Arduino с изолированными реле и сохранением ручного выключателя.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Составить реестр всех групп освещения по electro-plan: лампа/люстра/лента, ноль в выключателе, мощность и пусковой ток драйвера.</li>
-            <li>Диммеры Ujin Lume / Lume-in / Lume-pro — для плавного света; Lume-led — для светодиодных лент (уточнить актуальную линейку и совместимость).</li>
-            <li>Реле Connect-DIN или встраиваемые Connect-in — для групп «вкл/выкл»; 2 DIN-места на каждый Connect-DIN. Шесть модулей под шторы занимают 12 каналов, поэтому свет — отдельные модули.</li>
-            <li>Для нестандартных групп — ESP32/Arduino с реле/диммером, только через сертифицированный драйвер/блок питания и с ручным выключателем.</li>
-            <li>Каждая группа выделяется в щите и маркируется; ручные выключатели остаются рабочими.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note alarm"><b>Пределы и правила.</b> Для светодиодных светильников и драйверов на канале Connect-DIN — не более 1 А, иначе модуль выходит из строя и гарантия не действует. Для резистивной нагрузки — до 16 А при 250 В. Реле не диммирует: плавный свет — только через диммер. Для диммеров нужны диммируемые лампы и драйверы, иначе мерцание. Управляемые розетки не планируем.</div>
-      <div class="note"><b>Проверить до закупки:</b> сколько всего групп света и какие нужны в сценариях; где есть ноль; какие лампы и ленты диммируются; сколько DIN-мест останется после 6 Connect-DIN под шторы под диммеры и реле света; где стоит Lume Luxe и что он питает; что за «2 силовые розетки 16 А» указаны в плане щита (в наш план они не входят).</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-heat">
-    <div class="sec-head"><span class="kicker">Направление · максимум</span><h2>Отопление и микроклимат</h2><span class="badge">полная автоматизация</span></div>
-    <div class="sec-body">
-      <p class="sub">6 внутрипольных водяных конвекторов Ntherm, Q=405–1215 Вт, естественная конвекция. Система двухтрубная коллекторная, тепловой пункт центральный; квартира регулирует только местные клапаны, а не ЦТП. По вашему решению автоматизацию отопления делаем полноценно: термоголовка на каждый конвектор, датчики в комнатах, сценарии и увязка с окнами. Существующий блок управления температурой используем, если его версия и протокол подходят.</p>
-      <p class="note"><b>Документы Ntherm:</b> <a href="../docs/pasporta/heating/2026-12-27_ntherm_300.110_passport.pdf" target="_blank">паспорт</a> · <a href="../docs/pasporta/heating/2026-12-27_ntherm_300.110_manual.pdf" target="_blank">руководство по монтажу и эксплуатации</a> · <a href="../docs/index.html">все документы</a></p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Отдельные температурные сценарии: день, ночь, ушли, отпуск, защита от замерзания.</li>
-            <li>Регулировка по комнатам: гостиная-кухня (2 конвектора), большая спальня (3), малая спальня (1).</li>
-            <li>Пауза отопления при открытом окне и возврат после закрытия с задержкой — по датчикам открытия.</li>
-            <li>Мониторинг температуры и влажности в каждой комнате; уведомления о переохлаждении.</li>
-            <li>Диагностика коллектора: датчики температуры подачи и обратки через 1-Wire + ESP32 — видеть, греет ли каждый контур, и подбирать балансировку.</li>
-            <li>Если появятся зональные приводы или насос контура — управление через сухой контакт/реле; ЦТП и общедомовые стояки не трогать.</li>
-            <li>Ручные термоэлементы остаются как резерв при отказе автоматики.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>6 термоголовок под резьбу клапана Ntherm: Aqara SRTS-A01, Siterwell GS361A-H04 или Ujin RHT-Z-H367 — один вариант, M30×1,5 проверить.</li>
-            <li>ZigBee-хаб Ujin: Ujin Pulse с ZigBee, Ujin Heat с ZigBee или диммер с ZigBee. Если существующий блок температуры не умеет ZigBee-хаб — добавить хаб или заменить блок.</li>
-            <li>Проверить существующий блок управления температурой: артикул, где стоит, что коммутирует, есть ли ZigBee.</li>
-            <li>Датчики температуры/влажности как минимум в спальнях; гостиная закрыта Lume Luxe, но точный набор сенсоров проверить. Для максимального варианта — Ujin Pulse 8-в-1 или совместимые датчики в каждую комнату.</li>
-            <li>Питание термостата 3×1,5 в подрозетник 68 мм — уже в плане электрики.</li>
-            <li>Опционально: ESP32 с датчиками DS18B20 на коллекторе и MQTT/Home Assistant — для мониторинга, не для управления клапанами напрямую.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Вариант термоголовки</th><th>Что известно</th><th>Что проверить</th></tr></thead>
-          <tbody>
-            <tr><td>Ujin RHT-Z-H367</td><td>Родная, M30×1,5, 5–35 °C, 2×AA, нужен ZigBee-хаб Ujin</td><td>Есть ли в наличии, подходит ли адаптер к клапану, хватает ли хаба</td></tr>
-            <tr><td>Aqara SRTS-A01</td><td>Указана в официальном списке совместимости Ujin (по данным сметы)</td><td>Точная версия, комплект адаптеров, работа через ZigBee-хаб Ujin</td></tr>
-            <tr><td>Siterwell GS361A-H04</td><td>Указана в официальном списке совместимости Ujin (по данным сметы)</td><td>Точная версия, адаптеры, работа через ZigBee-хаб Ujin</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Ограничения.</b> Центральный тепловой пункт не подчиняется квартире — можно влиять только на местные клапаны. Естественная конвекция Ntherm чувствительна к шторам и мебели: подол не должен закрывать решётку. Батарейки 2×AA в головках нужно менять и проверять уведомления о разряде. Не отключать отопление полностью зимой: оставлять защитную температуру по инструкции. Самодельные реле и ESP32 не ставим в разрыв аварийной защиты и не управляем ими ЦТП; управление водяным отоплением — только сертифицированными термоприводами.</div>
-      <div class="note alarm"><b>Блокер закупки:</b> снять маркировку с латунной гайки клапана Ntherm и подтвердить резьбу; проверить существующий блок управления температурой и наличие ZigBee-хаба. Без этого нельзя заказывать шесть головок; после проверки — заказывать полный комплект на 6 конвекторов.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-water">
-    <div class="sec-head"><span class="kicker">Направление · безопасность</span><h2>Вода и защита от протечек</h2><span class="badge muted">Нептун + максимум датчиков</span></div>
-    <div class="sec-body">
-      <p class="sub">В квартире уже стоит автономная защита от протечек «Нептун»: контроллер, проводные датчики и шаровые краны с электроприводами. Она перекрывает воду сама, без Ujin. Отдельно в паспорте указаны Ujin Aqua-Sense и Ujin Aqua Lume — их роль нужно уточнить. В максимуме добавляем датчики во все мокрые точки и выводим сигнал Нептуна в Ujin/ESP32 для оповещения.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Оставить Нептун как основную аварийную защиту — он работает без Wi-Fi и приложения.</li>
-            <li>Завести в Ujin сигнал от Нептуна: уведомление, включение света, сценарий оповещения.</li>
-            <li>Если датчики Ujin Aqua-Sense уже подключены к Ujin — видеть их в приложении и получать уведомления.</li>
-            <li>Датчики протечки во всех мокрых точках: под мойкой, за стиральной и посудомоечной машиной, у коллектора, в обоих санузлах, у водонагревателя — если он появится.</li>
-            <li>Максимум: контроль расхода воды по счётчикам с импульсным выходом и журнал расхода — позже, если счётчики это поддерживают.</li>
-            <li>ESP32 может собирать дополнительные датчики протечки и сигнал Нептуна в Home Assistant/Ujin, но не управлять аварийным перекрытием.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Уточнить модель контроллера Нептун и наличие сухого контакта; по инструкции Ujin это может быть только отдельный выход серии ProW.</li>
-            <li>При интеграции — 2×0,75 от контроллера Нептун до входа Connect-DIN; работы согласовать с электриком и по документации Нептуна.</li>
-            <li>Если входов Connect-DIN не хватает — дискретные датчики можно завести на ESP32/Arduino через изолированные входы и MQTT; только вторичный контур уведомления.</li>
-            <li>Не вскрывать плату Нептун и не подключать его выходы под напряжение к низковольтным клеммам.</li>
-            <li>Проверить, что такое Ujin Aqua Lume в паспорте: датчик, контроллер или индикатор; в открытом каталоге Ujin такого названия мы не нашли.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note alarm"><b>Не дублировать перекрытие.</b> Если Нептун уже управляет кранами, не ставить на те же краны приводы Ujin Aqua и не пытаться управлять ими из двух систем. Две автоматики на одном клапане — конфликт и риск. Ujin и ESP32 могут принимать сигнал и уведомлять, но аварийное перекрытие остаётся за Нептуном.</div>
-      <div class="note">УВП (устройство внутриквартирного пожаротушения) не отключать и не терять при переносе коллектора; доступ к арматуре, водомерам и УВП сохраняется через шкафчик с люком.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-openings">
-    <div class="sec-head"><span class="kicker">Направление · максимум</span><h2>Двери, окна и датчики открытия</h2><span class="badge muted">все 6 окон + дверь</span></div>
-    <div class="sec-body">
-      <p class="sub">В паспорте указан один геркон без производителя. Он может быть частью сигнализации, домофона или просто отдельным датчиком — нужно найти его и понять, куда он подключён. В максимуме ставим датчик открытия на каждое из 6 окон и на входную дверь; по желанию — на створки, которые реально открываются.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Сценарий «окно открыто»: пауза отопления или выключение кондиционера, возврат после закрытия.</li>
-            <li>Сценарий «ушли»: проверка, что все окна и входная дверь закрыты, уведомление, если нет.</li>
-            <li>Уведомление о входной двери: кто-то открыл, дверь долго открыта.</li>
-            <li>Связка с охранным сценарием: датчики открытия + движение, но без обещания функций охранной компании.</li>
-            <li>Датчики на все 6 окон и входную дверь; для нестандартных створок — геркон/магнитный датчик с сухим контактом.</li>
-            <li>Сводка «какие окна открыты» в приложении или на панели Home Assistant.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Проводные герконы на входы Connect-DIN — до 2 входов на модуль; проверить, что сценарий по входу поддерживается приложением.</li>
-            <li>Кабель 2×0,75 от каждого окна и входной двери к щиту — отдельно от 230 В, до штукатурки.</li>
-            <li>Если входов Connect-DIN не хватает — ESP32/расширитель дискретных входов; связь с Ujin через сухой контакт или Home Assistant.</li>
-            <li>Альтернатива без кабеля — беспроводные датчики Ujin или совместимые; батарейки и проверка связи.</li>
-            <li>Для замка/домофона — отдельное направление ниже.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Ограничения.</b> Геркон — датчик открытия, а не полноценная охранная сигнализация: он не заменяет сертифицированную систему и не гарантирует защиту от взлома. Проводной вариант дешевле по батарейкам, но требует кабеля; беспроводной проще добавить позже. На каждое окно — отдельный датчик, чтобы сценарий отопления понимал, какое именно окно открыто.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-safety">
-    <div class="sec-head"><span class="kicker">Направление · максимум</span><h2>Безопасность: дым, газ, движение, сирена и оповещение</h2><span class="badge muted">максимальный контур</span></div>
-    <div class="sec-body">
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Датчики дыма: локальная сирена и уведомление в Ujin/Home Assistant, сценарий включить свет.</li>
-            <li>Датчик газа (если в квартире есть газ): локальная сигнализация, уведомление и закрытие клапана сертифицированной системой.</li>
-            <li>Датчики движения/присутствия в коридоре, санузлах, гостиной и спальнях — свет, ночной режим, проверка присутствия, тревожное событие.</li>
-            <li>Сирена, тревожная кнопка и (при необходимости) датчик разбития стекла — локальное оповещение и уведомления.</li>
-            <li>Единый сценарий оповещения семьи: свет, сирена, уведомления, панель/голос.</li>
-            <li>Журнал событий и регулярная проверка работоспособности вместе с датчиками протечки и открытия.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Дым, газ, сирена и тревожная кнопка — только сертифицированные устройства с инструкцией и питанием; Ujin-совместимые или с сухим контактом.</li>
-            <li>Газовое оборудование и клапан — монтаж специализированной организации; самостоятельная установка недопустима.</li>
-            <li>Датчики движения/присутствия — Ujin Pulse/Lume или совместимые; при отсутствии нужного типа — ESP32 + датчик движения/присутствия и MQTT в Home Assistant.</li>
-            <li>Для дополнительных датчиков и сирены — отдельные кабели питания/сигнала или беспроводные устройства; места продумать до чистовых.</li>
-            <li>Проверить, есть ли газовая плита или колонка: в проекте это не зафиксировано; от этого зависит газовый контур.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note alarm"><b>Безопасность не зависит от Wi-Fi и DIY.</b> Уведомление в Ujin/Home Assistant — дополнение, а не замена локальной сертифицированной сигнализации. ESP32/Arduino — только для вспомогательных датчиков и уведомлений: не для управления газовым клапаном, аварийным перекрытием воды или пожарной сигнализацией. Не программировать сценарии, которые могут отключить или заглушить аварийный датчик. Системы дыма и газа работают автономно.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-access">
-    <div class="sec-head"><span class="kicker">Направление · максимум, опция</span><h2>Доступ, замок, домофон и камера</h2><span class="badge muted">модели не выбраны</span></div>
-    <div class="sec-body">
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Умный замок или электромеханическая задвижка с доступом по коду, телефону и гостевому ключу.</li>
-            <li>Сценарий «пришли» по датчику входной двери: свет в коридоре, снятие охраны, комфортная температура.</li>
-            <li>Уведомления об открытии двери и о долго открытой двери.</li>
-            <li>Видеодомофон или камера у входной двери с просмотром с телефона.</li>
-            <li>Контроллер доступа Ujin Key — если выбранный замок и дверь с ним совместимы.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Проверить Ujin Key и конкретные замки/приводы в официальном списке совместимости; заранее уточнить тип входной двери.</li>
-            <li>Питание и UTP у входной двери; при камере — PoE или отдельное питание, проверить место в слаботочном щите Nova 24+4.</li>
-            <li>Для домофона — требования управляющей компании и совместимость с общедомовой системой.</li>
-            <li>Если штатной интеграции нет — ESP32/сухой контакт для уведомлений о двери и управления дополнительным реле; не вмешиваться в общедомовой домофон без согласования.</li>
-            <li>Резерв: механический ключ и батарейное питание замка.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Ограничения.</b> Камера и домофон часто работают в отдельном приложении — единый интерфейс Ujin не обещать без проверки модели. Запись в облако и доступ с телефона — это персональные данные и приватность: выбрать локальное хранение или защищённый облачный аккаунт, не публиковать кадры. Это направление не влияет на запуск базовых систем и делается после заселения.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-hvac">
-    <div class="sec-head"><span class="kicker">Направление · максимум, исследовать</span><h2>Кондиционирование</h2><span class="badge muted">интеграция не подтверждена</span></div>
-    <div class="sec-body">
-      <p class="sub">Два внутренних канальных блока Hisense AVE-09/15HJFDL подключены к центральной VRF-системе здания; управление — проводным пультом. Внутренние блоки и воздуховоды скрыты за потолком, трассы и дренаж — по hvac-плану.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Расписание включения/выключения и температуры по зонам, если появится шлюз.</li>
-            <li>Охлаждение перед приходом домой.</li>
-            <li>Блокировка охлаждения при открытом окне (по датчику открытия).</li>
-            <li>Уведомления об ошибке или фильтре; напоминания об обслуживании.</li>
-            <li>Согласование с отоплением: не греть и не охлаждать одновременно, если оба контура доступны из сценариев.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Проверить модель проводного пульта и наличие интерфейса: сухой контакт, Modbus, сетевой шлюз, Wi-Fi-модуль или совместимость с Ujin.</li>
-            <li>Если интеграция нужна — заложить кабель управления от потолочного блока к доступной сервисной точке до натяжки потолка.</li>
-            <li>Монтаж и подключение шлюза — только сервисная организация по кондиционированию; фреоновую трассу и запорные вентили не трогать.</li>
-            <li>Для максимального варианта — независимое управление двумя зонами/блоками, если это позволяет штатный контроллер VRF; уточнить у сервисной организации.</li>
-            <li>Если родной шлюз недоступен, но есть Modbus/RS-485 или дискретные входы — ESP32/Modbus-мост может стать переходником в Home Assistant; связь с Ujin — через сухой контакт или сценарий. Только по паспорту и без вмешательства в силовую часть.</li>
-            <li>Если родного шлюза нет — оставить штатный пульт и отдельное приложение; это не блокирует запуск квартиры.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note alarm"><b>Не обещать нативную интеграцию заранее.</b> Ujin поддерживает сторонние устройства по Wi-Fi, ZigBee и Bluetooth, но конкретная модель VRF-блока и пульта должна быть в списке совместимости или иметь проверяемый шлюз. Иначе автоматизация кондиционера останется в отдельном приложении или на проводном пульте. Трассы и дренаж — по правилам hvac-плана; люки обслуживания обязательны.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-vent">
-    <div class="sec-head"><span class="kicker">Направление · максимум, проектировать</span><h2>Вентиляция и качество воздуха</h2><span class="badge muted">управляемая вентиляция</span></div>
-    <div class="sec-body">
-      <p class="sub">В максимуме проектируем управляемую вентиляцию: индивидуальную приточную или приточно-вытяжную установку, локальные вентиляторы и моторные заслонки, датчики CO₂ и влажности. Сейчас общедомовая механическая вытяжка уже подключена застройщиком и неуправляема из квартиры; общедомового притока нет, пленум-бокс притока пока не подключён.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Мониторинг CO₂, влажности и температуры в гостиной, спальнях, санузлах; уведомления «пора проветрить».</li>
-            <li>Управление приточной установкой или приточно-вытяжной ПВУ по расписанию, CO₂, влажности, присутствию и сценарию «ушли».</li>
-            <li>Управление моторными заслонками, приточными/вытяжными вентиляторами и байпасом — через реле, сухой контакт или Modbus.</li>
-            <li>Локальные вытяжные вентиляторы в санузлах с датчиком влажности/движения — если это допустимо проектом вентиляции.</li>
-            <li>Максимум: связка «CO₂ высокий → увеличить приток; окна открыты → снизить/остановить приточно-вытяжную установку; ушли → минимальный режим».</li>
-            <li>Для установок без готовой интеграции — ESP32/Modbus-шлюз или сухие контакты; управление только низковольтными цепями и штатными входами.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Решить, будет ли индивидуальная ПВУ/приточная установка. Без неё автоматизировать общедомовую вытяжку нельзя — остаются датчики и локальные вентиляторы, если их разрешит проект.</li>
-            <li>Для ПВУ: место, питание 230 В, кабель управления (сухой контакт/Modbus/0–10 В), доступ к фильтрам, заслонкам и насосу конденсата.</li>
-            <li>Для заслонок/вентиляторов: 230 В или 24 В питание, реле/сухой контакт Ujin или ESP32, отдельный автомат и защита; пусковой ток учесть.</li>
-            <li>Датчики CO₂/влажности: проверить, есть ли CO₂ в Lume Luxe/Pulse; иначе Ujin Pulse 8-в-1 или совместимый датчик; при отсутствии готового — ESP32 + датчик CO₂/VOC и MQTT в Home Assistant.</li>
-            <li>В слаботочном щите — место и питание 5/12/24 В под ESP32/Modbus-мост.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Ограничения.</b> Не соединять вытяжку санузлов и кухни с приточным пленум-боксом и кондиционерами; не ставить заслонку, перекрывающую обязательную вытяжку. Любые изменения воздухообмена согласовать с hvac-планом и обслуживающей организацией. Без управляемой вентиляции датчик CO₂ — только мониторинг и подсказка открыть окно.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-sensors">
-    <div class="sec-head"><span class="kicker">Направление · расширение</span><h2>Датчики и присутствие</h2><span class="badge muted">добавить после аудита</span></div>
-    <div class="sec-body">
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Что измеряем</th><th>Где нужен</th><th>Зачем</th><th>Как подключаем</th></tr></thead>
-          <tbody>
-            <tr><td>Движение и освещённость</td><td>Гостиная — есть в Lume Luxe; в максимуме — коридор, санузел, спальни</td><td>Свет по движению, ночная подсветка, проверка присутствия</td><td>Ujin Pulse / Lume Luxe; для других комнат — отдельные датчики Ujin</td></tr>
-            <tr><td>Присутствие (mmWave)</td><td>Гостиная, кабинет/спальня, коридор</td><td>Человек сидит неподвижно — свет и климат не выключаются; более точные сценарии</td><td>Готового устройства Ujin может не быть; ESP32 + mmWave-датчик и MQTT/Home Assistant — исследовать</td></tr>
-            <tr><td>Температура и влажность</td><td>Гостиная — есть; в максимуме — каждая спальня и коридор</td><td>Климат, уведомления, логика отопления</td><td>Ujin Pulse или совместимый датчик; беспроводной проще; для коллектора — DS18B20 + ESP32</td></tr>
-            <tr><td>CO₂ / VOC</td><td>Гостиная, спальни</td><td>Проветривание, качество сна и воздуха</td><td>Проверить наличие CO₂ в Lume Luxe / Pulse 8-в-1; иначе отдельный датчик или ESP32 + датчик CO₂/VOC</td></tr>
-            <tr><td>Протечка</td><td>Под мойкой, за машинами, у коллектора, в санузлах</td><td>Аварийное уведомление и контроль</td><td>Нептун — основная защита; Ujin Aqua-Sense — дополнительный контур, если совместим</td></tr>
-            <tr><td>Открытие дверей и окон</td><td>Окна спален и гостиной, входная дверь</td><td>Сценарии отопления/кондиционирования, «ушли»</td><td>Проводной геркон на вход Connect-DIN или беспроводной датчик Ujin</td></tr>
-            <tr><td>Дым и газ</td><td>Кухня, коридор, жилые комнаты — по нормам и инструкции</td><td>Локальная тревога и уведомление</td><td>Сертифицированный датчик; газовый клапан — отдельно специалистом</td></tr>
-            <tr><td>Кнопки и пульты</td><td>Вход, спальня, гостиная</td><td>Сценарии без телефона для гостей и семьи</td><td>Настенные кнопки или пульты Ujin; проверить совместимость</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Ограничения датчиков движения.</b> PIR-датчик реагирует на перемещение и может «потерять» человека, который сидит неподвижно; для света это решается таймером или ручным выключателем. Не ставить датчик напротив кондиционера, над радиатором или у окна — температура и сквозняк искажают показания. Точный состав датчиков Lume Luxe и Pulse проверить по артикулу.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-scenes">
-    <div class="sec-head"><span class="kicker">Направление · настройка</span><h2>Сценарии и автоматизации</h2><span class="badge muted">проверять на месте</span></div>
-    <div class="sec-body">
-      <p class="sub">Сценарии — надстройка над ручными выключателями, а не замена. В Ujin доступны расписание, рассвет/закат, сценарии по кнопке, уходу/приходу и событиям других устройств — точный набор зависит от версии приложения и моделей. Перед настройкой проверить каждую функцию на своём оборудовании.</p>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Сценарий</th><th>Триггер</th><th>Действия</th><th>Условия и ограничения</th></tr></thead>
-          <tbody>
-            <tr><td><b>Утро</b></td><td>Время или восход, будни и выходные отдельно</td><td>Открыть шторы спален и гостиной с задержкой; мягкий свет в гостиной; дневная температура отопления</td><td>Не открывать, если сценарий «отпуск» или окна открыты; проверить поддержку расписания/рассвета</td></tr>
-            <tr><td><b>Вечер / закат</b></td><td>Закат или заданное время</td><td>Закрыть шторы; приглушить свет в гостиной; вечерняя температура</td><td>Ручной выключатель штор имеет приоритет</td></tr>
-            <tr><td><b>Ночь</b></td><td>Время или кнопка у кровати</td><td>Выключить общий свет; оставить ночной свет по движению; закрыть шторы; ночной режим отопления</td><td>Ночная подсветка — только если есть датчик движения</td></tr>
-            <tr><td><b>Ушли</b></td><td>Кнопка, сценарий в приложении; геолокация — если поддерживается</td><td>Выключить свет; закрыть шторы; снизить отопление до защитной температуры; проверить окна; уведомление</td><td>Не отключать отопление полностью зимой; не полагаться на геолокацию как единственный триггер</td></tr>
-            <tr><td><b>Пришли</b></td><td>Кнопка, датчик двери или приложение</td><td>Свет в коридоре и гостиной; комфортная температура; шторы по времени суток</td><td>Не включать яркий свет ночью</td></tr>
-            <tr><td><b>Окно открыто</b></td><td>Датчик открытия, дверь/окно открыто дольше 2–5 минут</td><td>Пауза отопления или выключение кондиционера; уведомление; после закрытия — возврат через задержку</td><td>Нужен датчик открытия и поддержка сценария по событию; это не замена ручному регулированию</td></tr>
-            <tr><td><b>Отпуск</b></td><td>Ручное включение перед отъездом</td><td>Имитация присутствия: свет и шторы в разное время; защитная температура; мониторинг протечек и связи</td><td>Не отключать УВП; перекрытие воды — только если производитель крана допускает частые циклы</td></tr>
-            <tr><td><b>Протечка</b></td><td>Сигнал Нептун или Ujin Aqua-Sense</td><td>Уведомление семье; включить свет; при интеграции — оповестить голосом/панелью</td><td>Перекрытие воды делает Нептун; Ujin не управляет теми же кранами</td></tr>
-            <tr><td><b>Солнце / жара</b></td><td>Освещённость или температура выше порога</td><td>Прикрыть шторы южных/западных окон; при наличии шлюза — охлаждение</td><td>Опция; зависит от расположения датчика и наличия шлюза кондиционера</td></tr>
-            <tr><td><b>Духота / CO₂</b></td><td>CO₂ выше порога</td><td>Уведомление «проветрить»; если есть управляемая приточка — увеличить приток</td><td>Без управляемой вентиляции — только уведомление</td></tr>
-            <tr><td><b>Гости / уборка</b></td><td>Кнопка или временный режим</td><td>Отключить автоматику света/штор на время; упрощённое управление с выключателей</td><td>Не отключать аварийные датчики и защиту от протечек</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Правила приоритета.</b> Ручной выключатель важнее сценария; безопасность важнее комфорта; аварийные системы работают автономно; один и тот же мотор нельзя одновременно открывать и закрывать; после открытия окна и закрытия — задержка перед возвратом отопления. Каждый сценарий проверить вживую и оставить понятные названия для голоса и семьи.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-control">
-    <div class="sec-head"><span class="kicker">Направление · удобство</span><h2>Управление без телефона и голосовые помощники</h2><span class="badge muted">после базового запуска</span></div>
-    <div class="sec-body">
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Ручные выключатели у каждого окна — открыть / стоп / закрыть; работают без интернета.</li>
-            <li>Настенные кнопки и пульты Ujin для сценариев «ушли», «ночь», «утро» — без телефона.</li>
-            <li>Опционально Ujin Touch или настенная панель для управления светом, климатом и сценариями.</li>
-            <li>Голос: Алиса, Маруся, Салют — через навык Ujin; команды на свет, шторы, термостат и сценарии.</li>
-            <li>Приложение Ujin на телефонах семьи с разными правами доступа.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что нужно и как подключается</h3>
-          <ul class="tight">
-            <li>Проверить, какие кнопки/пульты и Ujin Touch есть в продаже и совместимы с выбранным контроллером.</li>
-            <li>Для панели — место на стене, питание и кабель; решить до электрики, если панель настенная.</li>
-            <li>Для голоса — подключить навык Ujin к аккаунту ассистента, назвать устройства и сцены одинаково.</li>
-            <li>Для семьи — добавить второй аккаунт в доступ к квартире; основной аккаунт на постоянный номер.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Ограничения.</b> Голосовые помощники и приложение зависят от интернета и облака Ujin — не делать их единственным способом управления. Названия команд должны быть короткими и не конфликтовать: «свет гостиная», «шторы спальня», «сценарий ушли». Гостям и детям нужны физические выключатели и понятные подписи.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-network">
-    <div class="sec-head"><span class="kicker">Направление · инфраструктура</span><h2>Сеть, щит, питание и слаботочка</h2><span class="badge">первая очередь</span></div>
-    <div class="sec-body">
-      <div class="grid2">
-        <div>
-          <h3>Что нужно сделать</h3>
-          <ul class="tight">
-            <li>Wi-Fi только 2,4 ГГц для Ujin; если роутер объединяет 2,4 и 5 ГГц под одним именем — разделить или временно отключать 5 ГГц при настройке.</li>
-            <li>Точка доступа или роутер рядом со щитом: металлический щит сильно гасит сигнал, Connect-DIN может «пропасть» за закрытой дверцей.</li>
-            <li>Отдельное имя сети для умного дома — проще диагностировать и не менять пароль у всех устройств при смене основного Wi-Fi.</li>
-            <li>UPS на роутер и точку доступа: при коротком отключении света уведомления и связь сохраняются.</li>
-            <li>Проверить свободные места в ЩК-1.9: 6 новых Connect-DIN = 12 новых мест, существующий модуль = ещё 2; плюс автоматы и УЗО; резерв 20–30 %.</li>
-            <li>Слаботочный щит Nova 24+4: место под UTP, роутер/коммутатор, ESP32/Arduino и шлюзы, питание 5/12/24 В, запас; не ставить Wi-Fi-устройство в металлический щит без внешней антенны.</li>
-            <li>Для DIY-контура: отдельные корпуса с вентиляцией, клеммы, предохранители, оптоизоляция; сухие контакты и UTP к точкам датчиков/реле.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Правила монтажа</h3>
-          <ul class="tight">
-            <li>Низковольтные линии датчиков — отдельно от 230 В; витая пара 2×0,75 или 2×0,5, с запасом длины.</li>
-            <li>Все кабели и каналы подписать; сфотографировать щит и трассы до закрытия.</li>
-            <li>Проверить, что каналы штор не включаются одновременно; автоматика — не единственная защита от удара по мотору.</li>
-            <li>Connect-DIN: питание 110–240 В, собственное потребление до 3 Вт, IP30 — только сухой закрытый щит.</li>
-            <li>Перед настройкой: аккаунт Ujin, телефон в 2,4 ГГц, пароль Wi-Fi, доступ к роутеру, фото серийных номеров.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note alarm"><b>Без запаса DIN-мест расширение остановится.</b> Шесть новых модулей под шторы занимают 12 мест из 36 в ЩК-1.9, существующий Connect-DIN — ещё 2, но там уже есть вводной автомат, УЗО и групповые автоматы. Под весь свет, диммеры, реле и ESP32-модули места может не хватить. Если так — заранее предусмотреть отдельный модульный бокс или сократить список направлений. Не решать этот вопрос после закупки.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-monitoring">
-    <div class="sec-head"><span class="kicker">Направление · эксплуатация и DIY</span><h2>Мониторинг, обслуживание, API и энергоучёт</h2><span class="badge muted">максимум</span></div>
-    <div class="sec-body">
-      <div class="grid2">
-        <div>
-          <h3>Что можно сделать</h3>
-          <ul class="tight">
-            <li>Уведомления: протечка, дым, газ, открытые окна/дверь, разряд батареек, потеря связи устройства, температура ниже порога.</li>
-            <li>История показаний температуры, влажности, CO₂ — в объёме, который даёт приложение Ujin.</li>
-            <li>Свои панели и отчёты через Ujin API или Home Assistant — для продвинутого сценария.</li>
-            <li>Энергоучёт: счётчики с импульсным выходом или датчики тока; контроль потребления крупных потребителей.</li>
-            <li>Регулярное обслуживание: батарейки головок 2×AA, датчики, тест протечек и дыма, фильтры кондиционеров, прошивки.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Что для этого нужно</h3>
-          <ul class="tight">
-            <li>Настроить уведомления и проверить их доставку на телефоны семьи; не превращать в поток ложных тревог.</li>
-            <li>Составить короткий регламент: раз в месяц — тест датчиков и связь; раз в сезон — батарейки и фильтры; после обновлений — проверка сценариев.</li>
-            <li>Для API/Home Assistant — отдельный сервер/мини-ПК, сеть и UPS; понимать, что интеграция с Ujin может быть неофициальной и облачной.</li>
-            <li>Для энергоучёта — проверить модель счётчиков и требования УК; не вмешиваться в пломбы.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note"><b>Что не делать.</b> Не строить аварийную защиту на Home Assistant или облачном API; не публиковать логи с личными данными; не давать гостям права администратора; не отключать уведомления о протечке и дыме ради «тишины». Документацию по устройствам хранить в <a href="../docs/index.html">библиотеке документов</a>, без ФИО, адресов и телефонов.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="d-diy">
-    <div class="sec-head"><span class="kicker">Направление · DIY / кастом</span><h2>ESP32, Arduino и Home Assistant: что делать, когда готового решения нет</h2><span class="badge">максимум · исследовать</span></div>
-    <div class="sec-body">
-      <p class="sub">DIY-слой — не замена Ujin, а способ закрыть задачи, для которых нет готового устройства или интеграции. Основная платформа — ESP32 (Wi-Fi/Bluetooth, Ethernet-модули, достаточно памяти и входов); Arduino — там, где задача проще. Связь с остальной системой: сухие контакты, MQTT, Home Assistant, Modbus. Всё, что может привести к аварии — газ, пожарная сигнализация, перекрытие воды, УВП, ЦТП — остаётся на сертифицированных системах.</p>
-      <div class="grid2">
-        <div>
-          <h3>Что можно собрать</h3>
-          <ul class="tight">
-            <li><b>Модуль датчиков:</b> ESP32 + температура/влажность/CO₂/VOC/освещённость/движение/присутствие (mmWave) → MQTT/Home Assistant; питание 5 В, корпус, калибровка.</li>
-            <li><b>Расширитель сухих контактов:</b> герконы окон и дверей, датчики протечки, сигнал Нептуна, кнопки — на ESP32, затем в Home Assistant или через реле в штатный вход Connect-DIN.</li>
-            <li><b>Релейный блок:</b> ESP32 + оптоизолированные реле для низковольтных приводов, заслонок, вентиляторов, дополнительных групп света. Коммутация 230 В — только через сертифицированное реле/контактор в щите, не с платы.</li>
-            <li><b>Мост Modbus RTU/RS-485:</b> ESP32 + трансивер (например, MAX485 или готовый модуль) для чтения и управления ПВУ, кондиционером, счётчиками, если у них есть Modbus.</li>
-            <li><b>Мониторинг отопления:</b> DS18B20 на подаче и обратке Ntherm, импульсные счётчики расхода → графики и диагностика балансировки.</li>
-            <li><b>Локальный резерв:</b> простые сценарии (ночной свет, проветривание, контроль протечки) на ESP32/Home Assistant при отказе облака; Ujin продолжает управлять своим.</li>
-            <li><b>ИК-управление кондиционером:</b> ESP32 + ИК-передатчик, если у блока есть открытый приёмник и это разрешено сервисом; только как эксперимент, не основной способ.</li>
-            <li><b>Панель и дашборд:</b> Home Assistant на мини-ПК или Raspberry Pi, локальные графики, уведомления; Ujin API или интеграция — источник данных.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Как встроить безопасно</h3>
-          <ul class="tight">
-            <li>Не вскрывать Ujin, не паять к его платам и не лишать гарантии: только штатные клеммы, сухие контакты, входы датчиков и сеть.</li>
-            <li>Разделять 230 В и низковольтную часть: сертифицированные блоки питания, предохранители, оптоизоляция, клеммы, корпус с вентиляцией.</li>
-            <li>Всё, что коммутирует 230 В, — через сертифицированные реле/контакторы/автоматы в щите; ESP32 управляет только низковольтной обмоткой или сухим контактом.</li>
-            <li>Не поручать DIY газ, аварийное перекрытие воды, пожарную сигнализацию, УВП, ЦТП и защиту от замерзания.</li>
-            <li>Ручной режим и механические выключатели сохраняются; при отказе Wi-Fi или сервера свет, шторы и отопление работают без DIY-слоя.</li>
-            <li>Прошивка: версионирование, watchdog, безопасная загрузка, OTA или доступ к разъёму; логи и пароли не публиковать.</li>
-            <li>Сеть и питание: отдельный сегмент/VLAN для IoT, стабильное питание, по возможности Ethernet; резервный блок питания или UPS для роутера и контроллера.</li>
-            <li>Документация: схема, распиновка, прошивка, IP/MAC, версия — в локальной папке проекта, без личных данных в публичном репозитории.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Задача</th><th>Что используем</th><th>Когда делать</th><th>Что проверить</th></tr></thead>
-          <tbody>
-            <tr><td>Датчики CO₂ / VOC / присутствия</td><td>ESP32 + датчик + MQTT/Home Assistant; Ujin Pulse — где хватает</td><td>После заселения, если штатных датчиков мало</td><td>Калибровка, питание, место установки, не критичная зависимость</td></tr>
-            <tr><td>Расширение входов окон и дверей</td><td>ESP32/Arduino + оптоизолированные входы или реле в штатный вход Connect-DIN</td><td>Кабели — до штукатурки, электроника — после</td><td>Тип контакта, длина линии, помехи, гальваническая развязка</td></tr>
-            <tr><td>Modbus-мост для ПВУ/кондиционирования</td><td>ESP32 + RS-485/Modbus RTU; Home Assistant</td><td>После проверки паспорта и разрешения сервиса</td><td>Карта регистров, скорость, адрес, изоляция; не вмешиваться в силовую часть</td></tr>
-            <tr><td>Мониторинг коллектора Ntherm</td><td>DS18B20 (1-Wire) + ESP32; графики в Home Assistant</td><td>После монтажа и запуска отопления</td><td>Датчики прижать к трубе и изолировать; не перекрывать доступ к арматуре</td></tr>
-            <tr><td>Нестандартные группы света</td><td>ESP32 + изолированное реле/диммер, сертифицированный драйвер</td><td>После аудита групп света</td><td>Нагрузка и пусковой ток, лимит LED 1 А на канал Ujin, ручной выключатель, термоконтроль</td></tr>
-            <tr><td>Локальная панель и автоматика</td><td>Home Assistant на мини-ПК/сервере, MQTT, Ujin API</td><td>После базового запуска, фаза 4</td><td>Не использовать для аварийной защиты; бэкапы, питание, обновления</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Что заложить до отделки под DIY.</b> В слаботочном щите: питание 5/12/24 В с запасом, место под 2–4 модульных корпуса, UTP/витая пара к точкам датчиков и шлюзов, свободные сухие контакты Connect-DIN. В стены и потолок: кабели только к тем точкам, которые точно нужны (окна и двери для герконов, коллектор, зона ПВУ/кондиционера); остальное можно добавить беспроводными датчиками позже.</div>
-      <div class="note alarm"><b>Граница ответственности.</b> DIY-слой нужен для удобства, мониторинга и нестандартных задач. Он не заменяет сертифицированные системы безопасности и может ломаться при обновлениях. Если нет времени и навыка поддерживать код и железо — лучше готовое устройство Ujin или совместимое, а DIY оставить как эксперимент.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="resources">
-    <div class="sec-head"><span class="kicker">Ресурсы и закупка</span><h2>Закупка и ресурсы: максимум и очереди</h2></div>
-    <div class="sec-body">
-      <p class="sub">Столбец «максимум» — это полный набор возможностей, из которого вы вычеркнете ненужное. Столбец «минимум» — то, без чего не запустить шторы, отопление и безопасность. Управляемые розетки не входят ни в один уровень. Цены не заполнены — без счетов поставщиков любая сумма была бы выдуманной. Детальная структура затрат — в <a href="../smeta.html">смете</a>, её нужно будет обновить под выбранный максимум.</p>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Блок</th><th>Минимум — запуск</th><th>Максимум — все возможности</th><th>Примечание и что проверить</th></tr></thead>
-          <tbody>
-            <tr><td><b>Шторы</b></td><td>6 моторов с сухим контактом, 6 карнизов, 6 выключателей 3 положения, 6 новых Connect-DIN, кабели и ниши</td><td>Второй ряд (тюль) — по желанию, датчик солнца, автоматические сценарии по освещённости</td><td>Тюль пока ручной; 230 В у окон нет, поэтому ZigBee-моторы не в базе; существующий Connect-DIN занят выключателями и блоком температуры — уточнить</td></tr>
-            <tr><td><b>Отопление</b></td><td>6 термоголовок (один вариант), адаптеры, ZigBee-хаб, если его нет; датчики в спальни</td><td>Датчики температуры/влажности в каждую комнату, мониторинг подачи/обратки коллектора через DS18B20 + ESP32, зональные приводы при наличии</td><td>Варианты Aqara / Siterwell / Ujin не суммировать; проверить резьбу Ntherm, блок температуры и ZigBee; автоматизация подтверждена</td></tr>
-            <tr><td><b>Свет (весь, без розеток)</b></td><td>Lume Luxe в гостиной; ключевые группы света через диммеры/реле</td><td>Все группы света: диммеры Ujin Lume / Lume-in / Lume-pro, реле Connect-DIN / Connect-in, LED-ленты через Lume-led, нестандартные группы — ESP32/Arduino</td><td>Ноль во всех выключателях, диммируемые лампы/драйверы; LED-нагрузка не более 1 А на канал Connect-DIN; управляемые розетки исключены</td></tr>
-            <tr><td><b>Вентиляция</b></td><td>Датчики CO₂/влажности и уведомления; без управления общедомовой вытяжкой</td><td>Индивидуальная ПВУ/приточная установка, локальные вентиляторы, моторные заслонки, управление по CO₂/влажности/расписанию; мост Ujin/Modbus/ESP32</td><td>Место, питание и кабель управления; не перекрывать обязательную вытяжку; проверить допустимость локальных вентиляторов</td></tr>
-            <tr><td><b>Окна, двери, безопасность</b></td><td>Существующий геркон, Ujin Aqua-Sense; дымовой датчик при необходимости</td><td>Датчики открытия на все 6 окон и входную дверь, датчики протечки во всех мокрых точках, движение/присутствие, CO₂/VOC, сирена, тревожная кнопка, стеклоразбиватель, замок/камера/домофон</td><td>Дым и газ — сертифицированные устройства; газовый клапан — только специализированная организация; DIY — только вспомогательные датчики</td></tr>
-            <tr><td><b>DIY: ESP32 / Arduino / Home Assistant</b></td><td>—</td><td>ESP32/Arduino-модули датчиков и реле, расширитель сухих контактов, мост Modbus RTU/RS-485, мониторинг коллектора, Home Assistant на мини-ПК, локальные панели и сценарии</td><td>Питание 5/12/24 В, изолированные реле, корпуса, клеммы, предохранители, UTP; прошивка и обслуживание; не для аварийной защиты</td></tr>
-            <tr><td><b>Интеграции и доступ</b></td><td>Нептун автономно; при желании — кабель сухого контакта</td><td>Шлюз/мост Hisense, управление вентиляцией, Ujin Key / замок / камера, панель, Ujin API, энергоучёт</td><td>Не блокируют запуск; сначала проверить совместимость и необходимость, потом покупать</td></tr>
-            <tr><td><b>Бюджет и резерв</b></td><td>—</td><td>—</td><td>Цены и итог — после счетов; резерв 10–15 % от суммы; альтернативные головки не суммировать. Сроки поставки уточнять у продавца.</td></tr>
-            <tr><td><b>Труд и время</b></td><td>Электрик: кабели, щит, проверка; монтаж карнизов и потолков — подрядчик; настройка базовых сценариев — оценка 3–5 часов</td><td>Настройка максимума: оценка 6–12 часов; DIY-прототипы и отладка — дополнительно несколько вечеров; растянуто после заезда</td><td>Оценка, не обещание подрядчика; точное время зависит от выбранных устройств и навыков</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Что покупать только после проверки:</b> термоголовки и адаптеры, дополнительные Connect-DIN и реле, диммеры для всего света, шлюз/мост кондиционирования, Ujin Aqua-комплект, замок/камеру, панель, ESP32/Arduino, датчики, изолированные реле, блоки питания, корпуса, Modbus-адаптеры. Базовые кабели, ниши и место в щите — наоборот, закладываются до отделки, даже если устройства покупаются позже.</div>
-    </div>
-  </section>
-
-  <section class="sec" id="risks">
-    <div class="sec-head"><span class="kicker">Отказы и запасной ход</span><h2>Риски и что делать, если не сработало</h2></div>
-    <div class="sec-body">
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Что может сломаться или не подойти</th><th>Последствие</th><th>Запасной ход / профилактика</th><th>Когда эскалировать</th></tr></thead>
-          <tbody>
-            <tr><td>Облако Ujin или интернет недоступны</td><td>Приложение и сценарии не работают</td><td>Ручные выключатели, локальные термоголовки/термостат, Нептун автономен; UPS на роутер; критичные функции не завязывать на облако</td><td>Устройство не возвращается в сеть после перезагрузки — поддержка Ujin/электрик</td></tr>
-            <tr><td>Wi-Fi 2,4 ГГц не проходит через металлический щит</td><td>Connect-DIN пропадает, сцены не выполняются</td><td>Точка доступа рядом со щитом, отдельный SSID 2,4 ГГц, проверка с закрытой дверцей; при необходимости — вынести модуль или антенну</td><td>Покрытие не хватает даже с AP — вызывать специалиста по Wi-Fi</td></tr>
-            <tr><td>Не хватает DIN-мест в ЩК-1.9</td><td>Новые реле, диммеры и DIY-модули некуда ставить</td><td>Заранее пересчитать 12 новых мест под 6 Connect-DIN плюс 2 места существующего; под весь свет и ESP32 — отдельный модульный бокс; резерв 20–30 %</td><td>Места меньше 12 новых уже сейчас — менять комплектацию до закупки</td></tr>
-            <tr><td>Весь свет не помещается в щит или лампы не диммируются</td><td>Нельзя автоматизировать все группы; мерцание и лишние затраты</td><td>Составить реестр групп до закупки; использовать диммеры только с подходящими лампами/драйверами; нестандартные группы — через ESP32/реле; часть групп оставить обычными</td><td>Непонятна нагрузка или тип драйвера — замер и проверка электриком</td></tr>
-            <tr><td>LED-нагрузка больше 1 А на канал Connect-DIN</td><td>Перегрев, отказ модуля, потеря гарантии</td><td>Считать ток драйверов/ламп, разделять группы, использовать диммер для плавного света; проверять электриком</td><td>Непонятна суммарная нагрузка — замер тока до подключения</td></tr>
-            <tr><td>DIY-модуль ESP32/Arduino завис, потерял связь или обновление сломало прошивку</td><td>Датчики и сценарии DIY-слоя не работают</td><td>Только вспомогательные функции; ручной режим; watchdog, стабильное питание, корпус, версионирование прошивки и бэкап конфигурации; критичные системы — на Ujin и сертифицированных устройствах</td><td>Нет времени или навыка обслуживать — заменить готовым устройством Ujin/совместимым</td></tr>
-            <tr><td>У штор нет обратной связи по положению</td><td>Сценарий не знает, открыта штора или нет</td><td>Команды по времени и концевикам; ручной выключатель; не обещать «процент открытия»</td><td>Мотор не останавливается по концевику — сервис/замена</td></tr>
-            <tr><td>Резьба клапана Ntherm не M30×1,5 или Ujin Heat без ZigBee</td><td>Головки не встанут или не подключатся</td><td>Проверить маркировку до заказа; адаптер; при необходимости — другой ZigBee-хаб Ujin или отказ от автоматизации в пользу ручных головок</td><td>Маркировка не читается — сантехник/сервис</td></tr>
-            <tr><td>Шторы перекрывают решётку Ntherm</td><td>Тепло остаётся за тканью, датчики врут</td><td>Поднять подол выше решётки, вынести трек, проверить после навески</td><td>Переделка трека после потолка — за счёт того, кто ошибся в замерах</td></tr>
-            <tr><td>Нептун не имеет сухого контакта или не поддерживает связку</td><td>Сигнала в Ujin нет</td><td>Оставить Нептун автономным и пользоваться его приложением/индикацией; не вмешиваться в его схему</td><td>Нужна интеграция — только по документации производителя Нептун</td></tr>
-            <tr><td>Hisense не поддерживает нужный шлюз</td><td>Управление только с проводного пульта или отдельного приложения</td><td>Не закладывать зависимость от интеграции; использовать штатный пульт; шлюз или ESP32/Modbus-мост — только после подтверждения сервисом и по паспорту</td><td>Шлюз обещан продавцом — требовать письменное подтверждение совместимости</td></tr>
-            <tr><td>Газовый датчик/клапан установлен самодельно</td><td>Риск аварии и отсутствие гарантии</td><td>Только сертифицированное оборудование и монтаж специализированной организации; Ujin — только уведомление</td><td>Любое вмешательство в газовую сеть — специалист, не электрик и не пользователь</td></tr>
-            <tr><td>Разряд батареек или ложные срабатывания датчиков</td><td>Пропущенное событие или раздражение семьи</td><td>Уведомления о низком заряде, регламент проверки, размещение датчиков вдали от радиаторов и сквозняков, таймеры для PIR</td><td>Датчик не отвечает после замены батареи — замена по гарантии</td></tr>
-            <tr><td>Камера/замок и персональные данные</td><td>Утечка доступа, приватность</td><td>Локальное хранение или защищённый аккаунт, смена паролей, отдельная сеть IoT, не давать гостям админ-доступ, не публиковать кадры и логи</td><td>Подозрение на посторонний доступ — сменить пароли и проверить устройства</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
   <section class="sec" id="questions">
-    <div class="sec-head"><span class="kicker">Открытые вопросы</span><h2>Что уточнить, чтобы план стал закупкой</h2></div>
+    <div class="sec-head"><span class="kicker">Открытые вопросы</span><h2>Что осталось решить</h2></div>
     <div class="sec-body">
-      <div class="note alarm"><b>Что уже решено и что осталось:</b> один Connect-DIN есть, с ним — пара выключателей и блок управления температурой; автоматизацию отопления делаем полноценно; управляемые розетки исключены; свет, вентиляция, окна и безопасность планируются по максимуму; для задач без готовых решений закладываем DIY-контур на ESP32/Arduino. Осталось подтвердить модели, занятость щита и объём DIY.</div>
       <ol class="tight">
-        <li><b>Инвентаризация:</b> точные артикулы Pulse/Lume Luxe, существующего блока температуры (Ujin Heat?), Aqua-Sense, Aqua Lume, геркона и Connect-DIN; где установлены, какие каналы и входы заняты парой выключателей и блоком температуры.</li>
-        <li><b>Щит:</b> сколько свободных DIN-мест реально остаётся в ЩК-1.9 под 6 новых Connect-DIN и существующий модуль; что за пара выключателей и блок температуры; что за «2 силовые розетки 16 А» указаны в electro-plan (в наш план они не входят).</li>
-        <li><b>Шторы:</b> ширина каждого окна и вес ткани; модель карниза и мотора; глубина ниши; где будут выключатели; нужен ли второй ряд.</li>
-        <li><b>Отопление:</b> модель и резьба клапана Ntherm; модель и расположение существующего блока температуры, есть ли ZigBee-хаб; сколько и где датчиков температуры/влажности нужно в максимуме; нужен ли мониторинг коллектора через DS18B20 + ESP32.</li>
-        <li><b>Нептун:</b> модель контроллера, есть ли сухой контакт; что такое Ujin Aqua Lume; сколько датчиков протечки и где они стоят; нужен ли сценарий «уезжаем» с перекрытием воды.</li>
-        <li><b>Окна и двери:</b> подтвердить датчики на все 6 окон и входную дверь; куда подключён существующий геркон; проводить проводные линии или использовать беспроводные датчики.</li>
-        <li><b>Кондиционирование:</b> модель проводного пульта Hisense, есть ли шлюз/Modbus/сухой контакт, разрешает ли сервисная организация подключение и готов ли ESP32/Modbus-мост как резервный вариант.</li>
-        <li><b>Вентиляция:</b> планируется ли индивидуальная ПВУ/приточная установка, локальные вентиляторы или заслонки; какие точки управляются; нужны ли датчики CO₂/влажности и Modbus/ESP32-мост.</li>
-        <li><b>Свет:</b> перечислить все группы освещения; где нужны диммеры, где только реле; какие лампы/драйверы диммируются; есть ли ноль во всех выключателях; сколько DIN-мест и бюджета готовы отдать под весь свет.</li>
-        <li><b>DIY / ESP32:</b> какие задачи закрываем первыми — датчики, расширение входов, Modbus-мост, мониторинг коллектора, Home Assistant, панель; кто прошивает и обслуживает; готовы ли выделить питание 5/12/24 В и место в слаботочном щите.</li>
-        <li><b>Дополнительно:</b> нужны ли Ujin Touch, кнопки, замок, камера, домофон, энергоучёт; какой бюджет и сроки закупки.</li>
+        <li><b>Какой вариант штор выбираем:</b> 1 — локальные Connect-DIN, 2 — ZigBee-карнизы Ujin, 3A — Wi-Fi-карнизы Tuya, 3B — 6 моторов + 3 Wi-Fi-контроллера Tuya или 4 — локально без приложения?</li>
+        <li><b>Есть ли ZigBee-хаб у существующих устройств Ujin?</b> Нужны точные артикулы Ujin Pulse / Lume Luxe / блока управления температурой.</li>
+        <li><b>Модель и резьба клапанов Ntherm.</b> Подтвердить M30×1,5 или адаптер; выбрать один вариант термоголовок.</li>
+        <li><b>Интерфейс Hisense.</b> Есть ли шлюз/Modbus/сухой контакт и разрешает ли сервисная организация подключение?</li>
+        <li><b>Розетки у окон и Wi-Fi.</b> Постоянно ли под напряжением местные розетки; добивает ли Wi-Fi 2,4 ГГц до ниш?</li>
+        <li><b>Ширина окон и вес штор.</b> Нужны замеры для точной стоимости карнизов и выбора нагрузки мотора.</li>
+        <li><b>Допустимо ли для кондиционеров отдельное приложение/пульт,</b> если Ujin-интеграция не подтвердится?</li>
       </ol>
     </div>
   </section>
 
   <section class="sec" id="sources">
-    <div class="sec-head"><span class="kicker">Проверка и источники</span><h2>Источники, дата проверки и что перепроверить</h2></div>
+    <div class="sec-head"><span class="kicker">Источники и цены</span><h2>Источники, дата проверки и допущения</h2></div>
     <div class="sec-body">
       <ul class="tight">
-        <li><a href="https://ujin.tech/products/ujin-connect-din" target="_blank" rel="noopener">Ujin Connect-DIN — карточка и руководство</a> · <a href="../docs/pasporta/smart-home/2026-12-27_ujin_rukovodstvo.pdf" target="_blank">локальная копия руководства PDF</a></li>
-        <li><a href="https://ujin.tech/products/multisensor-ujin-pulse-5" target="_blank" rel="noopener">Ujin Pulse — мультисенсор</a> · <a href="https://wiki.ujin.tech/doku.php/devices:b_lume_luxe" target="_blank" rel="noopener">Ujin Lume Luxe — описание датчиков</a></li>
-        <li><a href="https://ujin.tech/products/termostat-ujin-heat" target="_blank" rel="noopener">Ujin Heat — термостат</a> · <a href="https://ujin.tech/products/umnaya-termogolovka-rht-z-h367" target="_blank" rel="noopener">термоголовка RHT-Z-H367</a></li>
-        <li><a href="https://ujin.tech/products/sistema-zashhity-ot-protechek-vody" target="_blank" rel="noopener">Ujin Water-control / Aqua</a> · <a href="https://ujin-technologies.com/supported1#tab6" target="_blank" rel="noopener">список совместимых устройств Ujin</a></li>
-        <li>Проектные материалы: <a href="../electro-plan.html">электро</a>, <a href="../water-plan.html">вода</a>, <a href="../hvac-plan.html">кондиционирование</a>, <a href="obzor.html">шторы</a>, <a href="../gantt-remonta.html">график</a>, <a href="../smeta.html">смета</a>, <a href="anketa.html">анкета</a>.</li>
+        <li><a href="https://ujin.tech/projects/umnye-ustrojstva-ujin-teper-dostupny-v-prilozhenii-salyut" target="_blank" rel="noopener">Ujin и SberDevices: интеграция с «Салют» (4 июля 2024)</a> · <a href="https://ujin.tech/for-companies/ready-integrations" target="_blank" rel="noopener">готовые интеграции Ujin OS</a> · <a href="https://ujin-technologies.com/supported1" target="_blank" rel="noopener">список совместимых устройств Ujin</a></li>
+        <li><a href="https://ujin.tech/products/ujin-connect-din" target="_blank" rel="noopener">Ujin Connect-DIN — 6 790 ₽</a> · <a href="https://ujin.tech/products/ujin-pulse" target="_blank" rel="noopener">Ujin Pulse, версия ZigBee — 11 090 ₽</a> · <a href="https://ujin.tech/products/ujin-connect-in" target="_blank" rel="noopener">Ujin Connect-in</a></li>
+        <li><a href="https://telecom-union.ru/shop/ujin-curtain" target="_blank" rel="noopener">Ujin ECR-Z-3M — 25 590 ₽</a> · <a href="https://satro-paladin.com/catalog/product/362121" target="_blank" rel="noopener">Ujin ECR-Z-3M — 23 499,30 ₽</a></li>
+        <li><a href="https://onviz.ru/komplektuyushie/elektrodvigateli/elektrodvigatel-onviz-mr-2234-193" target="_blank" rel="noopener">Onviz MR-2234 — 17 400–20 880 ₽</a> · <a href="https://onviz.ru/elektrokarnizy" target="_blank" rel="noopener">электрокарнизы Onviz — от 21 700 ₽</a> · <a href="https://www.bahome.ru/catalog/karnizy/elektrokarnizy_onviz/elektrokarnizy/676041676" target="_blank" rel="noopener">Onviz: комплект с карнизом — от 25 540 ₽</a></li>
+        <li><a href="https://www.wildberries.ru/catalog/tags/elektrokarniz-razdvizhnoi" target="_blank" rel="noopener">Tuya Wi-Fi карнизы (Rayos и др.)</a> · <a href="https://www.vseinstrumenti.ru/product/umnyj-elektrokarniz-dlya-razdvizhnyh-shtor-tuya-wi-fi-3-2m-smartbutler-sb010018-6895069" target="_blank" rel="noopener">SmartButler Tuya Wi-Fi 3,2 м — 30 760 ₽</a> · <a href="https://www.ozon.ru/category/elektrokarnizy-37724/onviz-87332325" target="_blank" rel="noopener">Onviz Wi-Fi на Ozon</a></li>
+        <li><a href="https://market.yandex.ru/category/rele-tuya-sukhoy-kontakt" target="_blank" rel="noopener">Wi-Fi-реле Tuya с сухим контактом</a> · <a href="https://www.wildberries.ru/catalog/tags/wifi-rele-2-kanala" target="_blank" rel="noopener">двухканальные Wi-Fi-модули с сухим контактом</a></li>
+        <li>Проектные данные: <a href="obzor.html">архивная схема штор</a>, <a href="../electro-plan.html">электро</a>, <a href="../hvac-plan.html">кондиционирование</a>, <a href="../gantt-remonta.html">график</a>, <a href="../smeta.html">смета</a>.</li>
       </ul>
-      <div class="note">По официальным страницам Ujin на 27.12.2026: большинство устройств Ujin работает по Wi-Fi 2,4 ГГц без отдельного хаба; для ZigBee-устройств нужен шлюз (например, Pulse или Heat в соответствующей модификации); поддерживаются голосовые помощники; у части устройств есть работа без интернета, но не весь сценарий целиком. Цены и наличие не проверялись — их нужно подтвердить счетами поставщиков перед покупкой. Конкретные модели, прошивки и совместимость проверить по паспортам; 230 В подключает электрик, газовое оборудование — специализированная организация. Страница не заменяет проект и не является инструкцией по монтажу.</div>
+      <div class="note">Цены — открытые предложения на 29.12.2026, только оборудование, без монтажа, электрики, доставки и ткани. В расчёте штор принято 6 комплектов карнизов/треков до 3 м каждый; точные длины и вес штор подтверждаются замером. Часть позиций Ujin ECR-Z-3M поставляется под заказ; акции маркетплейсов могут измениться. Смету и график нужно привести в соответствие с выбранным вариантом после финального выбора.</div>
     </div>
   </section>
 
   <footer class="page-foot">
-    <b>Рабочий план умного дома · 27.12.2026 · версия «максимум».</b> Проверено по паспортам и официальным страницам Ujin, а также по проектным страницам ремонта. Отметки в чек-листах не сохраняются: страница рассчитана на чтение, печать и ручные пометки. Открытые вопросы, цены и точные модели — в разделах выше; перед закупкой перепроверьте резьбу клапанов, место в щите, модель существующего блока температуры и свободные каналы Connect-DIN. DIY-решения на ESP32/Arduino — не сертифицированные изделия и не замена системам безопасности.
+    <b>Итоговый план умного дома · 29.12.2026.</b> Оставлены только шторы, климат (отопление и кондиционеры) и настройка существующего света Ujin Lume Luxe. Вода, вентиляция, безопасность, доступ, дополнительные группы света, DIY и интеграции исключены из текущего объёма. Отметки в чек-листах не сохраняются — страница для чтения и печати.
   </footer>
 </div>
 <nav class="site-links" aria-label="Страницы проекта">
   <div class="site-title">Страницы</div>
   <div class="site-group">Проект</div>
   <a href="../index.html">Главная</a>
-  <a href="../plan-remonta-kvartiry.html">Общий план</a>
+  <a href="../plan-remonta-kvartiry.html" class="main">Общий план</a>
   <a href="../gantt-remonta.html">График</a>
   <a href="../smeta.html">Смета</a>
-  <a href="../purchases.html">Покупки</a>
   <div class="site-group">Разделы</div>
   <a href="../electro-plan.html">Электроснабжение</a>
   <a href="../water-plan.html">Водоснабжение</a>
   <a href="../hvac-plan.html">Кондиционирование</a>
-  <a href="index.html">Умный дом</a>
-  <a href="plan.html" class="main">План умного дома</a>
-  <a href="obzor.html">Обзор Ujin</a>
-  <a href="anketa.html">Анкета</a>
+  <a href="index.html" class="main">Умный дом</a>
   <div class="site-group">Материалы</div>
   <a href="../docs/index.html">Документы</a>
+  <a href="../perenos-kollektora-vodosnabzheniya.html">Перенос коллектора</a>
   <a href="../ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
 </nav>
 </body>

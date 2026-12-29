@@ -106,7 +106,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
         <tbody>
           <tr><td>Обмеры, планировка, согласования</td><td><span class="badge ok">готово</span></td><td>Планировка не меняется</td><td><a href="gantt-remonta.html">График</a></td></tr>
           <tr><td>Водоснабжение</td><td><span class="badge work">проект</span></td><td>Hiterm, фильтры, УВП; монтаж 11–24.01</td><td><a href="water-plan.html">water-plan.html</a></td></tr>
-          <tr><td>Электроснабжение</td><td><span class="badge work">проект</span></td><td>Щит, 10 розеток, кабели штор; монтаж 25–31.01</td><td><a href="electro-plan.html">electro-plan.html</a></td></tr>
+          <tr><td>Электроснабжение</td><td><span class="badge work">проект</span></td><td>Щит, 10 розеток, локальное питание штор; монтаж 25–31.01</td><td><a href="electro-plan.html">electro-plan.html</a></td></tr>
           <tr><td>Кондиционирование и вентиляция</td><td><span class="badge work">проект</span></td><td>Замерить трассы, заказать воздуховоды</td><td><a href="hvac-plan.html">hvac-plan.html</a></td></tr>
           <tr><td>Гидроизоляция и штукатурка</td><td><span class="badge wait">ожидает</span></td><td>После воды и электрики</td><td><a href="gantt-remonta.html">График</a></td></tr>
           <tr><td>Плитка</td><td><span class="badge wait">ожидает</span></td><td>Купить одной партией с запасом 10 %</td><td><a href="smeta.html">Смета</a></td></tr>
@@ -137,10 +137,10 @@ table.compact td{padding-top:9px;padding-bottom:9px}
       <h3 class="check-head">Электроснабжение</h3>
       <ul class="check">
         <li><label><input type="checkbox"><span>Отметить высоты и привязки 10 розеток: 3 большая спальня, 2 малая, 1 ванная, 2 гостиная, 1 кухня, 1 коридор.</span></label></li>
-        <li><label><input type="checkbox"><span>Проверить щит ЩК-1.9: место, 36 модулей, ввод 63 А 3P, УЗО 32 А, группы, запас под 6 модулей Connect-DIN.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить щит ЩК-1.9: место, 36 модулей, ввод 63 А 3P, УЗО 32 А, группы, запас под модули умного дома по выбранному варианту.</span></label></li>
         <li><label><input type="checkbox"><span>Уточнить, какие автоматы, УЗО и шины уже есть, а что покупать; проверить селективность ввода и УЗО.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить потолочные распаячные коробки и трассы кабелей; где возможны опуски в штробах.</span></label></li>
-        <li><label><input type="checkbox"><span>Отметить места выключателей штор (3 положения) и кабелей 5×1,5 и 3×0,75 к 6 окнам.</span></label></li>
+        <li><label><input type="checkbox"><span>Отметить места выключателей штор и локальных боксов/питания у 6 окон; кабели 5×1,5 от щита не прокладывать.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить питание и линию связи внутренних блоков VRF, место наружного блока и трассу фреона.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить место щита СС Nova 24+4, UTP Cat 5e, двойные RJ45, диммер Lume Luxe и подрозетник Ujin Heat.</span></label></li>
         <li><label><input type="checkbox"><span>Проверить зануление и уравнивание потенциалов: металлические корпуса, трубы, воздуховоды, каркас ГКЛ.</span></label></li>
@@ -164,7 +164,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
         <li><label><input type="checkbox"><span>Выбрать термоголовки: Aqara SRTS-A01 / Siterwell GS361A-H04 / Ujin RHT-Z-H367; проверить адаптеры и 6 комплектов.</span></label></li>
         <li><label><input type="checkbox"><span>Замерить 6 окон и шторы: ширина, высота, вес ткани; модель и момент мотора, длину трека.</span></label></li>
         <li><label><input type="checkbox"><span>Замерить нишу под карниз: глубина, ширина, закладная, люк доступа к мотору; проверить подол над решёткой Ntherm.</span></label></li>
-        <li><label><input type="checkbox"><span>Проверить место и питание 6 модулей Connect-DIN; кабели, выключатели и сценарии.</span></label></li>
+        <li><label><input type="checkbox"><span>Проверить питание и место локальных контроллеров штор по выбранному варианту, выключатели, Wi-Fi 2,4 ГГц у окон и сценарии.</span></label></li>
         <li><label><input type="checkbox"><span>Уточнить камеру/домофон: модель, место, питание и доступ; выбрать, ставим ли сейчас.</span></label></li>
       </ul>
 
@@ -423,7 +423,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
         <a class="card" href="water-plan.html"><b>Водоснабжение</b><span>Hiterm, фильтры, УВП, извлечение труб из стяжки, опрессовка</span></a>
         <a class="card" href="electro-plan.html"><b>Электроснабжение</b><span>Группы Гр.1–Гр.11, щит ЩК-1.9, план и кабельные трассы</span></a>
         <a class="card" href="hvac-plan.html"><b>Кондиционирование и вентиляция</b><span>Hisense AVE, воздуховоды, дренаж, закупка и монтаж</span></a>
-        <a class="card" href="smart-home/plan.html"><b>Умный дом</b><span>Ujin, шторы, климат, термоголовки и сценарии</span></a>
+        <a class="card" href="smart-home/plan.html"><b>Умный дом</b><span>Итоговый план: шторы, климат (отопление и кондиционеры), существующий свет</span></a>
         <a class="card" href="gantt-remonta.html"><b>График и приёмка</b><span>24 недели, закупки, чек-лист приёмки</span></a>
         <a class="card" href="smeta.html"><b>Смета</b><span>Позиции, цены, резерв и умный дом отдельным блоком</span></a>
         <a class="card" href="docs/index.html"><b>Документы</b><span>Паспорта, инструкции, схемы, скрытые работы</span></a>
@@ -439,7 +439,7 @@ table.compact td{padding-top:9px;padding-bottom:9px}
         <li><label><input type="checkbox" checked><span>Вода: коллектор Hiterm 4 ГВС + 4 ХВС, один УВП; фильтры Geyser Premier; перенос в туалет над инсталляцией.</span></label></li>
         <li><label><input type="checkbox" checked><span>Электрика: 10 розеток (3+2+1+2+1+1), щит ЩК-1.9 на 36 модулей, 11 групп.</span></label></li>
         <li><label><input type="checkbox" checked><span>Кондиционирование: 2 внутренних блока Hisense в санузле, воздуховоды в спальни и гостиную.</span></label></li>
-        <li><label><input type="checkbox" checked><span>Умный дом: Ujin Connect-DIN, 6 модулей на шторы, 6 Ntherm; термоголовки M30×1,5.</span></label></li>
+        <li><label><input type="checkbox" checked><span>Умный дом: шторы — 6 моторов, 3 группы (вариант управления выбирается); климат — 6 Ntherm + 2 Hisense; свет — существующий Lume Luxe.</span></label></li>
         <li><label><input type="checkbox" checked><span>Полы: ламинат 1,2 см; стены: обои; двери — последними.</span></label></li>
         <li><label><input type="checkbox"><span>Термоголовки: выбрать Aqara SRTS-A01 / Siterwell GS361A-H04 / Ujin RHT-Z-H367 после проверки хаба.</span></label></li>
       </ul>
