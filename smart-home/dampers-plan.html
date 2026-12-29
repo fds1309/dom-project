@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моторные заслонки — схема управления, I/O и кабельный план</title>
+<style>
+:root{--bg:#E8EEF4;--paper:#fff;--ink:#2C3E50;--muted:#66727C;--accent:#1E3A5F;--line:#D1D9E0;--alarm:#B3261E;--soft:#F4F7FA;--ok:#1F6B45;--sans:-apple-system,"Segoe UI","Noto Sans","DejaVu Sans",Arial,sans-serif;--mono:"SF Mono",Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.page{max-width:1180px;margin:0 auto;padding:40px 22px 60px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h1{font-size:32px;line-height:1.15;font-weight:650;letter-spacing:-.01em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:90ch;margin:0 0 18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btn{display:inline-block;border:1px solid #B9C8D6;background:#fff;color:var(--accent);border-radius:4px;padding:6px 10px;text-decoration:none;font-size:13px}
+.btn:hover{background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:5px;overflow:hidden;margin:0 0 16px}
+.fact{padding:11px 13px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.fact .v{font-family:var(--mono);font-size:12.5px;font-weight:600;line-height:1.35}
+.fact .s{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.35}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:5px;overflow:hidden;margin:18px 0 0}
+.toc a{display:block;padding:9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:12.5px;line-height:1.35}
+.toc a:hover{background:var(--soft)}
+.toc a:nth-child(3n){border-right:none}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:0 0 16px;overflow:hidden}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:12px 17px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F8FAFC,#fff)}
+.sec-head h2{font-size:18px;margin:0;font-weight:650}
+.sec-body{padding:13px 17px 17px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.03em;text-transform:uppercase;border:1px solid #B9C8D6;border-radius:3px;padding:1px 5px;color:var(--accent);white-space:nowrap}
+.badge.warn{color:#7A3E00;border-color:#D9A15B;background:#FFF8EC}
+h3{font-size:14.5px;margin:16px 0 7px;font-weight:650}
+h3:first-child{margin-top:0}
+p{margin:0 0 9px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px;max-width:100ch}
+ul.tight,ol.tight{margin:0 0 10px;padding:0 0 0 20px;font-size:13.7px}
+ul.tight li,ol.tight li{margin-bottom:5px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft);padding:7px 8px;border-bottom:1px solid var(--ink);font-weight:600;vertical-align:bottom}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.mono{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.small{font-size:11.5px;color:var(--muted)}
+.note{background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:11px 13px;margin:11px 0 0;font-size:13.2px}
+.note b{font-weight:650}
+.note.alarm{border-left-color:var(--alarm);background:#FDF2F2;color:#6B1E19}
+.note.warn{border-left-color:#D9A15B;background:#FFF8EC;color:#5A3A12}
+.note.ok{border-left-color:var(--ok);background:#F1F8F4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0}
+.grid2>div{border:1px solid var(--line);border-radius:4px;padding:11px 13px;background:var(--paper)}
+.mono-box{font-family:var(--mono);font-size:11.5px;line-height:1.6;background:#F8FAFC;border:1px solid var(--line);border-radius:4px;padding:10px 12px;white-space:pre-wrap;margin:9px 0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{padding:7px 0;border-bottom:1px solid #EDF1F5}
+.checklist li:last-child{border-bottom:none}
+.checklist label{display:flex;gap:9px;align-items:flex-start}
+.checklist input{width:15px;height:15px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+.checklist .why{display:block;color:var(--muted);font-size:12.3px;margin-top:2px}
+.foot{margin-top:18px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5}
+a{color:var(--accent)}
+@media(max-width:860px){.page{padding:26px 13px 40px}h1{font-size:26px}.facts{grid-template-columns:1fr 1fr}.fact{border-bottom:1px solid var(--line)}.fact:nth-child(2n){border-right:none}.toc{grid-template-columns:1fr 1fr}.toc a:nth-child(3n){border-right:1px solid var(--line)}.toc a:nth-child(2n){border-right:none}.grid2{grid-template-columns:1fr}.sec-body{padding:12px}.sec-head{padding:11px 12px}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff;font-size:9.3pt}.page{max-width:none;padding:0}.toolbar,.toc,.site-links{display:none}.sec{border:1px solid #bbb}.sec-head,th{background:#eee}tr,.note,.grid2{break-inside:avoid}.tbl-wrap{overflow:visible}table{font-size:8.1pt}}
+</style>
+<link rel="stylesheet" href="../site-nav.css">
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Умный дом · Ujin · заслонки 9.1 / 9.2 / 9.7 · обновлено 29.12.2026</div>
+  <h1>Моторные заслонки: управление, I/O и кабельный план</h1>
+  <p class="lede">Две регулирующие заслонки 0–10 В на подаче спален 9.1 и 9.2 и одна нормально открытая запорная заслонка 230 В на ветви общедомовой вытяжки 9.7. Документ дополняет общий план умного дома и раздел кондиционирования; трассы воздуховодов и положение блоков AVE-09/15 не меняются.</p>
+
+  <div class="toolbar">
+    <a class="btn" href="plan.html">← Общий план умного дома</a>
+    <a class="btn" href="../hvac-plan.html">Кондиционирование</a>
+    <a class="btn" href="../electro-plan.html">Электроснабжение</a>
+    <a class="btn" href="../kondicionirovanie-zakupka.html">Закупка по HVAC</a>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><span class="k">Заслонки</span><span class="v">2 × 0–10 В + 1 × 230 В</span><span class="s">9.1 — 125×125; 9.2 — 160×125; 9.7 — Ø100, NO</span></div>
+    <div class="fact"><span class="k">Ujin Connect-DIN</span><span class="v">2 канала + 2 входа</span><span class="s">канал 1 — вытяжка; вход 1 — работа AVE-15; вход 2 — положение заслонки 9.7</span></div>
+    <div class="fact"><span class="k">0–10 В</span><span class="v">Wiren Board 7 + WB-MAO4</span><span class="s">4 аналоговых выхода, RS-485; Ujin сам 0–10 В не выдаёт</span></div>
+    <div class="fact"><span class="k">24 В</span><span class="v">БП 24 В / 60 Вт</span><span class="s">нагрузка ≈ 10–12 Вт с запасом; HDR-15-24 15 Вт недостаточно для WB7</span></div>
+    <div class="fact"><span class="k">Безопасность</span><span class="v">fail-open вытяжки</span><span class="s">пружина LF230-S; в спальнях минимум 30 %, безопасное 50 %</span></div>
+  </div>
+
+  <div class="note alarm"><b>Главное ограничение.</b> Закрытие общедомовой вытяжки допустимо только как кратковременное, пока работает AVE-15, и только если это не нарушает работу газового оборудования и общеобменной вентиляции. До монтажа получить письменное согласование обслуживающей организации и проверить наличие газовых приборов с естественной тягой. При любом газовом/CO-сигнале заслонка 9.7 должна быть открыта; при отсутствии датчика газа/CO аппаратную блокировку не считать выполненной.</div>
+
+  <nav class="toc" aria-label="Содержание">
+    <a href="#summary">1. Итог и состав</a>
+    <a href="#arch">2. Архитектура и почему так</a>
+    <a href="#io">3. Таблица I/O и устройств</a>
+    <a href="#bedrooms">4. Логика спален 9.1 / 9.2</a>
+    <a href="#exhaust">5. Логика вытяжки 9.7</a>
+    <a href="#cables">6. Кабельный план и питание</a>
+    <a href="#budget">7. Бюджет, БП и падение напряжения</a>
+    <a href="#bom">8. Спецификация закупки</a>
+    <a href="#risks">9. Риски, ограничения, проверки</a>
+    <a href="#sources">10. Источники и ссылки</a>
+  </nav>
+
+  <section class="sec" id="summary">
+    <div class="sec-head"><span class="kicker">Раздел 1</span><h2>Итог и состав</h2></div>
+    <div class="sec-body">
+      <p>Принята гибридная схема: <b>Ujin</b> управляет заслонкой вытяжки и получает обратную связь по положению; <b>локальный контроллер Wiren Board</b> управляет двумя зональными заслонками 0–10 В по температуре в спальнях. Это честнее, чем делать вид, что Ujin Connect-DIN умеет выдавать 0–10 В: у него только два сухих перекидных контакта и два входа для проводных датчиков с сухим контактом.</p>
+      <div class="grid2">
+        <div>
+          <h3>Спальни 9.1 и 9.2</h3>
+          <ul class="tight">
+            <li>Приводы <b>Belimo LM24A-SR</b> (24 В, 5 Н·м, управление 0–10 В, обратная связь) — 2 шт.</li>
+            <li>Корпуса заслонок <b>125×125</b> (9.1) и <b>160×125</b> (9.2) с валом и уплотнением — у изготовителя воздуховодов.</li>
+            <li>Контроллер <b>Wiren Board 7</b> + модуль <b>WB-MAO4</b> (4 выхода 0–10 В / ШИМ, RS-485 Modbus RTU).</li>
+            <li>Датчики температуры <b>2 × DS18B20</b> (1-Wire) в 9.1 и 9.2; существующие Ujin Heat/Lume Luxe остаются в Ujin для мониторинга, но не дают локального сигнала для контура 0–10 В.</li>
+            <li>Ход ограничен <b>30–100 %</b>; безопасное положение при отказе — <b>50 %</b> (6 В).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Вытяжка 9.7</h3>
+          <ul class="tight">
+            <li>Привод <b>Belimo LF230-S</b> (230 В, возвратная пружина, 4 Н·м, вспомогательный переключатель) — 1 шт.</li>
+            <li>Корпус круглой заслонки <b>ZSK-100</b> (Ø100, резиновое уплотнение) — 1 шт.</li>
+            <li>Заслонка <b>нормально открытая</b>: пружина открывает при снятии питания; закрытие — подачей 230 В через сухой контакт Ujin и разрешающее реле Wiren Board.</li>
+            <li>Управление: канал 1 Ujin Connect-DIN; вход 1 — сигнал «AVE-15 работает»; вход 2 — вспомогательный переключатель положения «открыто».</li>
+            <li>Задержка закрытия <b>45 с</b>; открытие при выключении, аварии, потере питания и связи — немедленное.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Компромисс без 0–10 В.</b> Если Wiren Board не подходит по цене, остаются два пути: (1) ESPHome/ESP32 с двумя каналами ЦАП/ШИМ 0–10 В — дешевле, но DIY-сборка, без DIN-корпуса и промышленной сертификации; (2) два двухпозиционных привода 230 В, управляемые сухими контактами <b>дополнительного</b> Connect-DIN (двух каналов существующего не хватает: один уже занят вытяжкой). Второй путь теряет плавную зональную регулировку и не рекомендуется.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="arch">
+    <div class="sec-head"><span class="kicker">Раздел 2</span><h2>Архитектура и обоснование</h2><span class="badge">2 сети управления</span></div>
+    <div class="sec-body">
+      <div class="mono-box">Ujin Connect-DIN (Wi-Fi, щит ЩК-1.9)
+├─ CH1 COM–NO ── 230 В ── [разрешающее реле Wiren Board] ── Belimo LF230-S (9.7) ── пружина → ОТКРЫТО
+├─ IN1 ── сухой контакт «AVE-15 работает» (токовое реле или сигнал сервисной организации)
+├─ IN2 ── вспомогательный переключатель LF230-S «заслонка открыта»
+└─ CH2 ── резерв (или аппаратная блокировка газа/CO при наличии готового модуля)
+
+Wiren Board 7 (DIN, щит/бокс рядом)
+├─ 1-Wire ── DS18B20 9.1, DS18B20 9.2
+├─ RS-485 ── WB-MAO4: AO1 → LM24A-SR 9.1; AO2 → LM24A-SR 9.2; AO3 резерв
+│             (питание приводов 24 В от БП 24 В 60 Вт; контроль Y/U)
+└─ реле ── разрешение на закрытие 9.7; контроль сети/Ujin; ручной override на щите</div>
+      <div class="grid2">
+        <div>
+          <h3>Почему Wiren Board 7 + WB-MAO4</h3>
+          <ul class="tight">
+            <li><b>WB-MAO4</b> — 4 аналоговых выхода 0–10 В (или ШИМ 10 В), 3 дискретных входа, RS-485 Modbus RTU. Нам нужно 2 выхода; остаются резерв и входы. Модуль имеет настраиваемый безопасный режим выходов, что позволяет задать 50 % (6 В) при пропадании связи с контроллером.</li>
+            <li><b>WB7</b> — локальное ядро: 1-Wire для DS18B20, Web-интерфейс, расписание, локальные правила. Не зависит от облака Ujin.</li>
+            <li><b>Ujin Connect-DIN</b> получает входы датчиков и управляет вытяжкой; для спален он физически не может выдать 0–10 В без внешнего преобразователя.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Почему не ESPHome как основной</h3>
+          <ul class="tight">
+            <li>ESP32 с ШИМ/RC-фильтром или ЦАП требует сборки, прошивки, корпуса и проверки точности 0–10 В; нет DIN-исполнения и промышленной гарантии.</li>
+            <li>ESPHome можно поставить в Wireshark/MQTT, но Ujin не обязан его видеть как родное устройство. Для управления заслонками это допустимо, но обслуживание сложнее.</li>
+            <li>ESPHome оставляем как бюджетный вариант для второго этапа, если Wiren Board окажется избыточным по цене.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn"><b>Интеграция с Ujin.</b> В текущей документации Ujin нет штатного Modbus/0–10 В-выхода и открытого локального API для Wiren Board. Поэтому спальни управляются локально Wiren Board по своим датчикам температуры; Ujin остаётся «верхним» приложением для вытяжки, сценариев и контроля канала 1/входов. Единое приложение для спален и Ujin не обещается; при появлении шлюза/API это можно связать позднее.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="io">
+    <div class="sec-head"><span class="kicker">Раздел 3</span><h2>Таблица I/O и устройств</h2></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Устройство</th><th>Ресурс / клемма</th><th>Сигнал</th><th>Откуда / куда</th><th>Назначение и примечание</th></tr></thead>
+        <tbody>
+          <tr><td>Ujin Connect-DIN</td><td>CH1: COM–NO</td><td>230 В, 1 контакт</td><td>L от C2 → LF230-S</td><td>«ON» = питание на LF230-S = заслонка 9.7 закрывается; «OFF» = пружина открывает. Контакт нормально разомкнут; при потере питания Ujin размыкается.</td></tr>
+          <tr><td>Ujin Connect-DIN</td><td>IN1 (датчик 1)</td><td>Сухой контакт</td><td>Токовое реле AVE-15 (NO) ∥ сигнал сервисной организации</td><td>«AVE-15 работает». Закрытие по нему через 45 с; при обрыве/неисправности контакт разомкнут → считаем «не работает» → заслонка открыта.</td></tr>
+          <tr><td>Ujin Connect-DIN</td><td>IN2 (датчик 2)</td><td>Сухой контакт</td><td>Вспомогательный переключатель LF230-S (S1/S2/S3, контакты «открыто»)</td><td>Обратная связь фактического открытого положения. Настраиваемая точка срабатывания 0–100 %.</td></tr>
+          <tr><td>Ujin Connect-DIN</td><td>CH2: COM–NO</td><td>Сухой контакт</td><td>Резерв / опционально газ-сигнализатор</td><td>Резерв. Для аппаратной блокировки по газу/CONC-контакт сигнализатора ставится последовательно в цепь CH1, а не вместо него.</td></tr>
+          <tr><td>Wiren Board 7</td><td>1-Wire 1</td><td>DS18B20, 3 провода</td><td>Стена 9.1, 1,5 м от пола</td><td>Температура в спальне 9.1; датчик в гильзе, вне зоны струи и окна.</td></tr>
+          <tr><td>Wiren Board 7</td><td>1-Wire 2</td><td>DS18B20, 3 провода</td><td>Стена 9.2, 1,5 м от пола</td><td>Температура в спальне 9.2; отдельный порт или общая шина 1-Wire с уникальными адресами.</td></tr>
+          <tr><td>WB-MAO4</td><td>AO1 / GND</td><td>0–10 В (2–10 В)</td><td>Привод 9.1 LM24A-SR, вход Y</td><td>Открытие 30–100 %: 4,4–10 В (при карте 2–10 В; проверить паспорт привода).</td></tr>
+          <tr><td>WB-MAO4</td><td>AO2 / GND</td><td>0–10 В (2–10 В)</td><td>Привод 9.2 LM24A-SR, вход Y</td><td>То же для 9.2. AO3/AO4 — резерв.</td></tr>
+          <tr><td>WB-MAO4 / LM24A-SR</td><td>U / GND</td><td>2–10 В обратная связь</td><td>Каждый привод → аналоговый вход WB7/WB-MAO4 (или контроль по Modbus)</td><td>Фактическое положение; используется для диагностики и защиты от расхождения. Проверить, поддерживает ли WB-MAO4 чтение А1/А2 как входы 0–10 В; иначе завести U в аналоговый вход WB7.</td></tr>
+          <tr><td>Wiren Board 7</td><td>Реле / дискретный выход</td><td>24 В катушка промежуточного реле</td><td>Разрешающее реле в цепи 230 В LF230-S</td><td>Контроль связи и логики: размыкает питание LF230-S при потере связи/аварии/останове AVE-15. Рекомендуется промежуточное реле Finder 40.61 24VDC или WB-MR6C.</td></tr>
+          <tr><td>Wiren Board 7 / WB-MAO4</td><td>DI (ручной override)</td><td>Сухой контакт кнопки</td><td>Кнопка/переключатель на щите</td><td>«Ручной режим» / «Открыть 100 %»; в UI WB7 — переключатель Авто / 50 % / 100 %. Контур продолжает работать без облака.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><b>Бюджет каналов.</b> Ujin: CH1 занят вытяжкой; IN1 и IN2 заняты; CH2 свободен — расширение Ujin не требуется. WB-MAO4: 2 из 4 аналоговых выходов заняты, 2 в резерве; 3 дискретных входа — под ручной режим/обратную связь при необходимости. WB7: 2 порта 1-Wire — по одному на комнату; RS-485 — один порт под WB-MAO4.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="bedrooms">
+    <div class="sec-head"><span class="kicker">Раздел 4</span><h2>Логика спален 9.1 и 9.2</h2></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div>
+          <h3>Управление</h3>
+          <ol class="tight">
+            <li><b>Уставка</b> на комнату: день / ночь / ручной режим, например 23–25 °C; гистерезис ±0,5 °C, чтобы привод не «дёргался».</li>
+            <li><b>Контур:</b> ПИ-регулятор (или пропорциональный с ограничением): T выше уставки → открывать заслонку к 100 %; T ниже → прикрывать к 30 %, но не ниже 30 %.</li>
+            <li><b>Ограничение скорости:</b> полный ход Belimo 150 с; команду менять не чаще чем раз в 30–60 с, шаг не более 10–15 % за такт. Это защищает привод и воздуховод от автоколебаний.</li>
+            <li><b>Зависимость от AVE-09:</b> пока AVE-09 не работает, обе заслонки в положении 50 % (безопасное распределение). При старте AVE-09 — плавный переход к регулированию, начиная с 50 %.</li>
+            <li><b>Ручной override:</b> кнопка/переключатель на щите и веб-интерфейс WB7: «Авто» / «50 %» / «100 %». Ручной режим имеет приоритет над расписанием; возврат в «Авто» — вручную или по таймауту 4 ч (уточнить).</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Аварийные состояния</h3>
+          <ul class="tight">
+            <li><b>Пропадание 24 В:</b> LM24A-SR без пружины остаётся в последнем положении; поскольку рабочий минимум 30 %, полного закрытия нет. После восстановления питания — сначала 50 %, затем регулирование.</li>
+            <li><b>Потеря связи WB7 ↔ WB-MAO4:</b> безопасный режим WB-MAO4 выставляет 6 В = 50 % на оба выхода. Проверить настройку «safe position» при пусконаладке.</li>
+            <li><b>Неисправность датчика температуры:</b> считать комнату недостоверной, перевести обе заслонки в 50 %, выдать уведомление в WB7; не гнать заслонку в 100 % по мусорным данным.</li>
+            <li><b>Расхождение Y и U:</b> если обратная связь не соответствует заданию более чем на 10 % в течение 3 минут — ошибка привода, перевести второй контур в 50 %, уведомить.</li>
+            <li><b>Пожар/дым:</b> по возможности открыть обе заслонки на 100 % (сценарий «Пожар»); не блокировать дымоудаление.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Обратные ручные балансировочные заслонки 9.1 и 9.2.</b> Это не регулирующие органы температуры, а первичная балансировка ветвей. На пусконаладке: включить AVE-09 на максимальный расход, зонные заслонки поставить в 100 %, измерить расходы на решётках 9.1 и 9.2 (проект: 136 и 176 м³/ч), ручными заслонками обраток выставить соотношение ≈44 / 56 %, зафиксировать положение и нанести метку. После этого обратки не трогать; вся зональная регулировка — только подающими заслонками 0–10 В. Минимум 30 % открытия подачи соблюдается всегда.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="exhaust">
+    <div class="sec-head"><span class="kicker">Раздел 5</span><h2>Логика вытяжки 9.7 и определение работы AVE-15</h2></div>
+    <div class="sec-body">
+      <h3>Определение «AVE-15 работает»</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Способ</th><th>Как работает</th><th>Плюсы</th><th>Минусы / меры</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Сухой контакт обслуживающей организации / VRF-контроллера</b> (предпочтительно)</td><td>Запросить у монтажников Hisense потенциально свободный контакт «работа/включён» на клеммнике внутреннего блока или шлюзе; завести на IN1 Ujin.</td><td>Гальванически развязан, не вмешивается в силовую цепь, не зависит от тока вентилятора.</td><td>Нужно письменное подтверждение и наличие контакта; если его нет — не выдумывать клеммы.</td></tr>
+          <tr><td><b>2. Токовое реле на питании внутреннего блока AVE-15</b> (резерв/основной при отказе п.1)</td><td>Трансформатор тока/кольцо на фазном проводе питания AVE-15; реле тока с регулируемым порогом, NO-контакт на IN1. Питание VRF не отключается.</td><td>Не требует доступа в плату блока; работает по фактическому потреблению.</td><td>Вентилятор DC-инверторный, ток зависит от скорости; электроника в standby тоже потребляет. Нужно измерить ток при выкл./мин./макс. и выставить порог между standby и минимальным рабочим. При неисправности реле сигнал «нет» → вытяжка открыта (безопасно).</td></tr>
+          <tr><td><b>3. Протокол/Modbus/шлюз Hisense</b></td><td>Если сервисная организация предоставит шлюз с дискретным выходом или Modbus-регистром состояния — использовать только как источник сухого контакта или через контроллер.</td><td>Наиболее информативно.</td><td>Модель шлюза/протокол не подтверждены; Ujin напрямую Modbus не читает. Не закладывать в бюджет до подтверждения.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><b>Резервирование.</b> Контакт сервисной организации и токовое реле включаются параллельно (логическое ИЛИ) на IN1: работает хотя бы один — Ujin видит «AVE-15 работает». Если оба разомкнуты — считаем, что блок не работает, заслонка открыта. Ложное «работает» опаснее ложного «не работает», поэтому токовое реле настраивать с запасом выше standby, а при сомнении оставлять вытяжку открытой.</div>
+
+      <h3>Алгоритм вытяжки 9.7</h3>
+      <ul class="tight">
+        <li><b>Исходное состояние:</b> заслонка открыта, питание LF230-S снято (пружина удерживает открытое положение).</li>
+        <li><b>AVE-15 включён и стабильно работает 45 с:</b> Ujin включает CH1 → 230 В через разрешающее реле WB7 → LF230-S получает питание и закрывает заслонку. 45 с — в пределах требуемых 30–60 с, защищает от ложных срабатываний при кратком тесте.</li>
+        <li><b>AVE-15 выключен / пропал сигнал:</b> CH1 выключается → питание LF230-S снимается → пружина немедленно открывает заслонку. Задержки на открытие нет.</li>
+        <li><b>Пропадание 230 В/Ujin:</b> контакт CH1 размыкается, реле WB7 обесточивается → пружина открывает.</li>
+        <li><b>Потеря связи:</b> разрешающее реле WB7 размыкает цепь, если WB7 не видит сеть/шлюз/Ujin-канал или если AVE-15 не работает. Это страховка от «залипания» CH1 в замкнутом состоянии. Проверить, что WB7 контролирует доступность шлюза/облака; при потере — открывать.</li>
+        <li><b>Ручной override:</b> кнопка «Открыть вытяжку» в Ujin и/или на WB7: размыкает разрешающую цепь. Ручное закрытие запрещено, пока AVE-15 не работает; «Авто» возвращается вручную.</li>
+        <li><b>Газ/CO:</b> NC-контакт сигнализатора последовательно в цепи CH1 или в разрешающей цепи. При срабатывании цепь размыкается, заслонка открывается пружиной. Если сигнализатора нет — вопрос согласования с газовой службой обязателен; закрытие вытяжки при газовом оборудовании может быть запрещено.</li>
+      </ul>
+      <div class="note alarm"><b>Блокировка по нормам.</b> Не закрывать заслонку 9.7, если в квартире установлено газовое оборудование, требующее работы общеобменной вытяжки/естественной тяги, или если закрытие нарушает проект ОВ. В этом случае вариант с моторной заслонкой на общем заборе не применять — оставить ветвь постоянно открытой или согласовать иную схему с проектировщиком.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="cables">
+    <div class="sec-head"><span class="kicker">Раздел 6</span><h2>Кабельный план и питание</h2><span class="badge">длины — ориентир, уточнить замером</span></div>
+    <div class="sec-body">
+      <p class="sub">Длины даны предварительно от ЩК-1.9 до потолочных точек: 9.1 ≈ 12–15 м, 9.2 ≈ 14–18 м, 9.7 ≈ 10–14 м. Точные длины уточнить по плану прокладки и месту; в таблице заложен запас на подъём к потолку и сервисную петлю. Силовые 230 В и слаботочные 0–10 В/1-Wire прокладывать раздельно; при параллельной прокладке — не ближе 20–30 см или в отдельных металлических/гофрированных трубах.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>№</th><th>Откуда → куда</th><th>Кабель, тип</th><th>Жилы / сечение</th><th>Длина (ориентир)</th><th>Назначение</th><th>Защита</th><th>Клеммы / маркировка</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ЩК-1.9 (новый автомат) → потолочный узел 9.7 → Ujin CH1 → LF230-S</td><td>ППГнг(А)-HF силовой, 230 В</td><td>3 × 1,5 мм² (L, N, PE)</td><td>≈ 12 м (10–14)</td><td>Питание привода вытяжки; через COM–NO Ujin CH1 и разрешающее реле WB7</td><td>Дифавтомат C2 30 мА или C2 + УЗО 30 мА; кабель 0,75 в хвосте привода защищён номиналом 2 А</td><td>WAGO 221 / клеммник в люке; маркировка <code>230-ЗАСЛ-9.7</code></td></tr>
+          <tr><td>2</td><td>Потолочный узел 9.7 → LF230-S (хвост 1 м)</td><td>Штатный кабель привода</td><td>2 × 0,75 мм²</td><td>1 м</td><td>Питание двигателя LF230-S; подача = закрытие, снятие = пружина открывает</td><td>Защищено автоматом C2 upstream</td><td>Клеммный переход; проверить направление L/R и положение пружины</td></tr>
+          <tr><td>3</td><td>LF230-S (вспом. переключатель) → Ujin IN2</td><td>Сигнальный / экранированный, низковольтный</td><td>2 × 0,5–0,75 мм²</td><td>≈ 12 м (10–14)</td><td>Сухой контакт «открыто» (S1/S2/S3; использовать контакты, замкнутые в открытом положении)</td><td>Нет силовой защиты; вход Ujin — сухой контакт</td><td>Клеммы Ujin IN2; маркировка <code>СИГН-ЗАСЛ-9.7-ОТКР</code></td></tr>
+          <tr><td>4</td><td>Токовое реле AVE-15 (в щите/сервисном боксе) → Ujin IN1; параллельно сухой контакт сервисной организации</td><td>Сигнальный, витая пара</td><td>2 × 0,5–0,75 мм²</td><td>≈ 1–2 м в щите; от блока ≈ 10–14 м</td><td>Сигнал «AVE-15 работает»; NO-контакт токового реле, параллельно NO сервисного контакта</td><td>Питание токового реле 24–240 В — от своей цепи; контакты сухие</td><td>Клеммы Ujin IN1; маркировка <code>РАБ-AVE15</code></td></tr>
+          <tr><td>5</td><td>БП 24 В (ЩК-1.9) → Wiren Board 7 / WB-MAO4</td><td>Медный силовой 24 В DC</td><td>2 × 1,0 мм² (или 2 × 0,75)</td><td>≈ 1–2 м в щите</td><td>Питание контроллера и модуля</td><td>Предохранитель/автомат 24 В DC 4 А на шине; БП с защитой от КЗ и перегрузки</td><td>Клеммы 24 В / 0 В; маркировка <code>+24В-WB</code>, <code>0В-WB</code></td></tr>
+          <tr><td>6</td><td>ЩК-1.9 (БП 24 В) → привод 9.1 (потолок)</td><td>Медный силовой 24 В DC</td><td>2 × 0,75–1,0 мм²</td><td>≈ 12–15 м</td><td>Питание Belimo LM24A-SR 9.1 (1 Вт при вращении, 0,4 Вт удержание)</td><td>Предохранитель 1 А на отводе каждого привода (или 2 А общий)</td><td>WAGO; маркировка <code>+24В-ЗАСЛ-9.1</code>, <code>0В-ЗАСЛ-9.1</code></td></tr>
+          <tr><td>7</td><td>ЩК-1.9 (БП 24 В) → привод 9.2 (потолок)</td><td>Медный силовой 24 В DC</td><td>2 × 0,75–1,0 мм²</td><td>≈ 14–18 м</td><td>Питание Belimo LM24A-SR 9.2</td><td>Предохранитель 1 А на отводе</td><td>WAGO; маркировка <code>+24В-ЗАСЛ-9.2</code>, <code>0В-ЗАСЛ-9.2</code></td></tr>
+          <tr><td>8</td><td>WB-MAO4 (ЩК-1.9) → привод 9.1 (Y, U, GND)</td><td>Экранированная витая пара</td><td>4 × 0,5 мм² (2 пары), экран</td><td>≈ 12–15 м</td><td>Y — управление 2–10 В; U — обратная связь 2–10 В; общий; 1 жила резерв</td><td>Цепь 0–10 В отдельно от 230 В; экран заземлить только в щите</td><td>Клеммы WB-MAO4 / привода; маркировка <code>0-10В-ЗАСЛ-9.1</code></td></tr>
+          <tr><td>9</td><td>WB-MAO4 (ЩК-1.9) → привод 9.2 (Y, U, GND)</td><td>Экранированная витая пара</td><td>4 × 0,5 мм² (2 пары), экран</td><td>≈ 14–18 м</td><td>То же для 9.2</td><td>То же</td><td>маркировка <code>0-10В-ЗАСЛ-9.2</code></td></tr>
+          <tr><td>10</td><td>WB7 (1-Wire) → стены 9.1 и 9.2 (DS18B20)</td><td>Кабель 1-Wire, витая пара / экранированный</td><td>3 × 0,22–0,35 мм²</td><td>≈ 12–15 м и 14–18 м</td><td>Температура спален; датчик в гильзе на стене, 1,5 м от пола, вне струи и окна</td><td>1-Wire линия до 20–30 м; проверить работу на реальной длине; подтягивающий резистор — на WB7/шине</td><td>Клеммы 1-Wire WB7; маркировка <code>1W-T-9.1</code>, <code>1W-T-9.2</code></td></tr>
+          <tr><td>11</td><td>WB7 ↔ WB-MAO4</td><td>Экранированная витая пара RS-485</td><td>2 × 2 × 0,5 мм²</td><td>≈ 1–2 м в щите</td><td>RS-485 A/B/GND, Modbus RTU, адрес и скорость по инструкции</td><td>Терминатор 120 Ом при необходимости; экран на GND с одной стороны</td><td>Клеммы A/B/GND; маркировка <code>RS485-MAO4</code></td></tr>
+          <tr><td>12</td><td>Кнопка ручного режима на щите → WB7 / WB-MAO4 DI</td><td>Сигнальный</td><td>2 × 0,5 мм²</td><td>≈ 1 м</td><td>«Открыть 100 %» / «Авто»; вход сухой контакт</td><td>Низковольтная цепь</td><td>маркировка <code>MANUAL-ЗАСЛ</code></td></tr>
+          <tr><td>13</td><td>Опционально: газ/CO сигнализатор → цепь CH1 вытяжки</td><td>Сигнальный, сухой контакт NC</td><td>2 × 0,5–0,75 мм²</td><td>по месту ≈ 5–12 м</td><td>Разрыв разрешающей цепи при тревоге — заслонка открывается пружиной</td><td>Контакты сигнализатора должны быть рассчитаны на коммутацию 230 В или использовать промежуточное реле</td><td>маркировка <code>ГАЗ-БЛОК-9.7</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid2">
+        <div>
+          <h3>Трассы и доступ</h3>
+          <ul class="tight">
+            <li>Использовать существующие закладные, гофру и лотки; не пересекать несущие конструкции без гильз; при проходе стен — гильза/отверстие с уплотнением.</li>
+            <li>От щита до потолков спален и 9.7 — отдельные трассы для 230 В и слаботочки; пересечения выполнять под углом 90° или в отдельных трубах.</li>
+            <li>У каждой заслонки оставить <b>сервисную петлю</b> кабеля 30–50 см и <b>ревизионный люк</b> для доступа к приводу, валу и клеммнику; люк не должен быть зашит натяжным потолком без рамы.</li>
+            <li>Все кабели подписать на обоих концах; в щите — таблица соответствия групп и маркировки.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Сечения и экранирование</h3>
+          <ul class="tight">
+            <li>24 В: медь 0,75–1,0 мм²; при длине до 18 м падение напряжения доли вольта.</li>
+            <li>0–10 В и обратная связь: экранированная витая пара 0,5–0,75 мм², отдельно от 230 В; экран заземлять только со стороны щита.</li>
+            <li>Вспомогательный переключатель LF230-S: использовать как потенциально свободный контакт; не смешивать с 230 В в одном кабеле после привода.</li>
+            <li>При 24 В линии длиннее 30 м проверить падение напряжения и при необходимости увеличить сечение до 1,5 мм².</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="budget">
+    <div class="sec-head"><span class="kicker">Раздел 7</span><h2>Бюджет каналов, мощность БП и падение напряжения</h2></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div>
+          <h3>Бюджет каналов и модулей</h3>
+          <ul class="tight">
+            <li><b>Ujin Connect-DIN:</b> 2 канала и 2 входа. Заняты CH1, IN1, IN2; CH2 — резерв. Дополнительный модуль Ujin не требуется.</li>
+            <li><b>WB-MAO4:</b> 2 из 4 AO; 2 входа/дискорта в резерве. Достаточно.</li>
+            <li><b>WB7:</b> 2 порта 1-Wire (по одному на комнату), один RS-485 под WB-MAO4. Свободные входы/выходы — под кнопку override и резерв.</li>
+            <li><b>Место в ЩК-1.9:</b> 36 модулей; нужно проверить свободные модули под дифавтомат C2, БП 24 В, WB7, WB-MAO4, промежуточное реле. Если места нет — вынести автоматику в отдельный DIN-бокс рядом со щитом.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Расчёт питания 24 В</h3>
+          <ul class="tight">
+            <li>2 × LM24A-SR: вращение 1 Вт × 2 = 2 Вт (кратковременно), удержание 0,4 Вт × 2 = 0,8 Вт.</li>
+            <li>WB7: ориентировочно 5–8 Вт; WB-MAO4: ~1–2 Вт; потери/запас — 2 Вт.</li>
+            <li>Итого ≈ 10–12 Вт. При <b>БП 60 Вт (24 В, 2,5 А)</b> запас более 4×; HDR-15-24 (15 Вт) для WB7 уже недостаточен — в закупке заменить на 60 Вт.</li>
+            <li>Ток при 24 В ≈ 0,5 А; линия 2 × 0,75 мм², 15 м: R ≈ 0,74 Ом, ΔU ≈ 0,37 В (&lt; 2 %). Для 2 × 1,0 мм² — ещё меньше. Для сигнальных 0–10 В ток пренебрежимо мал.</li>
+            <li>LF230-S: 7 ВА (≈0,03 А), канал Ujin 16 А — запас огромный. Учитывать пусковой ток 150 мА (10 мс) — для реле Ujin и промежуточного реле несущественно.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Проверка на месте.</b> Перед закупкой измерить ток AVE-15 в standby/мин/макс (для токового реле) и фактические длины трасс. Если длины 9.1/9.2 превышают 25 м, пересчитать сечение 24 В и проверить 1-Wire. Для 0–10 В длина до 50 м при экранированной витой паре допустима, но проверить помехи от 230 В.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="bom">
+    <div class="sec-head"><span class="kicker">Раздел 8</span><h2>Спецификация закупки (ориентиры на 29.12.2026)</h2><span class="badge warn">цены проверить при заказе</span></div>
+    <div class="sec-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>№</th><th>Позиция</th><th>Характеристика</th><th class="num">Кол-во</th><th class="num">Цена, ₽ (ориентир)</th><th>Где / ссылка</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Привод Belimo LM24A-SR</td><td>24 В AC/DC, 5 Н·м, управление 2–10 В, обратная связь 2–10 В, без пружины</td><td class="num">2 шт</td><td class="num">11 710 / шт (диапазон 11,7–16,3 тыс.)</td><td><a href="https://www.ozon.ru/product/belimo-lm24a-sr-elektroprivod-vozdushnoy-zaslonki-24v-5nm-2-10v-hvac-5275611553" target="_blank" rel="noopener">Ozon</a>; альтернатива <a href="https://www.ozon.ru/product/elektroprivod-vozdushnogo-klapana-airs-lm24-sr-reversivnyy-4-nm-plavnoe-regulirovanie-0-10v-24v-1618763295" target="_blank" rel="noopener">AIRS LM24-SR на Ozon</a></td></tr>
+          <tr><td>2</td><td>Корпус прямоугольной заслонки 125×125 с валом и уплотнением</td><td>Под привод LM24A-SR; заказ у изготовителя воздуховодов</td><td class="num">1 шт</td><td class="num">≈ 6 000 (уточнить)</td><td>Изготовитель воздуховодов; поиск <a href="https://www.ozon.ru/search/?text=заслонка%20воздуховода%20прямоугольная" target="_blank" rel="noopener">Ozon</a> как ориентир</td></tr>
+          <tr><td>3</td><td>Корпус прямоугольной заслонки 160×125 с валом и уплотнением</td><td>То же для 9.2</td><td class="num">1 шт</td><td class="num">≈ 6 000 (уточнить)</td><td>Изготовитель воздуховодов</td></tr>
+          <tr><td>4</td><td>Привод Belimo LF230-S</td><td>230 В, возвратная пружина, 4 Н·м, вспомогательный переключатель</td><td class="num">1 шт</td><td class="num">18 540</td><td><a href="https://www.ozon.ru/product/elektroprivod-belimo-lf230-s-s-vozvratnoy-pruzhinoy-vspomogatelnyy-pereklyuchatel-4-nm-230-v-1837260557" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr><td>5</td><td>Корпус заслонки ZSK-100</td><td>Ø100 мм, лопатки с резиновым уплотнением; выбрать диаметр 100 в карточке</td><td class="num">1 шт</td><td class="num">3 500</td><td><a href="https://www.ozon.ru/product/klapan-vozdushnyy-pod-elektroprivod-zsk-125-mm-lopatki-s-rezinovym-uplotnitelem-696859569" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr><td>6</td><td>Блок питания 24 В DC на DIN, 60 Вт</td><td>24 В, 2,5 А; HDR-60-24 или аналог Mean Well</td><td class="num">1 шт</td><td class="num">≈ 3 500</td><td>Ozon/электротехнический магазин; HDR-15-24 (15 Вт) — только как резерв, недостаточен</td></tr>
+          <tr><td>7</td><td>Контроллер Wiren Board 7</td><td>WB7.4, 1–2 ГБ RAM, 8–64 ГБ eMMC, DIN, 1-Wire, RS-485, Wi-Fi/Ethernet</td><td class="num">1 шт</td><td class="num">26 860–36 418</td><td><a href="https://asutechprom.ru/catalog/kontrollery/wiren-board-7" target="_blank" rel="noopener">Asutechprom: 26 860 ₽</a>; <a href="https://poskkm-shop.ru/hardware/promyshlennaja-avtomatizatsija/wiren-board/kontroller-dlya-avtomatizatsii-wiren-board-7-4" target="_blank" rel="noopener">ПОС-ККМ</a></td></tr>
+          <tr><td>8</td><td>Модуль аналоговых выходов WB-MAO4</td><td>4 × 0–10 В/ШИМ, 3 дискретных входа, RS-485 Modbus RTU, DIN</td><td class="num">1 шт</td><td class="num">≈ 4 200–7 540</td><td><a href="https://asutechprom.ru/catalog/moduli-vvoda-vyvoda/wb-mao4" target="_blank" rel="noopener">Asutechprom: 4 200 ₽</a>; <a href="https://poskkm-shop.ru/hardware/promyshlennaja-avtomatizatsija/wiren-board/WB-MAO4" target="_blank" rel="noopener">ПОС-ККМ: 6 501,60 ₽</a></td></tr>
+          <tr><td>9</td><td>Промежуточное реле 24 В DC + колодка</td><td>1 CO, 230 В; например Finder 40.61 24VDC; управление от WB7; диод обратного тока</td><td class="num">1 компл.</td><td class="num">≈ 1 500</td><td>Электротехнический магазин / Ozon (уточнить наличие)</td></tr>
+          <tr><td>10</td><td>Датчик температуры DS18B20 (1-Wire) в гильзе</td><td>Wiren Board DS18B20 или аналог, кабель 5–10 м / удлинение</td><td class="num">2 шт</td><td class="num">≈ 800 / шт</td><td><a href="https://poskkm-shop.ru/hardware/promyshlennaja-avtomatizatsija/wiren-board/DS18B20" target="_blank" rel="noopener">ПОС-ККМ: от 743 ₽</a></td></tr>
+          <tr><td>11</td><td>Токовое реле контроля тока AVE-15 (опция, если нет сухого контакта сервисной организации)</td><td>Регулируемый порог 0,15–15 А, питание 24–240 В AC/DC, 2 CO; например Schneider RM35JA32MR</td><td class="num">1 шт</td><td class="num">≈ 10 900–16 640</td><td><a href="https://www.chipdip.ru/product/rm35ja32mr-rele-kontr-toka-0.15-15a-schneider-electric-8063404416" target="_blank" rel="noopener">Чип и Дип</a>; <a href="https://www.ozon.ru/product/novyy-rele-vremeni-rm35ja32mr-2541024539" target="_blank" rel="noopener">Ozon</a></td></tr>
+          <tr><td>12</td><td>Кабель 24 В DC, медь</td><td>2 × 0,75–1,0 мм², ППГнг-HF или аналог</td><td class="num">40 м</td><td class="num">≈ 90 / м</td><td>Электротехнический магазин / Ozon; цена ориентир</td></tr>
+          <tr><td>13</td><td>Кабель экранированный 0–10 В / обратная связь</td><td>4 × 0,5 мм² (2 витые пары), экран</td><td class="num">40 м</td><td class="num">≈ 120 / м</td><td>Ozon / кабельный магазин; цена ориентир</td></tr>
+          <tr><td>14</td><td>Кабель силовой 230 В к 9.7</td><td>3 × 1,5 мм² (L, N, PE), ППГнг(А)-HF</td><td class="num">15 м</td><td class="num">≈ 80 / м</td><td>Электротехнический магазин / Ozon</td></tr>
+          <tr><td>15</td><td>Кабель сигнальный / 1-Wire</td><td>3 × 0,22–0,35 мм² / 2 × 0,5–0,75 мм², экранированный</td><td class="num">по 25–35 м</td><td class="num">≈ 50–80 / м</td><td>Ozon / кабельный магазин; цена ориентир</td></tr>
+          <tr><td>16</td><td>Автомат/дифавтомат C2 30 мА, предохранители 1–2 А, держатели, клеммы WAGO, маркировка, гофра, крепёж</td><td>Для линии 9.7 и цепей 24 В; запас на сервисные петли</td><td class="num">1 компл.</td><td class="num">≈ 4 000–6 000</td><td>Электротехнический магазин / Ozon</td></tr>
+          <tr><td>17</td><td>Кнопка/переключатель ручного режима, сухой контакт</td><td>На DIN/панель щита</td><td class="num">1 шт</td><td class="num">≈ 500–1 000</td><td>Электротехнический магазин</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4"><b>Итого ориентировочно (без монтажа и корпусов под заказ, без токового реле при наличии сухого контакта)</b></td><td class="num"><b>≈ 105–125 тыс. ₽</b></td><td>с токовым реле + ≈ 11–17 тыс. ₽; точная сумма — после проверки цен и выбора корпусов</td></tr></tfoot>
+      </table></div>
+      <p class="note">Цены — открытые предложения на 29.12.2026, только оборудование; наличие и стоимость Ozon/магазинов проверить перед заказом. Не включены монтаж, пусконаладка, доставка, изготовление корпусов заслонок по нестандартным размерам, натяжной потолок и люки. Альтернативы: для вытяжки AIRS КВК-100+TF230 дешевле, но без вспомогательных переключателей — не подходит для обязательной обратной связи; D100 Wi-Fi/MQTT — только если допустим отказ от Belimo-надёжности и есть внешний концевик.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="risks">
+    <div class="sec-head"><span class="kicker">Раздел 9</span><h2>Риски, ограничения и что проверить</h2></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div>
+          <h3>Критические</h3>
+          <ul class="tight">
+            <li><b>Закрытие общедомовой вытяжки:</b> газ, нормы общеобмена, отсутствие компенсационного притока. Без согласования обслуживающей организации и проверки газового оборудования не монтировать запорную заслонку на общий забор.</li>
+            <li><b>Доступ в потолке:</b> ревизионные люки к приводам, валам, клеммникам 9.1, 9.2, 9.7; сервисные петли; не закрывать наглухо натяжным потолком.</li>
+            <li><b>Совместимость Ujin:</b> Connect-DIN не выдаёт 0–10 В; для спален отдельный контроллер Wiren Board. Единого приложения Ujin для 0–10 В нет — не обещать.</li>
+            <li><b>Согласование с монтажниками кондиционеров:</b> врезка корпусов заслонок в существующие ветви до закрытия потолков; не менять трассы и положение AVE-09/15; проверить доступ и герметичность; гарантия.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Технические проверки</h3>
+          <ul class="tight">
+            <li>Belimo LM24A-SR: уточнить фактическую карту входа (0–10 В или 2–10 В) и обратной связи по паспорту; настроить 30 % → 4,4 В (при 2–10 В), 50 % → 6 В, 100 % → 10 В.</li>
+            <li>LF230-S: проверить направление вращения/переключатель L/R, положение пружины «открыто», точку вспомогательного переключателя; тест снятием питания.</li>
+            <li>Токовое реле AVE-15: измерить токи; при сомнении использовать сухой контакт сервисной организации; сигнал «работает» не должен быть ложным.</li>
+            <li>WB-MAO4: проверить безопасный режим выходов 6 В и чтение обратной связи U; при необходимости завести U на аналоговые входы WB7.</li>
+            <li>Место в ЩК-1.9: проверить свободные модули; иначе отдельный DIN-бокс. Прокладка 230 В и слаботочки раздельно; длины уточнить замером.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Ограничения объёма.</b> В документе не меняются существующие воздуховоды, расходы и блоки AVE-09/15. Заслонки в спальнях не закрываются ниже 30 %; при отказе — 50 %. Питание VRF не отключается для получения сигнала «работает». Цены и наличие проверяются перед закупкой.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="sources">
+    <div class="sec-head"><span class="kicker">Раздел 10</span><h2>Источники и ссылки</h2></div>
+    <div class="sec-body">
+      <ul class="tight">
+        <li><a href="https://ujin.tech/wp-content/uploads/2026/02/Ujin-Connect-din-UCD-W-2C16-16A-2D.pdf" target="_blank" rel="noopener">Ujin Connect-din: руководство/паспорт (2 канала, 2 входа сухих датчиков, COM–NO/NC)</a>; локальная инструкция: <a href="../ujin-connect-din-instrukciya.html">ujin-connect-din-instrukciya.html</a></li>
+        <li><a href="https://wirenboard.com/ru/pages/lighting" target="_blank" rel="noopener">Wiren Board: модули аналоговых выходов WB-MAO4</a> · <a href="https://poskkm-shop.ru/hardware/promyshlennaja-avtomatizatsija/wiren-board/WB-MAO4" target="_blank" rel="noopener">WB-MAO4: 4 выхода 0–10 В, RS-485, безопасный режим</a> · <a href="https://asutechprom.ru/catalog/kontrollery/wiren-board-7" target="_blank" rel="noopener">Wiren Board 7: характеристики и цена</a></li>
+        <li><a href="https://belimo-ss.ru/catalog/elektroprivody-obshchego-primeneniya/elektroprivody-bez-vozvratnoy-pruzhiny/elektroprivody-obshchego-primeneniya-bez-vozvratnoy-pruzhiny-lm-a-5-nm/privod-belimo-lm24a-sr-plavnogo-regulirovaniya-0-10-v" target="_blank" rel="noopener">Belimo LM24A-SR: характеристики</a> · <a href="https://belauto.nt-rt.ru/images/manuals/LF.pdf" target="_blank" rel="noopener">Belimo LF230 / LF230-S: руководство (пружина, вспомогательный переключатель)</a></li>
+        <li><a href="https://www.ozon.ru/product/belimo-lm24a-sr-elektroprivod-vozdushnoy-zaslonki-24v-5nm-2-10v-hvac-5275611553" target="_blank" rel="noopener">Ozon: Belimo LM24A-SR</a> · <a href="https://www.ozon.ru/product/elektroprivod-vozdushnogo-klapana-airs-lm24-sr-reversivnyy-4-nm-plavnoe-regulirovanie-0-10v-24v-1618763295" target="_blank" rel="noopener">Ozon: AIRS LM24-SR</a> · <a href="https://www.ozon.ru/product/elektroprivod-belimo-lf230-s-s-vozvratnoy-pruzhinoy-vspomogatelnyy-pereklyuchatel-4-nm-230-v-1837260557" target="_blank" rel="noopener">Ozon: Belimo LF230-S</a></li>
+        <li><a href="https://www.ozon.ru/product/klapan-vozdushnyy-pod-elektroprivod-zsk-125-mm-lopatki-s-rezinovym-uplotnitelem-696859569" target="_blank" rel="noopener">Ozon: ZSK-100</a> · <a href="https://www.ozon.ru/product/klapan-vozdushnyy-s-elektroprivodom-airs-kvk-100-tf230-3nm-vozvratnaya-pruzhina-bez-pereklyuchateley-2063888078" target="_blank" rel="noopener">Ozon: AIRS КВК-100+TF230</a> · <a href="https://www.ozon.ru/product/klapan-elektricheskiy-dlya-ventilyatsii-kruglogo-vozduhovoda-d100-c02-wifi-mqtt-5133825354" target="_blank" rel="noopener">Ozon: D100 Wi-Fi/MQTT</a></li>
+        <li><a href="../hvac-plan.html" target="_blank" rel="noopener">hvac-plan.html: трассы, блоки AVE-09/15, общедомовая вытяжка</a> · <a href="../kondicionirovanie-zakupka.html" target="_blank" rel="noopener">kondicionirovanie-zakupka.html: закупка и цены</a> · <a href="plan.html" target="_blank" rel="noopener">plan.html: общий план умного дома</a></li>
+        <li>Проектные данные: 6 конвекторов Ntherm, окна 9.1/9.2, общедомовая вытяжка 9.7, ветви подачи 125×125 и 160×125, расходы 136 и 176 м³/ч — по <a href="../hvac-plan.html">hvac-plan.html</a>. Модели и наличие Ozon проверить на 29.12.2026 перед заказом.</li>
+      </ul>
+      <div class="note">Цены в спецификации — ориентиры на 29.12.2026. Ссылки на Ozon приведены из задания; наличие, комплектацию и цену проверять в карточке. Промежуточное реле, кабели, автоматы и клеммы — оценочные позиции; точный номинал и марку согласовать с электриком по месту.</div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <b>Моторные заслонки · 29.12.2026.</b> Дополнение к общему плану умного дома и разделу кондиционирования. Не является проектной документацией; перед монтажом проверить нормы общеобмена, газовое оборудование, паспорта приводов и согласовать с монтажниками кондиционеров.
+  </footer>
+</div>
+<nav class="site-links" aria-label="Страницы проекта">
+  <div class="site-title">Страницы</div>
+  <div class="site-group">Проект</div>
+  <a href="../index.html">Главная</a>
+  <a href="../plan-remonta-kvartiry.html" class="main">Общий план</a>
+  <a href="../gantt-remonta.html">График</a>
+  <a href="../smeta.html">Смета</a>
+  <a href="../purchases.html">Покупки</a>
+  <div class="site-group">Разделы</div>
+  <a href="../electro-plan.html">Электроснабжение</a>
+  <a href="../water-plan.html">Водоснабжение</a>
+  <a href="../hvac-plan.html">Кондиционирование</a>
+  <a href="index.html" class="main">Умный дом</a>
+  <a href="plan.html">План умного дома</a>
+  <a href="dampers-plan.html" class="main">Заслонки</a>
+  <div class="site-group">Материалы</div>
+  <a href="../docs/index.html">Документы</a>
+  <a href="../ujin-connect-din-instrukciya.html">Ujin Connect-DIN</a>
+</nav>
+</body>
+</html>
